@@ -1,0 +1,8 @@
+# name        kernel  directives            util
+g1_base       gemm    g1_base.tcl           0.65
+g2_pipe       gemm    g2_pipe.tcl           0.65
+g3_u4_cyclic  gemm    g3_u4_cyclic.tcl      0.65
+g4_u4_block   gemm    g4_u4_block.tcl       0.65
+g5_full       gemm    g5_full.tcl           0.65
+h1_base       hist    h1_base.tcl           0.65
+h2_part       hist    h2_part.tcl           0.65

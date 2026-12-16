@@ -1,0 +1,3980 @@
+{
+ "session": "1212_165836_504f",
+ "mode": "live",
+ "kernel": "dct8",
+ "level": "rv_trace",
+ "level_text": "HLS 報告 + RouteVision 壅塞預測 + 熱點溯源（熱點對應到哪幾行 C 程式、哪個迴圈或陣列）",
+ "objective": "min_latency",
+ "objective_text": "目標：在「真實繞線可行」（沒有 overflow，且 8×8 共 64 個區塊中熱點不超過 4 個）的前提下，延遲（cycles）越低越好。",
+ "agent": "claude-code/haiku/medium/grpB",
+ "tag": "web",
+ "fake": false,
+ "max_evaluations": 12,
+ "started": "2026-12-12 16:58:36",
+ "designs": {
+  "d1": {
+   "key": "dct8_da39a3ee5e_u70",
+   "run": "~/rv_final/work/live_runs/dct8_da39a3ee5e_u70",
+   "directives": [],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 5410,
+   "pred": {
+    "hot": 1,
+    "max": 0.622,
+    "patches": [
+     [
+      0.024,
+      0.058,
+      0.155,
+      0.158,
+      0.094,
+      0.223,
+      0.253,
+      0.133
+     ],
+     [
+      0.236,
+      0.331,
+      0.371,
+      0.369,
+      0.31,
+      0.415,
+      0.487,
+      0.359
+     ],
+     [
+      0.288,
+      0.387,
+      0.449,
+      0.419,
+      0.321,
+      0.439,
+      0.479,
+      0.362
+     ],
+     [
+      0.289,
+      0.397,
+      0.555,
+      0.486,
+      0.35,
+      0.44,
+      0.478,
+      0.431
+     ],
+     [
+      0.279,
+      0.447,
+      0.622,
+      0.576,
+      0.397,
+      0.445,
+      0.469,
+      0.452
+     ],
+     [
+      0.272,
+      0.378,
+      0.45,
+      0.486,
+      0.376,
+      0.376,
+      0.426,
+      0.396
+     ],
+     [
+      0.248,
+      0.37,
+      0.395,
+      0.408,
+      0.36,
+      0.351,
+      0.442,
+      0.322
+     ],
+     [
+      0.063,
+      0.116,
+      0.244,
+      0.299,
+      0.287,
+      0.117,
+      0.181,
+      0.086
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d2": {
+   "key": "dct8_590b0228c9_u70",
+   "run": "~/rv_final/work/live_runs/dct8_590b0228c9_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 2 dct8 in",
+    "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 146,
+   "pred": {
+    "hot": 0,
+    "max": 0.59,
+    "patches": [
+     [
+      0.065,
+      0.193,
+      0.257,
+      0.277,
+      0.284,
+      0.265,
+      0.288,
+      0.111
+     ],
+     [
+      0.284,
+      0.402,
+      0.445,
+      0.375,
+      0.329,
+      0.369,
+      0.439,
+      0.326
+     ],
+     [
+      0.377,
+      0.496,
+      0.464,
+      0.388,
+      0.427,
+      0.488,
+      0.429,
+      0.364
+     ],
+     [
+      0.263,
+      0.531,
+      0.528,
+      0.365,
+      0.405,
+      0.444,
+      0.484,
+      0.38
+     ],
+     [
+      0.273,
+      0.398,
+      0.442,
+      0.245,
+      0.37,
+      0.436,
+      0.483,
+      0.348
+     ],
+     [
+      0.128,
+      0.247,
+      0.191,
+      0.405,
+      0.483,
+      0.518,
+      0.432,
+      0.366
+     ],
+     [
+      0.026,
+      0.353,
+      0.448,
+      0.492,
+      0.538,
+      0.48,
+      0.447,
+      0.445
+     ],
+     [
+      0.024,
+      0.299,
+      0.421,
+      0.489,
+      0.59,
+      0.447,
+      0.49,
+      0.365
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d3": {
+   "key": "dct8_a203e2008a_u70",
+   "run": "~/rv_final/work/live_runs/dct8_a203e2008a_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll -factor 2 dct8/rows",
+    "set_directive_unroll -factor 2 dct8/cols",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 0 dct8 in",
+    "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 198,
+   "pred": {
+    "hot": 21,
+    "max": 0.804,
+    "patches": [
+     [
+      0.084,
+      0.31,
+      0.286,
+      0.35,
+      0.537,
+      0.375,
+      0.051,
+      0.027
+     ],
+     [
+      0.225,
+      0.388,
+      0.394,
+      0.473,
+      0.657,
+      0.569,
+      0.374,
+      0.212
+     ],
+     [
+      0.292,
+      0.531,
+      0.456,
+      0.6,
+      0.687,
+      0.633,
+      0.552,
+      0.542
+     ],
+     [
+      0.523,
+      0.578,
+      0.606,
+      0.687,
+      0.732,
+      0.662,
+      0.679,
+      0.716
+     ],
+     [
+      0.736,
+      0.782,
+      0.733,
+      0.804,
+      0.786,
+      0.72,
+      0.736,
+      0.799
+     ],
+     [
+      0.391,
+      0.473,
+      0.542,
+      0.681,
+      0.638,
+      0.61,
+      0.561,
+      0.592
+     ],
+     [
+      0.303,
+      0.366,
+      0.436,
+      0.565,
+      0.532,
+      0.505,
+      0.468,
+      0.314
+     ],
+     [
+      0.122,
+      0.185,
+      0.274,
+      0.433,
+      0.304,
+      0.229,
+      0.137,
+      0.031
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d4": {
+   "key": "dct8_7f79c83dc7_u70",
+   "run": "~/rv_final/work/live_runs/dct8_7f79c83dc7_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll -factor 2 dct8/rcols",
+    "set_directive_unroll -factor 2 dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 0 dct8 in",
+    "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 81,
+   "pred": {
+    "hot": 24,
+    "max": 0.909,
+    "patches": [
+     [
+      0.029,
+      0.047,
+      0.239,
+      0.741,
+      0.85,
+      0.626,
+      0.421,
+      0.22
+     ],
+     [
+      0.197,
+      0.303,
+      0.411,
+      0.663,
+      0.835,
+      0.724,
+      0.479,
+      0.405
+     ],
+     [
+      0.299,
+      0.415,
+      0.483,
+      0.719,
+      0.86,
+      0.728,
+      0.589,
+      0.424
+     ],
+     [
+      0.56,
+      0.584,
+      0.624,
+      0.776,
+      0.909,
+      0.84,
+      0.697,
+      0.496
+     ],
+     [
+      0.56,
+      0.603,
+      0.631,
+      0.686,
+      0.811,
+      0.713,
+      0.569,
+      0.281
+     ],
+     [
+      0.315,
+      0.398,
+      0.462,
+      0.533,
+      0.747,
+      0.665,
+      0.514,
+      0.296
+     ],
+     [
+      0.207,
+      0.463,
+      0.477,
+      0.523,
+      0.743,
+      0.602,
+      0.422,
+      0.193
+     ],
+     [
+      0.176,
+      0.346,
+      0.395,
+      0.439,
+      0.644,
+      0.539,
+      0.344,
+      0.055
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d5": {
+   "key": "dct8_7f79c83dc7_u60",
+   "run": "~/rv_final/work/live_runs/dct8_7f79c83dc7_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll -factor 2 dct8/rcols",
+    "set_directive_unroll -factor 2 dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 0 dct8 in",
+    "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 81,
+   "pred": {
+    "hot": 16,
+    "max": 0.919,
+    "patches": [
+     [
+      0.121,
+      0.27,
+      0.31,
+      0.45,
+      0.544,
+      0.179,
+      0.037,
+      0.029
+     ],
+     [
+      0.379,
+      0.436,
+      0.463,
+      0.526,
+      0.59,
+      0.494,
+      0.391,
+      0.237
+     ],
+     [
+      0.382,
+      0.457,
+      0.503,
+      0.53,
+      0.588,
+      0.583,
+      0.525,
+      0.386
+     ],
+     [
+      0.487,
+      0.522,
+      0.557,
+      0.635,
+      0.749,
+      0.807,
+      0.763,
+      0.679
+     ],
+     [
+      0.732,
+      0.744,
+      0.77,
+      0.85,
+      0.919,
+      0.913,
+      0.88,
+      0.813
+     ],
+     [
+      0.418,
+      0.486,
+      0.579,
+      0.633,
+      0.682,
+      0.688,
+      0.526,
+      0.512
+     ],
+     [
+      0.242,
+      0.329,
+      0.429,
+      0.512,
+      0.48,
+      0.494,
+      0.45,
+      0.244
+     ],
+     [
+      0.07,
+      0.178,
+      0.241,
+      0.374,
+      0.311,
+      0.244,
+      0.149,
+      0.029
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d6": {
+   "key": "dct8_9897daab64_u70",
+   "run": "~/rv_final/work/live_runs/dct8_9897daab64_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll -factor 2 dct8/rcols",
+    "set_directive_unroll -factor 2 dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 2 dct8 in",
+    "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 81,
+   "pred": {
+    "hot": 4,
+    "max": 0.637,
+    "patches": [
+     [
+      0.025,
+      0.099,
+      0.098,
+      0.095,
+      0.385,
+      0.437,
+      0.36,
+      0.241
+     ],
+     [
+      0.048,
+      0.417,
+      0.452,
+      0.428,
+      0.398,
+      0.477,
+      0.51,
+      0.386
+     ],
+     [
+      0.309,
+      0.485,
+      0.534,
+      0.519,
+      0.447,
+      0.5,
+      0.555,
+      0.48
+     ],
+     [
+      0.402,
+      0.555,
+      0.535,
+      0.506,
+      0.41,
+      0.489,
+      0.637,
+      0.619
+     ],
+     [
+      0.421,
+      0.532,
+      0.634,
+      0.523,
+      0.504,
+      0.514,
+      0.594,
+      0.613
+     ],
+     [
+      0.366,
+      0.486,
+      0.542,
+      0.452,
+      0.495,
+      0.483,
+      0.491,
+      0.555
+     ],
+     [
+      0.353,
+      0.486,
+      0.501,
+      0.448,
+      0.486,
+      0.422,
+      0.499,
+      0.414
+     ],
+     [
+      0.031,
+      0.151,
+      0.365,
+      0.347,
+      0.401,
+      0.234,
+      0.267,
+      0.173
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d7": {
+   "key": "dct8_9897daab64_u60",
+   "run": "~/rv_final/work/live_runs/dct8_9897daab64_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll -factor 2 dct8/rcols",
+    "set_directive_unroll -factor 2 dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 2 dct8 in",
+    "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 81,
+   "pred": {
+    "hot": 0,
+    "max": 0.571,
+    "patches": [
+     [
+      0.071,
+      0.394,
+      0.42,
+      0.389,
+      0.282,
+      0.241,
+      0.17,
+      0.026
+     ],
+     [
+      0.399,
+      0.432,
+      0.513,
+      0.499,
+      0.417,
+      0.458,
+      0.386,
+      0.073
+     ],
+     [
+      0.453,
+      0.439,
+      0.486,
+      0.407,
+      0.489,
+      0.529,
+      0.43,
+      0.263
+     ],
+     [
+      0.547,
+      0.474,
+      0.442,
+      0.428,
+      0.46,
+      0.486,
+      0.445,
+      0.356
+     ],
+     [
+      0.571,
+      0.56,
+      0.479,
+      0.418,
+      0.486,
+      0.483,
+      0.448,
+      0.395
+     ],
+     [
+      0.533,
+      0.521,
+      0.439,
+      0.422,
+      0.416,
+      0.412,
+      0.349,
+      0.34
+     ],
+     [
+      0.372,
+      0.48,
+      0.482,
+      0.418,
+      0.341,
+      0.228,
+      0.13,
+      0.248
+     ],
+     [
+      0.286,
+      0.313,
+      0.306,
+      0.413,
+      0.29,
+      0.02,
+      0.021,
+      0.023
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 0,
+    "overflow": 0,
+    "max": 0.586,
+    "patches": [
+     [
+      0.053,
+      0.367,
+      0.385,
+      0.309,
+      0.212,
+      0.213,
+      0.138,
+      0.002
+     ],
+     [
+      0.427,
+      0.401,
+      0.503,
+      0.482,
+      0.363,
+      0.412,
+      0.392,
+      0.045
+     ],
+     [
+      0.452,
+      0.378,
+      0.457,
+      0.375,
+      0.444,
+      0.502,
+      0.444,
+      0.228
+     ],
+     [
+      0.453,
+      0.425,
+      0.379,
+      0.432,
+      0.486,
+      0.483,
+      0.417,
+      0.29
+     ],
+     [
+      0.523,
+      0.586,
+      0.466,
+      0.453,
+      0.554,
+      0.522,
+      0.432,
+      0.311
+     ],
+     [
+      0.438,
+      0.468,
+      0.415,
+      0.347,
+      0.498,
+      0.456,
+      0.372,
+      0.265
+     ],
+     [
+      0.327,
+      0.48,
+      0.456,
+      0.295,
+      0.255,
+      0.248,
+      0.126,
+      0.223
+     ],
+     [
+      0.268,
+      0.241,
+      0.231,
+      0.387,
+      0.244,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d8": {
+   "key": "dct8_8122e46216_u60",
+   "run": "~/rv_final/work/live_runs/dct8_8122e46216_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll -factor 4 dct8/rcols",
+    "set_directive_unroll -factor 4 dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 2 dct8 in",
+    "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 65,
+   "pred": {
+    "hot": 5,
+    "max": 0.645,
+    "patches": [
+     [
+      0.296,
+      0.432,
+      0.461,
+      0.549,
+      0.539,
+      0.514,
+      0.404,
+      0.206
+     ],
+     [
+      0.475,
+      0.447,
+      0.533,
+      0.621,
+      0.533,
+      0.505,
+      0.515,
+      0.39
+     ],
+     [
+      0.353,
+      0.426,
+      0.543,
+      0.524,
+      0.501,
+      0.438,
+      0.433,
+      0.295
+     ],
+     [
+      0.098,
+      0.355,
+      0.421,
+      0.436,
+      0.443,
+      0.441,
+      0.41,
+      0.31
+     ],
+     [
+      0.101,
+      0.359,
+      0.417,
+      0.49,
+      0.563,
+      0.638,
+      0.472,
+      0.414
+     ],
+     [
+      0.051,
+      0.298,
+      0.492,
+      0.613,
+      0.645,
+      0.613,
+      0.495,
+      0.396
+     ],
+     [
+      0.022,
+      0.155,
+      0.453,
+      0.53,
+      0.581,
+      0.579,
+      0.451,
+      0.34
+     ],
+     [
+      0.023,
+      0.128,
+      0.493,
+      0.429,
+      0.515,
+      0.497,
+      0.159,
+      0.027
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d9": {
+   "key": "dct8_0eb2fbde69_u60",
+   "run": "~/rv_final/work/live_runs/dct8_0eb2fbde69_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll -factor 4 dct8/rcols",
+    "set_directive_unroll -factor 4 dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 2 dct8 in",
+    "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+    "set_directive_array_partition -type complete -dim 1 dct8 out"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 48,
+   "pred": {
+    "hot": 4,
+    "max": 0.665,
+    "patches": [
+     [
+      0.174,
+      0.384,
+      0.448,
+      0.542,
+      0.545,
+      0.457,
+      0.482,
+      0.233
+     ],
+     [
+      0.314,
+      0.481,
+      0.472,
+      0.549,
+      0.543,
+      0.553,
+      0.48,
+      0.364
+     ],
+     [
+      0.043,
+      0.217,
+      0.429,
+      0.479,
+      0.533,
+      0.459,
+      0.459,
+      0.099
+     ],
+     [
+      0.107,
+      0.327,
+      0.383,
+      0.375,
+      0.447,
+      0.367,
+      0.251,
+      0.022
+     ],
+     [
+      0.193,
+      0.366,
+      0.428,
+      0.466,
+      0.482,
+      0.48,
+      0.424,
+      0.178
+     ],
+     [
+      0.34,
+      0.458,
+      0.611,
+      0.629,
+      0.535,
+      0.574,
+      0.464,
+      0.18
+     ],
+     [
+      0.353,
+      0.418,
+      0.543,
+      0.665,
+      0.627,
+      0.464,
+      0.442,
+      0.279
+     ],
+     [
+      0.14,
+      0.318,
+      0.282,
+      0.557,
+      0.558,
+      0.435,
+      0.321,
+      0.247
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 6,
+    "overflow": 0,
+    "max": 0.689,
+    "patches": [
+     [
+      0.175,
+      0.349,
+      0.434,
+      0.537,
+      0.421,
+      0.412,
+      0.488,
+      0.223
+     ],
+     [
+      0.297,
+      0.452,
+      0.441,
+      0.631,
+      0.538,
+      0.566,
+      0.542,
+      0.376
+     ],
+     [
+      0.02,
+      0.175,
+      0.34,
+      0.486,
+      0.431,
+      0.41,
+      0.469,
+      0.087
+     ],
+     [
+      0.083,
+      0.308,
+      0.324,
+      0.331,
+      0.369,
+      0.324,
+      0.25,
+      0.001
+     ],
+     [
+      0.163,
+      0.36,
+      0.403,
+      0.446,
+      0.441,
+      0.411,
+      0.457,
+      0.173
+     ],
+     [
+      0.309,
+      0.445,
+      0.67,
+      0.641,
+      0.519,
+      0.557,
+      0.473,
+      0.17
+     ],
+     [
+      0.28,
+      0.403,
+      0.569,
+      0.689,
+      0.582,
+      0.415,
+      0.473,
+      0.3
+     ],
+     [
+      0.091,
+      0.293,
+      0.297,
+      0.629,
+      0.618,
+      0.389,
+      0.288,
+      0.273
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d10": {
+   "key": "dct8_0eb2fbde69_u55",
+   "run": "~/rv_final/work/live_runs/dct8_0eb2fbde69_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll -factor 4 dct8/rcols",
+    "set_directive_unroll -factor 4 dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 2 dct8 in",
+    "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+    "set_directive_array_partition -type complete -dim 1 dct8 out"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 48,
+   "pred": {
+    "hot": 0,
+    "max": 0.587,
+    "patches": [
+     [
+      0.2,
+      0.381,
+      0.388,
+      0.493,
+      0.533,
+      0.431,
+      0.467,
+      0.219
+     ],
+     [
+      0.226,
+      0.472,
+      0.46,
+      0.534,
+      0.526,
+      0.495,
+      0.478,
+      0.355
+     ],
+     [
+      0.028,
+      0.197,
+      0.394,
+      0.487,
+      0.541,
+      0.411,
+      0.352,
+      0.096
+     ],
+     [
+      0.121,
+      0.325,
+      0.36,
+      0.357,
+      0.473,
+      0.357,
+      0.267,
+      0.025
+     ],
+     [
+      0.184,
+      0.378,
+      0.412,
+      0.477,
+      0.517,
+      0.501,
+      0.43,
+      0.134
+     ],
+     [
+      0.216,
+      0.462,
+      0.525,
+      0.552,
+      0.582,
+      0.542,
+      0.378,
+      0.2
+     ],
+     [
+      0.264,
+      0.397,
+      0.528,
+      0.574,
+      0.587,
+      0.473,
+      0.424,
+      0.314
+     ],
+     [
+      0.151,
+      0.345,
+      0.357,
+      0.357,
+      0.514,
+      0.417,
+      0.322,
+      0.229
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 0,
+    "overflow": 0,
+    "max": 0.599,
+    "patches": [
+     [
+      0.206,
+      0.355,
+      0.37,
+      0.502,
+      0.446,
+      0.388,
+      0.469,
+      0.202
+     ],
+     [
+      0.209,
+      0.439,
+      0.43,
+      0.558,
+      0.539,
+      0.47,
+      0.475,
+      0.379
+     ],
+     [
+      0.015,
+      0.173,
+      0.315,
+      0.473,
+      0.471,
+      0.373,
+      0.381,
+      0.087
+     ],
+     [
+      0.103,
+      0.302,
+      0.314,
+      0.348,
+      0.376,
+      0.314,
+      0.24,
+      0.003
+     ],
+     [
+      0.152,
+      0.308,
+      0.348,
+      0.404,
+      0.428,
+      0.469,
+      0.39,
+      0.112
+     ],
+     [
+      0.194,
+      0.441,
+      0.599,
+      0.577,
+      0.578,
+      0.454,
+      0.369,
+      0.189
+     ],
+     [
+      0.222,
+      0.336,
+      0.506,
+      0.535,
+      0.533,
+      0.442,
+      0.403,
+      0.324
+     ],
+     [
+      0.095,
+      0.306,
+      0.358,
+      0.363,
+      0.518,
+      0.397,
+      0.275,
+      0.22
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d11": {
+   "key": "dct8_d3d6e30261_u55",
+   "run": "~/rv_final/work/live_runs/dct8_d3d6e30261_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rcols",
+    "set_directive_pipeline -II 1 dct8/crows",
+    "set_directive_unroll dct8/rcols",
+    "set_directive_unroll dct8/crows",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 2 dct8 in",
+    "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+    "set_directive_array_partition -type complete -dim 1 dct8 out"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "failed": "hls_failed"
+  },
+  "d12": {
+   "key": "dct8_d8aa677726_u55",
+   "run": "~/rv_final/work/live_runs/dct8_d8aa677726_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 dct8/rows",
+    "set_directive_pipeline -II 1 dct8/cols",
+    "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+    "set_directive_array_partition -type complete -dim 2 dct8 in",
+    "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+    "set_directive_array_partition -type complete -dim 1 dct8 out"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 37,
+   "pred": {
+    "hot": 0,
+    "max": 0.569,
+    "patches": [
+     [
+      0.035,
+      0.386,
+      0.454,
+      0.569,
+      0.535,
+      0.346,
+      0.138,
+      0.031
+     ],
+     [
+      0.194,
+      0.436,
+      0.458,
+      0.527,
+      0.454,
+      0.382,
+      0.307,
+      0.22
+     ],
+     [
+      0.289,
+      0.44,
+      0.479,
+      0.499,
+      0.51,
+      0.418,
+      0.355,
+      0.294
+     ],
+     [
+      0.265,
+      0.409,
+      0.409,
+      0.42,
+      0.461,
+      0.442,
+      0.372,
+      0.305
+     ],
+     [
+      0.267,
+      0.371,
+      0.396,
+      0.5,
+      0.547,
+      0.469,
+      0.379,
+      0.299
+     ],
+     [
+      0.102,
+      0.318,
+      0.479,
+      0.547,
+      0.52,
+      0.499,
+      0.403,
+      0.243
+     ],
+     [
+      0.021,
+      0.293,
+      0.487,
+      0.511,
+      0.535,
+      0.401,
+      0.314,
+      0.023
+     ],
+     [
+      0.022,
+      0.233,
+      0.44,
+      0.459,
+      0.503,
+      0.285,
+      0.252,
+      0.021
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 0,
+    "overflow": 0,
+    "max": 0.549,
+    "patches": [
+     [
+      0.012,
+      0.355,
+      0.386,
+      0.549,
+      0.472,
+      0.275,
+      0.107,
+      0.008
+     ],
+     [
+      0.165,
+      0.368,
+      0.399,
+      0.408,
+      0.356,
+      0.312,
+      0.239,
+      0.166
+     ],
+     [
+      0.262,
+      0.324,
+      0.362,
+      0.365,
+      0.446,
+      0.375,
+      0.325,
+      0.259
+     ],
+     [
+      0.24,
+      0.348,
+      0.356,
+      0.363,
+      0.358,
+      0.362,
+      0.337,
+      0.314
+     ],
+     [
+      0.228,
+      0.36,
+      0.38,
+      0.342,
+      0.405,
+      0.351,
+      0.371,
+      0.308
+     ],
+     [
+      0.084,
+      0.277,
+      0.437,
+      0.45,
+      0.371,
+      0.369,
+      0.33,
+      0.238
+     ],
+     [
+      0.0,
+      0.259,
+      0.371,
+      0.447,
+      0.411,
+      0.315,
+      0.24,
+      0.0
+     ],
+     [
+      0.0,
+      0.203,
+      0.387,
+      0.372,
+      0.482,
+      0.308,
+      0.237,
+      0.0
+     ]
+    ],
+    "routable": true
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "time": "17:01:22",
+   "tool": "evaluate",
+   "args": {
+    "directives": [],
+    "util": 0.7
+   },
+   "rationale": "建立基準：不加任何 pragma，取得預設延遲、每個迴圈 II 與資源，作為之後比較的起點。util 先取中間值 0.7。",
+   "result": {
+    "design": "d1",
+    "directives": [
+     "（無：Vitis 預設）"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 5410,
+     "interval": 5411,
+     "DSP": 2,
+     "FF": 162,
+     "LUT": 417,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "rows",
+      "trip": 8,
+      "latency": 2704
+     },
+     {
+      "loop": "rcols",
+      "trip": 8,
+      "latency": 336
+     },
+     {
+      "loop": "rmac",
+      "trip": 8,
+      "latency": 40
+     },
+     {
+      "loop": "cols",
+      "trip": 8,
+      "latency": 2704
+     },
+     {
+      "loop": "crows",
+      "trip": 8,
+      "latency": 336
+     },
+     {
+      "loop": "cmac",
+      "trip": 8,
+      "latency": 40
+     }
+    ],
+    "cells": 6998,
+    "area_um2": 13988.0,
+    "evaluations_left": 11,
+    "routevision": {
+     "predicted_hot_patches": 1,
+     "patches_near_threshold_0.5_0.6": 2,
+     "max_patch_util": 0.622,
+     "util_map_8x8": "0.02 0.06 0.15 0.16 0.09 0.22 0.25 0.13\n0.24 0.33 0.37 0.37 0.31 0.42 0.49 0.36\n0.29 0.39 0.45 0.42 0.32 0.44 0.48 0.36\n0.29 0.40 0.55 0.49 0.35 0.44 0.48 0.43\n0.28 0.45 0.62 0.58 0.40 0.45 0.47 0.45\n0.27 0.38 0.45 0.49 0.38 0.38 0.43 0.40\n0.25 0.37 0.39 0.41 0.36 0.35 0.44 0.32\n0.06 0.12 0.24 0.30 0.29 0.12 0.18 0.09",
+     "models_disagree_patches": 2,
+     "max_patch_std_across_models": 0.032,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.024,
+       0.058,
+       0.155,
+       0.158,
+       0.094,
+       0.223,
+       0.253,
+       0.133
+      ],
+      [
+       0.236,
+       0.331,
+       0.371,
+       0.369,
+       0.31,
+       0.415,
+       0.487,
+       0.359
+      ],
+      [
+       0.288,
+       0.387,
+       0.449,
+       0.419,
+       0.321,
+       0.439,
+       0.479,
+       0.362
+      ],
+      [
+       0.289,
+       0.397,
+       0.555,
+       0.486,
+       0.35,
+       0.44,
+       0.478,
+       0.431
+      ],
+      [
+       0.279,
+       0.447,
+       0.622,
+       0.576,
+       0.397,
+       0.445,
+       0.469,
+       0.452
+      ],
+      [
+       0.272,
+       0.378,
+       0.45,
+       0.486,
+       0.376,
+       0.376,
+       0.426,
+       0.396
+      ],
+      [
+       0.248,
+       0.37,
+       0.395,
+       0.408,
+       0.36,
+       0.351,
+       0.442,
+       0.322
+      ],
+      [
+       0.063,
+       0.116,
+       0.244,
+       0.299,
+       0.287,
+       0.117,
+       0.181,
+       0.086
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 1,
+     "worst_patches_used": false,
+     "traced_share": 0.19,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "tmp",
+       "line": 15,
+       "code": "int tmp[8][8];",
+       "share": 0.19
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 1,
+   "flow_seconds": 160,
+   "vtime_min": 2.7
+  },
+  {
+   "step": 2,
+   "time": "17:03:05",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+    ],
+    "util": 0.7
+   },
+   "rationale": "瓶頸在 rows/cols 外層迴圈各 2704 cycles，內層 MAC 只有 8 次迭代、每次 40 cycle。pipeline rcols/crows 並完全展開 k 方向 MAC，搭配 COEF/in/tmp 的完整分割，讓每個 MAC 內的 8 次乘加可以並行。",
+   "result": {
+    "design": "d2",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 146,
+     "interval": 147,
+     "DSP": 16,
+     "FF": 992,
+     "LUT": 1639,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows_rcols",
+      "trip": 64,
+      "latency": 69,
+      "II": 1
+     },
+     {
+      "loop": "cols_crows",
+      "trip": 64,
+      "latency": 70,
+      "II": 1
+     }
+    ],
+    "cells": 27801,
+    "area_um2": 41155.0,
+    "evaluations_left": 10,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 5,
+     "max_patch_util": 0.59,
+     "util_map_8x8": "0.07 0.19 0.26 0.28 0.28 0.26 0.29 0.11\n0.28 0.40 0.44 0.38 0.33 0.37 0.44 0.33\n0.38 0.50 0.46 0.39 0.43 0.49 0.43 0.36\n0.26 0.53 0.53 0.37 0.40 0.44 0.48 0.38\n0.27 0.40 0.44 0.25 0.37 0.44 0.48 0.35\n0.13 0.25 0.19 0.40 0.48 0.52 0.43 0.37\n0.03 0.35 0.45 0.49 0.54 0.48 0.45 0.45\n0.02 0.30 0.42 0.49 0.59 0.45 0.49 0.36",
+     "models_disagree_patches": 1,
+     "max_patch_std_across_models": 0.025,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.065,
+       0.193,
+       0.257,
+       0.277,
+       0.284,
+       0.265,
+       0.288,
+       0.111
+      ],
+      [
+       0.284,
+       0.402,
+       0.445,
+       0.375,
+       0.329,
+       0.369,
+       0.439,
+       0.326
+      ],
+      [
+       0.377,
+       0.496,
+       0.464,
+       0.388,
+       0.427,
+       0.488,
+       0.429,
+       0.364
+      ],
+      [
+       0.263,
+       0.531,
+       0.528,
+       0.365,
+       0.405,
+       0.444,
+       0.484,
+       0.38
+      ],
+      [
+       0.273,
+       0.398,
+       0.442,
+       0.245,
+       0.37,
+       0.436,
+       0.483,
+       0.348
+      ],
+      [
+       0.128,
+       0.247,
+       0.191,
+       0.405,
+       0.483,
+       0.518,
+       0.432,
+       0.366
+      ],
+      [
+       0.026,
+       0.353,
+       0.448,
+       0.492,
+       0.538,
+       0.48,
+       0.447,
+       0.445
+      ],
+      [
+       0.024,
+       0.299,
+       0.421,
+       0.489,
+       0.59,
+       0.447,
+       0.49,
+       0.365
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.183,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "rows",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.112
+      },
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.045
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 14,
+       "code": "void dct8(short in[8][8], short out[8][8]) {",
+       "share": 0.026
+      },
+      {
+       "kind": "line",
+       "name": "22",
+       "line": 22,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[j][k] * in[i][k];",
+       "share": 0.0
+      },
+      {
+       "kind": "line",
+       "name": "17",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 2,
+   "flow_seconds": 94,
+   "vtime_min": 4.4
+  },
+  {
+   "step": 3,
+   "time": "17:04:49",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rows",
+     "set_directive_unroll -factor 2 dct8/cols",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 0 dct8 in",
+     "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d2 已到 146 cycles，每個階段約 69 cycles，接近 II=1 的 64 次迭代下限。要更低就得並行化：把 rows/cols 外層各展開 2 倍，讓兩列/兩行同時進 pipeline，並把 in/tmp 在所有維度完全分割以提供足夠埠。預期 DSP 與面積約加倍，需留意 RouteVision 的熱點。",
+   "result": {
+    "design": "d3",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rows",
+     "set_directive_unroll -factor 2 dct8/cols",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 0 dct8 in",
+     "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 198,
+     "interval": 199,
+     "DSP": 32,
+     "FF": 7478,
+     "LUT": 4585,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows",
+      "trip": 4,
+      "latency": 60
+     },
+     {
+      "loop": "cols",
+      "trip": 4,
+      "latency": 136
+     },
+     {
+      "loop": "rcols",
+      "trip": 8,
+      "latency": 11,
+      "II": 1
+     },
+     {
+      "loop": "crows",
+      "trip": 8,
+      "latency": 13,
+      "II": 1
+     }
+    ],
+    "cells": 45975,
+    "area_um2": 70694.0,
+    "evaluations_left": 9,
+    "routevision": {
+     "predicted_hot_patches": 21,
+     "patches_near_threshold_0.5_0.6": 13,
+     "max_patch_util": 0.804,
+     "util_map_8x8": "0.08 0.31 0.29 0.35 0.54 0.37 0.05 0.03\n0.23 0.39 0.39 0.47 0.66 0.57 0.37 0.21\n0.29 0.53 0.46 0.60 0.69 0.63 0.55 0.54\n0.52 0.58 0.61 0.69 0.73 0.66 0.68 0.72\n0.74 0.78 0.73 0.80 0.79 0.72 0.74 0.80\n0.39 0.47 0.54 0.68 0.64 0.61 0.56 0.59\n0.30 0.37 0.44 0.57 0.53 0.51 0.47 0.31\n0.12 0.19 0.27 0.43 0.30 0.23 0.14 0.03",
+     "models_disagree_patches": 5,
+     "max_patch_std_across_models": 0.043,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.084,
+       0.31,
+       0.286,
+       0.35,
+       0.537,
+       0.375,
+       0.051,
+       0.027
+      ],
+      [
+       0.225,
+       0.388,
+       0.394,
+       0.473,
+       0.657,
+       0.569,
+       0.374,
+       0.212
+      ],
+      [
+       0.292,
+       0.531,
+       0.456,
+       0.6,
+       0.687,
+       0.633,
+       0.552,
+       0.542
+      ],
+      [
+       0.523,
+       0.578,
+       0.606,
+       0.687,
+       0.732,
+       0.662,
+       0.679,
+       0.716
+      ],
+      [
+       0.736,
+       0.782,
+       0.733,
+       0.804,
+       0.786,
+       0.72,
+       0.736,
+       0.799
+      ],
+      [
+       0.391,
+       0.473,
+       0.542,
+       0.681,
+       0.638,
+       0.61,
+       0.561,
+       0.592
+      ],
+      [
+       0.303,
+       0.366,
+       0.436,
+       0.565,
+       0.532,
+       0.505,
+       0.468,
+       0.314
+      ],
+      [
+       0.122,
+       0.185,
+       0.274,
+       0.433,
+       0.304,
+       0.229,
+       0.137,
+       0.031
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 21,
+     "worst_patches_used": false,
+     "traced_share": 0.082,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "rcols",
+       "line": 19,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.046
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 14,
+       "code": "void dct8(short in[8][8], short out[8][8]) {",
+       "share": 0.021
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[i][k] * tmp[k][j];",
+       "share": 0.007
+      },
+      {
+       "kind": "line",
+       "name": "22",
+       "line": 22,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[j][k] * in[i][k];",
+       "share": 0.004
+      },
+      {
+       "kind": "loop",
+       "name": "crows",
+       "line": 29,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.004
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 3,
+   "flow_seconds": 89,
+   "vtime_min": 6.1
+  },
+  {
+   "step": 4,
+   "time": "17:05:57",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rcols",
+     "set_directive_unroll -factor 2 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 0 dct8 in",
+     "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d3 的錯誤在於展開外層 rows/cols，破壞了扁平化，反而變慢並造成 21 個預測熱點。這次保留外層不動，只把 rcols/crows（j 方向）展開 2 倍，每個 cycle 同時輸出 2 個元素，讓各階段 iteration 數從 64 降到約 32。tmp/in/COEF 維持完全分割以供應足夠讀寫埠。",
+   "result": {
+    "design": "d4",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rcols",
+     "set_directive_unroll -factor 2 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 0 dct8 in",
+     "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 81,
+     "interval": 82,
+     "DSP": 36,
+     "FF": 7411,
+     "LUT": 3695,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows_rcols",
+      "trip": 32,
+      "latency": 37,
+      "II": 1
+     },
+     {
+      "loop": "cols_crows",
+      "trip": 32,
+      "latency": 37,
+      "II": 1
+     }
+    ],
+    "cells": 40729,
+    "area_um2": 63346.0,
+    "evaluations_left": 8,
+    "routevision": {
+     "predicted_hot_patches": 24,
+     "patches_near_threshold_0.5_0.6": 9,
+     "max_patch_util": 0.909,
+     "util_map_8x8": "0.03 0.05 0.24 0.74 0.85 0.63 0.42 0.22\n0.20 0.30 0.41 0.66 0.83 0.72 0.48 0.41\n0.30 0.41 0.48 0.72 0.86 0.73 0.59 0.42\n0.56 0.58 0.62 0.78 0.91 0.84 0.70 0.50\n0.56 0.60 0.63 0.69 0.81 0.71 0.57 0.28\n0.31 0.40 0.46 0.53 0.75 0.66 0.51 0.30\n0.21 0.46 0.48 0.52 0.74 0.60 0.42 0.19\n0.18 0.35 0.39 0.44 0.64 0.54 0.34 0.05",
+     "models_disagree_patches": 10,
+     "max_patch_std_across_models": 0.043,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.029,
+       0.047,
+       0.239,
+       0.741,
+       0.85,
+       0.626,
+       0.421,
+       0.22
+      ],
+      [
+       0.197,
+       0.303,
+       0.411,
+       0.663,
+       0.835,
+       0.724,
+       0.479,
+       0.405
+      ],
+      [
+       0.299,
+       0.415,
+       0.483,
+       0.719,
+       0.86,
+       0.728,
+       0.589,
+       0.424
+      ],
+      [
+       0.56,
+       0.584,
+       0.624,
+       0.776,
+       0.909,
+       0.84,
+       0.697,
+       0.496
+      ],
+      [
+       0.56,
+       0.603,
+       0.631,
+       0.686,
+       0.811,
+       0.713,
+       0.569,
+       0.281
+      ],
+      [
+       0.315,
+       0.398,
+       0.462,
+       0.533,
+       0.747,
+       0.665,
+       0.514,
+       0.296
+      ],
+      [
+       0.207,
+       0.463,
+       0.477,
+       0.523,
+       0.743,
+       0.602,
+       0.422,
+       0.193
+      ],
+      [
+       0.176,
+       0.346,
+       0.395,
+       0.439,
+       0.644,
+       0.539,
+       0.344,
+       0.055
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 24,
+     "worst_patches_used": false,
+     "traced_share": 0.213,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "rows",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.125
+      },
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.06
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 14,
+       "code": "void dct8(short in[8][8], short out[8][8]) {",
+       "share": 0.024
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[i][k] * tmp[k][j];",
+       "share": 0.002
+      },
+      {
+       "kind": "line",
+       "name": "22",
+       "line": 22,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[j][k] * in[i][k];",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 4,
+   "flow_seconds": 54,
+   "vtime_min": 7.2
+  },
+  {
+   "step": 5,
+   "time": "17:07:03",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rcols",
+     "set_directive_unroll -factor 2 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 0 dct8 in",
+     "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d4 延遲 81 cycles 很好，但 util 0.7 下 RouteVision 預測 24 個熱點、最高 0.909，不可繞。directive 不變，只把 util 降到 0.6，看擁擠能否降到門檻內；若能，就是低延遲又可繞的候選。",
+   "result": {
+    "design": "d5",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rcols",
+     "set_directive_unroll -factor 2 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 0 dct8 in",
+     "set_directive_array_partition -type complete -dim 0 dct8 tmp"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 81,
+     "interval": 82,
+     "DSP": 36,
+     "FF": 7411,
+     "LUT": 3695,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows_rcols",
+      "trip": 32,
+      "latency": 37,
+      "II": 1
+     },
+     {
+      "loop": "cols_crows",
+      "trip": 32,
+      "latency": 37,
+      "II": 1
+     }
+    ],
+    "cells": 40729,
+    "area_um2": 63346.0,
+    "evaluations_left": 7,
+    "routevision": {
+     "predicted_hot_patches": 16,
+     "patches_near_threshold_0.5_0.6": 14,
+     "max_patch_util": 0.919,
+     "util_map_8x8": "0.12 0.27 0.31 0.45 0.54 0.18 0.04 0.03\n0.38 0.44 0.46 0.53 0.59 0.49 0.39 0.24\n0.38 0.46 0.50 0.53 0.59 0.58 0.52 0.39\n0.49 0.52 0.56 0.63 0.75 0.81 0.76 0.68\n0.73 0.74 0.77 0.85 0.92 0.91 0.88 0.81\n0.42 0.49 0.58 0.63 0.68 0.69 0.53 0.51\n0.24 0.33 0.43 0.51 0.48 0.49 0.45 0.24\n0.07 0.18 0.24 0.37 0.31 0.24 0.15 0.03",
+     "models_disagree_patches": 6,
+     "max_patch_std_across_models": 0.037,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.121,
+       0.27,
+       0.31,
+       0.45,
+       0.544,
+       0.179,
+       0.037,
+       0.029
+      ],
+      [
+       0.379,
+       0.436,
+       0.463,
+       0.526,
+       0.59,
+       0.494,
+       0.391,
+       0.237
+      ],
+      [
+       0.382,
+       0.457,
+       0.503,
+       0.53,
+       0.588,
+       0.583,
+       0.525,
+       0.386
+      ],
+      [
+       0.487,
+       0.522,
+       0.557,
+       0.635,
+       0.749,
+       0.807,
+       0.763,
+       0.679
+      ],
+      [
+       0.732,
+       0.744,
+       0.77,
+       0.85,
+       0.919,
+       0.913,
+       0.88,
+       0.813
+      ],
+      [
+       0.418,
+       0.486,
+       0.579,
+       0.633,
+       0.682,
+       0.688,
+       0.526,
+       0.512
+      ],
+      [
+       0.242,
+       0.329,
+       0.429,
+       0.512,
+       0.48,
+       0.494,
+       0.45,
+       0.244
+      ],
+      [
+       0.07,
+       0.178,
+       0.241,
+       0.374,
+       0.311,
+       0.244,
+       0.149,
+       0.029
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 16,
+     "worst_patches_used": false,
+     "traced_share": 0.248,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "rows",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.142
+      },
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.067
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 14,
+       "code": "void dct8(short in[8][8], short out[8][8]) {",
+       "share": 0.037
+      },
+      {
+       "kind": "line",
+       "name": "17",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.001
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[i][k] * tmp[k][j];",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 5,
+   "flow_seconds": 58,
+   "vtime_min": 8.3
+  },
+  {
+   "step": 6,
+   "time": "17:08:50",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rcols",
+     "set_directive_unroll -factor 2 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d4/d5 的熱點來自 in/tmp 過度完全分割（雙維分割、FF 達 7411），降 util 也救不了（d5 仍 16 個熱點）。改用 d2 的最小分割（in 只分第 2 維、tmp 只分第 1 維），保留 rcols/crows 展開 2 倍的延遲收益。展開 2 倍的 j 方向只寫 tmp 的同一列，單列分割已足夠。目標是 ~80 cycles 且面積接近 d2。",
+   "result": {
+    "design": "d6",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rcols",
+     "set_directive_unroll -factor 2 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 81,
+     "interval": 82,
+     "DSP": 24,
+     "FF": 1454,
+     "LUT": 1781,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows_rcols",
+      "trip": 32,
+      "latency": 37,
+      "II": 1
+     },
+     {
+      "loop": "cols_crows",
+      "trip": 32,
+      "latency": 37,
+      "II": 1
+     }
+    ],
+    "cells": 36705,
+    "area_um2": 52903.0,
+    "evaluations_left": 6,
+    "routevision": {
+     "predicted_hot_patches": 4,
+     "patches_near_threshold_0.5_0.6": 16,
+     "max_patch_util": 0.637,
+     "util_map_8x8": "0.02 0.10 0.10 0.09 0.38 0.44 0.36 0.24\n0.05 0.42 0.45 0.43 0.40 0.48 0.51 0.39\n0.31 0.49 0.53 0.52 0.45 0.50 0.55 0.48\n0.40 0.55 0.54 0.51 0.41 0.49 0.64 0.62\n0.42 0.53 0.63 0.52 0.50 0.51 0.59 0.61\n0.37 0.49 0.54 0.45 0.49 0.48 0.49 0.56\n0.35 0.49 0.50 0.45 0.49 0.42 0.50 0.41\n0.03 0.15 0.37 0.35 0.40 0.23 0.27 0.17",
+     "models_disagree_patches": 3,
+     "max_patch_std_across_models": 0.024,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.025,
+       0.099,
+       0.098,
+       0.095,
+       0.385,
+       0.437,
+       0.36,
+       0.241
+      ],
+      [
+       0.048,
+       0.417,
+       0.452,
+       0.428,
+       0.398,
+       0.477,
+       0.51,
+       0.386
+      ],
+      [
+       0.309,
+       0.485,
+       0.534,
+       0.519,
+       0.447,
+       0.5,
+       0.555,
+       0.48
+      ],
+      [
+       0.402,
+       0.555,
+       0.535,
+       0.506,
+       0.41,
+       0.489,
+       0.637,
+       0.619
+      ],
+      [
+       0.421,
+       0.532,
+       0.634,
+       0.523,
+       0.504,
+       0.514,
+       0.594,
+       0.613
+      ],
+      [
+       0.366,
+       0.486,
+       0.542,
+       0.452,
+       0.495,
+       0.483,
+       0.491,
+       0.555
+      ],
+      [
+       0.353,
+       0.486,
+       0.501,
+       0.448,
+       0.486,
+       0.422,
+       0.499,
+       0.414
+      ],
+      [
+       0.031,
+       0.151,
+       0.365,
+       0.347,
+       0.401,
+       0.234,
+       0.267,
+       0.173
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 4,
+     "worst_patches_used": false,
+     "traced_share": 0.224,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "rows",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.114
+      },
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.057
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 14,
+       "code": "void dct8(short in[8][8], short out[8][8]) {",
+       "share": 0.045
+      },
+      {
+       "kind": "line",
+       "name": "22",
+       "line": 22,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[j][k] * in[i][k];",
+       "share": 0.008
+      },
+      {
+       "kind": "line",
+       "name": "27",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 6,
+   "flow_seconds": 96,
+   "vtime_min": 10.0
+  },
+  {
+   "step": 7,
+   "time": "17:10:35",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rcols",
+     "set_directive_unroll -factor 2 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d6 的延遲與 d4 相同（81 cycles），但面積小很多，RouteVision 預測熱點降為 4 個，仍在門檻上。directive 不動，只把 util 降到 0.6，看能否把預測熱點壓到 0，讓 real_route 更有把握通過。",
+   "result": {
+    "design": "d7",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 2 dct8/rcols",
+     "set_directive_unroll -factor 2 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 81,
+     "interval": 82,
+     "DSP": 24,
+     "FF": 1454,
+     "LUT": 1781,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows_rcols",
+      "trip": 32,
+      "latency": 37,
+      "II": 1
+     },
+     {
+      "loop": "cols_crows",
+      "trip": 32,
+      "latency": 37,
+      "II": 1
+     }
+    ],
+    "cells": 36705,
+    "area_um2": 52903.0,
+    "evaluations_left": 5,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 7,
+     "max_patch_util": 0.571,
+     "util_map_8x8": "0.07 0.39 0.42 0.39 0.28 0.24 0.17 0.03\n0.40 0.43 0.51 0.50 0.42 0.46 0.39 0.07\n0.45 0.44 0.49 0.41 0.49 0.53 0.43 0.26\n0.55 0.47 0.44 0.43 0.46 0.49 0.45 0.36\n0.57 0.56 0.48 0.42 0.49 0.48 0.45 0.40\n0.53 0.52 0.44 0.42 0.42 0.41 0.35 0.34\n0.37 0.48 0.48 0.42 0.34 0.23 0.13 0.25\n0.29 0.31 0.31 0.41 0.29 0.02 0.02 0.02",
+     "models_disagree_patches": 2,
+     "max_patch_std_across_models": 0.04,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.071,
+       0.394,
+       0.42,
+       0.389,
+       0.282,
+       0.241,
+       0.17,
+       0.026
+      ],
+      [
+       0.399,
+       0.432,
+       0.513,
+       0.499,
+       0.417,
+       0.458,
+       0.386,
+       0.073
+      ],
+      [
+       0.453,
+       0.439,
+       0.486,
+       0.407,
+       0.489,
+       0.529,
+       0.43,
+       0.263
+      ],
+      [
+       0.547,
+       0.474,
+       0.442,
+       0.428,
+       0.46,
+       0.486,
+       0.445,
+       0.356
+      ],
+      [
+       0.571,
+       0.56,
+       0.479,
+       0.418,
+       0.486,
+       0.483,
+       0.448,
+       0.395
+      ],
+      [
+       0.533,
+       0.521,
+       0.439,
+       0.422,
+       0.416,
+       0.412,
+       0.349,
+       0.34
+      ],
+      [
+       0.372,
+       0.48,
+       0.482,
+       0.418,
+       0.341,
+       0.228,
+       0.13,
+       0.248
+      ],
+      [
+       0.286,
+       0.313,
+       0.306,
+       0.413,
+       0.29,
+       0.02,
+       0.021,
+       0.023
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.239,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "rows",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.173
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 14,
+       "code": "void dct8(short in[8][8], short out[8][8]) {",
+       "share": 0.05
+      },
+      {
+       "kind": "line",
+       "name": "22",
+       "line": 22,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[j][k] * in[i][k];",
+       "share": 0.01
+      },
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.005
+      },
+      {
+       "kind": "line",
+       "name": "27",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 7,
+   "flow_seconds": 97,
+   "vtime_min": 11.7
+  },
+  {
+   "step": 8,
+   "time": "17:10:43",
+   "tool": "real_route",
+   "args": {
+    "design": "d7"
+   },
+   "rationale": "d7 是目前延遲最低（81 cycles）且 RouteVision 預測 0 熱點的設計，但有 7 個區塊接近門檻，預測不一定準。先真實繞線確認，作為可交出的已驗證備案，之後再試更激進的展開。",
+   "result": {
+    "design": "d7",
+    "routable": true,
+    "true_hot_patches": 0,
+    "overflow": 0,
+    "max_patch_util": 0.586,
+    "util_map_8x8": "0.05 0.37 0.39 0.31 0.21 0.21 0.14 0.00\n0.43 0.40 0.50 0.48 0.36 0.41 0.39 0.04\n0.45 0.38 0.46 0.38 0.44 0.50 0.44 0.23\n0.45 0.42 0.38 0.43 0.49 0.48 0.42 0.29\n0.52 0.59 0.47 0.45 0.55 0.52 0.43 0.31\n0.44 0.47 0.41 0.35 0.50 0.46 0.37 0.27\n0.33 0.48 0.46 0.29 0.26 0.25 0.13 0.22\n0.27 0.24 0.23 0.39 0.24 0.00 0.00 0.00",
+    "time_left_min": 108
+   },
+   "cost": 5,
+   "cost_total": 12,
+   "flow_seconds": 4,
+   "vtime_min": 11.8
+  },
+  {
+   "step": 9,
+   "time": "17:12:29",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 4 dct8/rcols",
+     "set_directive_unroll -factor 4 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d7 已真實可繞（0 熱點、0 overflow），延遲 81 cycles。下一步更激進：rcols/crows 展開 4 倍，每 cycle 同時算 4 個輸出，理論上把每階段 iteration 從 32 降到 16、延遲約 45–50 cycles。分割與 util 0.6 沿用 d7，先看延遲與預測熱點的權衡。",
+   "result": {
+    "design": "d8",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 4 dct8/rcols",
+     "set_directive_unroll -factor 4 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 65,
+     "interval": 66,
+     "DSP": 44,
+     "FF": 3131,
+     "LUT": 2622,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows_rcols",
+      "trip": 16,
+      "latency": 21,
+      "II": 1
+     },
+     {
+      "loop": "cols_crows",
+      "trip": 16,
+      "latency": 37,
+      "II": 2
+     }
+    ],
+    "cells": 45974,
+    "area_um2": 67004.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'dct8_Pipeline_cols_crows' (loop 'cols_crows'): Unable to schedule 'store' operation 0 bit ('out_r_addr_1_write_ln33', ../../kernels/dct8.cpp:33) of variable 'trunc_ln33_"
+    ],
+    "evaluations_left": 4,
+    "routevision": {
+     "predicted_hot_patches": 5,
+     "patches_near_threshold_0.5_0.6": 15,
+     "max_patch_util": 0.645,
+     "util_map_8x8": "0.30 0.43 0.46 0.55 0.54 0.51 0.40 0.21\n0.47 0.45 0.53 0.62 0.53 0.50 0.52 0.39\n0.35 0.43 0.54 0.52 0.50 0.44 0.43 0.29\n0.10 0.35 0.42 0.44 0.44 0.44 0.41 0.31\n0.10 0.36 0.42 0.49 0.56 0.64 0.47 0.41\n0.05 0.30 0.49 0.61 0.64 0.61 0.49 0.40\n0.02 0.15 0.45 0.53 0.58 0.58 0.45 0.34\n0.02 0.13 0.49 0.43 0.52 0.50 0.16 0.03",
+     "models_disagree_patches": 5,
+     "max_patch_std_across_models": 0.024,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.296,
+       0.432,
+       0.461,
+       0.549,
+       0.539,
+       0.514,
+       0.404,
+       0.206
+      ],
+      [
+       0.475,
+       0.447,
+       0.533,
+       0.621,
+       0.533,
+       0.505,
+       0.515,
+       0.39
+      ],
+      [
+       0.353,
+       0.426,
+       0.543,
+       0.524,
+       0.501,
+       0.438,
+       0.433,
+       0.295
+      ],
+      [
+       0.098,
+       0.355,
+       0.421,
+       0.436,
+       0.443,
+       0.441,
+       0.41,
+       0.31
+      ],
+      [
+       0.101,
+       0.359,
+       0.417,
+       0.49,
+       0.563,
+       0.638,
+       0.472,
+       0.414
+      ],
+      [
+       0.051,
+       0.298,
+       0.492,
+       0.613,
+       0.645,
+       0.613,
+       0.495,
+       0.396
+      ],
+      [
+       0.022,
+       0.155,
+       0.453,
+       0.53,
+       0.581,
+       0.579,
+       0.451,
+       0.34
+      ],
+      [
+       0.023,
+       0.128,
+       0.493,
+       0.429,
+       0.515,
+       0.497,
+       0.159,
+       0.027
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 5,
+     "worst_patches_used": false,
+     "traced_share": 0.168,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.119
+      },
+      {
+       "kind": "loop",
+       "name": "rows",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.039
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[i][k] * tmp[k][j];",
+       "share": 0.006
+      },
+      {
+       "kind": "line",
+       "name": "22",
+       "line": 22,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[j][k] * in[i][k];",
+       "share": 0.002
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 14,
+       "code": "void dct8(short in[8][8], short out[8][8]) {",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 13,
+   "flow_seconds": 100,
+   "vtime_min": 13.6
+  },
+  {
+   "step": 10,
+   "time": "17:14:18",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 4 dct8/rcols",
+     "set_directive_unroll -factor 4 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+     "set_directive_array_partition -type complete -dim 1 dct8 out"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d8 延遲 65 cycles，但 cols_crows 因 out 寫入衝突而 II=2，這是 4 倍展開後 out[i][j] 同列/跨列寫入的埠瓶頸。加上 out 第 1 維完全分割，讓各列寫入獨立，目標把 cols 階段恢復 II=1，整體約 45–50 cycles。util 維持 0.6 以便與 d8 直接比較熱點變化。",
+   "result": {
+    "design": "d9",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 4 dct8/rcols",
+     "set_directive_unroll -factor 4 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+     "set_directive_array_partition -type complete -dim 1 dct8 out"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 48,
+     "interval": 49,
+     "DSP": 44,
+     "FF": 3115,
+     "LUT": 2404,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows_rcols",
+      "trip": 16,
+      "latency": 21,
+      "II": 1
+     },
+     {
+      "loop": "cols_crows",
+      "trip": 16,
+      "latency": 20,
+      "II": 1
+     }
+    ],
+    "cells": 45407,
+    "area_um2": 66897.0,
+    "evaluations_left": 3,
+    "routevision": {
+     "predicted_hot_patches": 4,
+     "patches_near_threshold_0.5_0.6": 11,
+     "max_patch_util": 0.665,
+     "util_map_8x8": "0.17 0.38 0.45 0.54 0.55 0.46 0.48 0.23\n0.31 0.48 0.47 0.55 0.54 0.55 0.48 0.36\n0.04 0.22 0.43 0.48 0.53 0.46 0.46 0.10\n0.11 0.33 0.38 0.38 0.45 0.37 0.25 0.02\n0.19 0.37 0.43 0.47 0.48 0.48 0.42 0.18\n0.34 0.46 0.61 0.63 0.54 0.57 0.46 0.18\n0.35 0.42 0.54 0.66 0.63 0.46 0.44 0.28\n0.14 0.32 0.28 0.56 0.56 0.44 0.32 0.25",
+     "models_disagree_patches": 4,
+     "max_patch_std_across_models": 0.026,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.174,
+       0.384,
+       0.448,
+       0.542,
+       0.545,
+       0.457,
+       0.482,
+       0.233
+      ],
+      [
+       0.314,
+       0.481,
+       0.472,
+       0.549,
+       0.543,
+       0.553,
+       0.48,
+       0.364
+      ],
+      [
+       0.043,
+       0.217,
+       0.429,
+       0.479,
+       0.533,
+       0.459,
+       0.459,
+       0.099
+      ],
+      [
+       0.107,
+       0.327,
+       0.383,
+       0.375,
+       0.447,
+       0.367,
+       0.251,
+       0.022
+      ],
+      [
+       0.193,
+       0.366,
+       0.428,
+       0.466,
+       0.482,
+       0.48,
+       0.424,
+       0.178
+      ],
+      [
+       0.34,
+       0.458,
+       0.611,
+       0.629,
+       0.535,
+       0.574,
+       0.464,
+       0.18
+      ],
+      [
+       0.353,
+       0.418,
+       0.543,
+       0.665,
+       0.627,
+       0.464,
+       0.442,
+       0.279
+      ],
+      [
+       0.14,
+       0.318,
+       0.282,
+       0.557,
+       0.558,
+       0.435,
+       0.321,
+       0.247
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 4,
+     "worst_patches_used": false,
+     "traced_share": 0.135,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.12
+      },
+      {
+       "kind": "loop",
+       "name": "rows",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.009
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[i][k] * tmp[k][j];",
+       "share": 0.006
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 14,
+   "flow_seconds": 100,
+   "vtime_min": 15.3
+  },
+  {
+   "step": 11,
+   "time": "17:14:29",
+   "tool": "real_route",
+   "args": {
+    "design": "d9"
+   },
+   "rationale": "d9 延遲 48 cycles（比 d7 的 81 降了約 40%），所有迴圈 II=1，但 RouteVision 預測 4 個熱點，正好卡在門檻上限，需要真實繞線判斷是否可交。",
+   "result": {
+    "design": "d9",
+    "routable": false,
+    "true_hot_patches": 6,
+    "overflow": 0,
+    "max_patch_util": 0.689,
+    "util_map_8x8": "0.17 0.35 0.43 0.54 0.42 0.41 0.49 0.22\n0.30 0.45 0.44 0.63 0.54 0.57 0.54 0.38\n0.02 0.17 0.34 0.49 0.43 0.41 0.47 0.09\n0.08 0.31 0.32 0.33 0.37 0.32 0.25 0.00\n0.16 0.36 0.40 0.45 0.44 0.41 0.46 0.17\n0.31 0.45 0.67 0.64 0.52 0.56 0.47 0.17\n0.28 0.40 0.57 0.69 0.58 0.41 0.47 0.30\n0.09 0.29 0.30 0.63 0.62 0.39 0.29 0.27",
+    "time_left_min": 104
+   },
+   "cost": 5,
+   "cost_total": 19,
+   "flow_seconds": 7,
+   "vtime_min": 15.5
+  },
+  {
+   "step": 12,
+   "time": "17:16:17",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 4 dct8/rcols",
+     "set_directive_unroll -factor 4 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+     "set_directive_array_partition -type complete -dim 1 dct8 out"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d9 延遲 48 cycles 很有吸引力，但真實繞線有 6 個熱點（門檻 4），不可繞。directive 不變，只把 util 降到允許下限 0.55，讓擺放更分散，希望真實熱點降到 4 以下。若預測熱點降為 0–2，再 real_route 驗證。",
+   "result": {
+    "design": "d10",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll -factor 4 dct8/rcols",
+     "set_directive_unroll -factor 4 dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+     "set_directive_array_partition -type complete -dim 1 dct8 out"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 48,
+     "interval": 49,
+     "DSP": 44,
+     "FF": 3115,
+     "LUT": 2404,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows_rcols",
+      "trip": 16,
+      "latency": 21,
+      "II": 1
+     },
+     {
+      "loop": "cols_crows",
+      "trip": 16,
+      "latency": 20,
+      "II": 1
+     }
+    ],
+    "cells": 45407,
+    "area_um2": 66897.0,
+    "evaluations_left": 2,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 14,
+     "max_patch_util": 0.587,
+     "util_map_8x8": "0.20 0.38 0.39 0.49 0.53 0.43 0.47 0.22\n0.23 0.47 0.46 0.53 0.53 0.50 0.48 0.36\n0.03 0.20 0.39 0.49 0.54 0.41 0.35 0.10\n0.12 0.33 0.36 0.36 0.47 0.36 0.27 0.02\n0.18 0.38 0.41 0.48 0.52 0.50 0.43 0.13\n0.22 0.46 0.52 0.55 0.58 0.54 0.38 0.20\n0.26 0.40 0.53 0.57 0.59 0.47 0.42 0.31\n0.15 0.34 0.36 0.36 0.51 0.42 0.32 0.23",
+     "models_disagree_patches": 3,
+     "max_patch_std_across_models": 0.025,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.2,
+       0.381,
+       0.388,
+       0.493,
+       0.533,
+       0.431,
+       0.467,
+       0.219
+      ],
+      [
+       0.226,
+       0.472,
+       0.46,
+       0.534,
+       0.526,
+       0.495,
+       0.478,
+       0.355
+      ],
+      [
+       0.028,
+       0.197,
+       0.394,
+       0.487,
+       0.541,
+       0.411,
+       0.352,
+       0.096
+      ],
+      [
+       0.121,
+       0.325,
+       0.36,
+       0.357,
+       0.473,
+       0.357,
+       0.267,
+       0.025
+      ],
+      [
+       0.184,
+       0.378,
+       0.412,
+       0.477,
+       0.517,
+       0.501,
+       0.43,
+       0.134
+      ],
+      [
+       0.216,
+       0.462,
+       0.525,
+       0.552,
+       0.582,
+       0.542,
+       0.378,
+       0.2
+      ],
+      [
+       0.264,
+       0.397,
+       0.528,
+       0.574,
+       0.587,
+       0.473,
+       0.424,
+       0.314
+      ],
+      [
+       0.151,
+       0.345,
+       0.357,
+       0.357,
+       0.514,
+       0.417,
+       0.322,
+       0.229
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.134,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.129
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[i][k] * tmp[k][j];",
+       "share": 0.005
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 20,
+   "flow_seconds": 100,
+   "vtime_min": 17.2
+  },
+  {
+   "step": 13,
+   "time": "17:16:28",
+   "tool": "real_route",
+   "args": {
+    "design": "d10"
+   },
+   "rationale": "d10 與 d9 directive 相同、延遲 48 cycles，僅 util 改為 0.55，RouteVision 預測熱點降為 0。d9 在 0.69 最高使用率下真實有 6 個熱點，需確認降 util 後真實熱點是否真的 ≤4。",
+   "result": {
+    "design": "d10",
+    "routable": true,
+    "true_hot_patches": 0,
+    "overflow": 0,
+    "max_patch_util": 0.599,
+    "util_map_8x8": "0.21 0.35 0.37 0.50 0.45 0.39 0.47 0.20\n0.21 0.44 0.43 0.56 0.54 0.47 0.47 0.38\n0.01 0.17 0.32 0.47 0.47 0.37 0.38 0.09\n0.10 0.30 0.31 0.35 0.38 0.31 0.24 0.00\n0.15 0.31 0.35 0.40 0.43 0.47 0.39 0.11\n0.19 0.44 0.60 0.58 0.58 0.45 0.37 0.19\n0.22 0.34 0.51 0.54 0.53 0.44 0.40 0.32\n0.10 0.31 0.36 0.36 0.52 0.40 0.28 0.22",
+    "time_left_min": 103
+   },
+   "cost": 5,
+   "cost_total": 25,
+   "flow_seconds": 7,
+   "vtime_min": 17.4
+  },
+  {
+   "step": 14,
+   "time": "17:16:46",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll dct8/rcols",
+     "set_directive_unroll dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+     "set_directive_array_partition -type complete -dim 1 dct8 out"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d10 已可繞、48 cycles。要繼續降延遲，把 rcols/crows 完全展開（8 輸出並行），目標約 35–40 cycles。util 維持 0.55 以爭取擁擠空間。剩 2 次評估：若熱點超標或延遲沒改善，就停在 d10。",
+   "result": {
+    "design": "d11",
+    "error": "流程失敗（hls_failed）",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rcols",
+     "set_directive_pipeline -II 1 dct8/crows",
+     "set_directive_unroll dct8/rcols",
+     "set_directive_unroll dct8/crows",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+     "set_directive_array_partition -type complete -dim 1 dct8 out"
+    ],
+    "util": 0.55,
+    "evaluations_left": 1,
+    "hls_log": [
+     "ERROR: [HLS 214-274] In 'crows', Pragma conflict happens on 'UNROLL' and 'PIPELINE' pragmas: Complete unroll will break the target of other loop pragmas (../../kernels/dct8.cpp:29:5)",
+     "ERROR: [HLS 214-274] In 'rcols', Pragma conflict happens on 'UNROLL' and 'PIPELINE' pragmas: Complete unroll will break the target of other loop pragmas (../../kernels/dct8.cpp:19:5)",
+     "ERROR: [HLS 200-1715] Encountered problem during source synthesis"
+    ],
+    "time_left_min": 102
+   },
+   "cost": 1,
+   "cost_total": 26,
+   "flow_seconds": 12,
+   "vtime_min": 17.7
+  },
+  {
+   "step": 15,
+   "time": "17:18:32",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rows",
+     "set_directive_pipeline -II 1 dct8/cols",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+     "set_directive_array_partition -type complete -dim 1 dct8 out"
+    ],
+    "util": 0.55
+   },
+   "rationale": "rcols/crows 的 pipeline 與完全展開衝突，無法直接寫。等效做法是 pipeline 外層 rows/cols（II=1），讓 Vitis 把內層 j、k 全部展開，每 cycle 並行 64 個 MAC。預期延遲約 35–40 cycles。這是最後一次評估，若結果更快且預測不塞，再 real_route 驗證；否則交出已驗證的 d10。",
+   "result": {
+    "design": "d12",
+    "directives": [
+     "set_directive_pipeline -II 1 dct8/rows",
+     "set_directive_pipeline -II 1 dct8/cols",
+     "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+     "set_directive_array_partition -type complete -dim 2 dct8 in",
+     "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+     "set_directive_array_partition -type complete -dim 1 dct8 out"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 37,
+     "interval": 38,
+     "DSP": 66,
+     "FF": 9521,
+     "LUT": 5548,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "rows",
+      "trip": 8,
+      "latency": 13,
+      "II": 1
+     },
+     {
+      "loop": "cols",
+      "trip": 8,
+      "latency": 13,
+      "II": 1
+     }
+    ],
+    "cells": 42793,
+    "area_um2": 73976.0,
+    "evaluations_left": 0,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 11,
+     "max_patch_util": 0.569,
+     "util_map_8x8": "0.04 0.39 0.45 0.57 0.53 0.35 0.14 0.03\n0.19 0.44 0.46 0.53 0.45 0.38 0.31 0.22\n0.29 0.44 0.48 0.50 0.51 0.42 0.35 0.29\n0.27 0.41 0.41 0.42 0.46 0.44 0.37 0.30\n0.27 0.37 0.40 0.50 0.55 0.47 0.38 0.30\n0.10 0.32 0.48 0.55 0.52 0.50 0.40 0.24\n0.02 0.29 0.49 0.51 0.54 0.40 0.31 0.02\n0.02 0.23 0.44 0.46 0.50 0.29 0.25 0.02",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.028,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.035,
+       0.386,
+       0.454,
+       0.569,
+       0.535,
+       0.346,
+       0.138,
+       0.031
+      ],
+      [
+       0.194,
+       0.436,
+       0.458,
+       0.527,
+       0.454,
+       0.382,
+       0.307,
+       0.22
+      ],
+      [
+       0.289,
+       0.44,
+       0.479,
+       0.499,
+       0.51,
+       0.418,
+       0.355,
+       0.294
+      ],
+      [
+       0.265,
+       0.409,
+       0.409,
+       0.42,
+       0.461,
+       0.442,
+       0.372,
+       0.305
+      ],
+      [
+       0.267,
+       0.371,
+       0.396,
+       0.5,
+       0.547,
+       0.469,
+       0.379,
+       0.299
+      ],
+      [
+       0.102,
+       0.318,
+       0.479,
+       0.547,
+       0.52,
+       0.499,
+       0.403,
+       0.243
+      ],
+      [
+       0.021,
+       0.293,
+       0.487,
+       0.511,
+       0.535,
+       0.401,
+       0.314,
+       0.023
+      ],
+      [
+       0.022,
+       0.233,
+       0.44,
+       0.459,
+       0.503,
+       0.285,
+       0.252,
+       0.021
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.244,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "cols",
+       "line": 27,
+       "code": "for (int j = 0; j < 8; j++) {",
+       "share": 0.126
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 14,
+       "code": "void dct8(short in[8][8], short out[8][8]) {",
+       "share": 0.059
+      },
+      {
+       "kind": "loop",
+       "name": "rows",
+       "line": 17,
+       "code": "for (int i = 0; i < 8; i++) {",
+       "share": 0.047
+      },
+      {
+       "kind": "array",
+       "name": "tmp",
+       "line": 15,
+       "code": "int tmp[8][8];",
+       "share": 0.005
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "for (int k = 0; k < 8; k++) acc += COEF[i][k] * tmp[k][j];",
+       "share": 0.004
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 27,
+   "flow_seconds": 97,
+   "vtime_min": 19.4
+  },
+  {
+   "step": 16,
+   "time": "17:18:54",
+   "tool": "real_route",
+   "args": {
+    "design": "d12"
+   },
+   "rationale": "d12 延遲 37 cycles，是所有可用設計中最低的，RouteVision 預測 0 熱點且模型意見一致。評估額度已用完，real_route 是交出前唯一的真實驗證，必須確認它真的可繞；若失敗則退回已驗證的 d10。",
+   "result": {
+    "design": "d12",
+    "routable": true,
+    "true_hot_patches": 0,
+    "overflow": 0,
+    "max_patch_util": 0.549,
+    "util_map_8x8": "0.01 0.35 0.39 0.55 0.47 0.28 0.11 0.01\n0.17 0.37 0.40 0.41 0.36 0.31 0.24 0.17\n0.26 0.32 0.36 0.36 0.45 0.38 0.33 0.26\n0.24 0.35 0.36 0.36 0.36 0.36 0.34 0.31\n0.23 0.36 0.38 0.34 0.41 0.35 0.37 0.31\n0.08 0.28 0.44 0.45 0.37 0.37 0.33 0.24\n0.00 0.26 0.37 0.45 0.41 0.32 0.24 0.00\n0.00 0.20 0.39 0.37 0.48 0.31 0.24 0.00",
+    "time_left_min": 100
+   },
+   "cost": 5,
+   "cost_total": 32,
+   "flow_seconds": 19,
+   "vtime_min": 19.7
+  },
+  {
+   "step": 17,
+   "time": "17:18:59",
+   "tool": "finish",
+   "args": {
+    "design": "d12"
+   },
+   "rationale": "d12 是所有已評估設計中延遲最低且真實可繞的：HLS 延遲 37 cycles（基準 d1 為 5410，約快 146 倍），real_route 結果 routable=true、overflow 0、真實熱點 0、最高使用率 0.549。directive：rows、cols 各 pipeline II=1（內層 j、k 由 Vitis 全部展開，每 cycle 並行 64 個 MAC）；COEF 完全分割；in 分割第 2 維、tmp 與 out 分割第 1 維，以支援並行讀寫埠；util 0.55。\n\n探索過程：d2（僅 pipeline rcols/crows）146 cycles；d3（外層 rows/cols 展開 2 倍）198 cycles 且 21 個預測熱點，反而變慢；d4（rcols/crows 展開 2 倍、in/tmp 雙維完全分割）81 cycles 但預測 24 個熱點，降 util 無效；d6（分割改為最小必要）81 cycles、面積較小；d7（同 d6，util 0.6）真實可繞；d8（展開 4 倍）65 cycles 但 cols 因 out 寫入衝突 II=2；d9（加 out 分割）48 cycles 但真實 6 個熱點不可繞；d10（d9 + util 0.55）48 cycles 真實可繞；d11（rcols/crows 完全展開）與 pipeline 衝突，HLS 失敗；d12（pipeline 外層 rows/cols，內層自動展開）37 cycles 真實可繞。\n\n停止原因：評估額度（12 次）已用完，d12 已經過 real_route 驗證。更激進的方向（例如再加寬或改為 dataflow）都已超出剩餘額度，且 d12 的真實最高使用率僅 0.549，仍有擁擠餘裕，但未測試，故不交出未驗證的設計。",
+   "result": {
+    "accepted": "d12",
+    "verified_before_submit": true,
+    "auto": false
+   },
+   "cost": 0,
+   "cost_total": 32,
+   "flow_seconds": 0
+  }
+ ],
+ "evaluated": [
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "d6",
+  "d7",
+  "d8",
+  "d9",
+  "d10",
+  "d11",
+  "d12"
+ ],
+ "routed": [
+  "d7",
+  "d9",
+  "d10",
+  "d12"
+ ],
+ "cost": 32,
+ "flow_seconds": 1094,
+ "finished": {
+  "design": "d12",
+  "directives": [
+   "set_directive_pipeline -II 1 dct8/rows",
+   "set_directive_pipeline -II 1 dct8/cols",
+   "set_directive_array_partition -type complete -dim 0 dct8 COEF",
+   "set_directive_array_partition -type complete -dim 2 dct8 in",
+   "set_directive_array_partition -type complete -dim 1 dct8 tmp",
+   "set_directive_array_partition -type complete -dim 1 dct8 out"
+  ],
+  "util": 0.55,
+  "latency": 37,
+  "cells": 42793,
+  "verified_before_submit": true,
+  "true": {
+   "hot": 0,
+   "overflow": 0,
+   "max": 0.549,
+   "patches": [
+    [
+     0.012,
+     0.355,
+     0.386,
+     0.549,
+     0.472,
+     0.275,
+     0.107,
+     0.008
+    ],
+    [
+     0.165,
+     0.368,
+     0.399,
+     0.408,
+     0.356,
+     0.312,
+     0.239,
+     0.166
+    ],
+    [
+     0.262,
+     0.324,
+     0.362,
+     0.365,
+     0.446,
+     0.375,
+     0.325,
+     0.259
+    ],
+    [
+     0.24,
+     0.348,
+     0.356,
+     0.363,
+     0.358,
+     0.362,
+     0.337,
+     0.314
+    ],
+    [
+     0.228,
+     0.36,
+     0.38,
+     0.342,
+     0.405,
+     0.351,
+     0.371,
+     0.308
+    ],
+    [
+     0.084,
+     0.277,
+     0.437,
+     0.45,
+     0.371,
+     0.369,
+     0.33,
+     0.238
+    ],
+    [
+     0.0,
+     0.259,
+     0.371,
+     0.447,
+     0.411,
+     0.315,
+     0.24,
+     0.0
+    ],
+    [
+     0.0,
+     0.203,
+     0.387,
+     0.372,
+     0.482,
+     0.308,
+     0.237,
+     0.0
+    ]
+   ],
+   "routable": true
+  },
+  "feasible": true,
+  "vs_best_of_36": null,
+  "beats_best_of_36": false,
+  "evaluations": 12,
+  "routes": 4,
+  "iter_routes": 3,
+  "auto_finished": false,
+  "vtime_min": 19.8,
+  "new_designs": 12,
+  "scoring_route_seconds": 0
+ },
+ "group": "B",
+ "assist": [],
+ "budget_min": 120,
+ "soft_min": 100,
+ "t0": 1797065916.3340373,
+ "tool_wall": 1127.489345550537,
+ "charged": 1094.0,
+ "transcript": "1212_165836_504f.transcript.jsonl",
+ "wall_seconds": 1227
+}

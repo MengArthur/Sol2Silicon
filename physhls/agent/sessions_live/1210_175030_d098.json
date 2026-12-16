@@ -1,0 +1,3967 @@
+{
+ "session": "1210_175030_d098",
+ "mode": "live",
+ "kernel": "hist",
+ "level": "rv_trace",
+ "level_text": "HLS 報告 + RouteVision 壅塞預測 + 熱點溯源（熱點對應到哪幾行 C 程式、哪個迴圈或陣列）",
+ "objective": "min_latency",
+ "objective_text": "目標：在「真實繞線可行」（沒有 overflow，且 8×8 共 64 個區塊中熱點不超過 4 個）的前提下，延遲（cycles）越低越好。",
+ "agent": "claude-code/haiku/medium/grpB",
+ "tag": "rep1",
+ "fake": false,
+ "max_evaluations": 12,
+ "started": "2026-12-10 17:50:31",
+ "designs": {
+  "d1": {
+   "key": "hist_da39a3ee5e_u70",
+   "run": "~/rv_final/work/live_runs/hist_da39a3ee5e_u70",
+   "directives": [],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 1123,
+   "pred": {
+    "hot": 0,
+    "max": 0.467,
+    "patches": [
+     [
+      0.148,
+      0.243,
+      0.245,
+      0.443,
+      0.467,
+      0.214,
+      0.208,
+      0.165
+     ],
+     [
+      0.207,
+      0.334,
+      0.367,
+      0.423,
+      0.429,
+      0.304,
+      0.27,
+      0.218
+     ],
+     [
+      0.207,
+      0.33,
+      0.367,
+      0.459,
+      0.428,
+      0.333,
+      0.295,
+      0.218
+     ],
+     [
+      0.213,
+      0.364,
+      0.403,
+      0.444,
+      0.402,
+      0.347,
+      0.297,
+      0.219
+     ],
+     [
+      0.201,
+      0.312,
+      0.371,
+      0.39,
+      0.343,
+      0.342,
+      0.279,
+      0.199
+     ],
+     [
+      0.177,
+      0.292,
+      0.357,
+      0.318,
+      0.319,
+      0.3,
+      0.261,
+      0.193
+     ],
+     [
+      0.109,
+      0.247,
+      0.29,
+      0.307,
+      0.272,
+      0.242,
+      0.229,
+      0.124
+     ],
+     [
+      0.027,
+      0.031,
+      0.042,
+      0.048,
+      0.039,
+      0.036,
+      0.024,
+      0.027
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   }
+  },
+  "d2": {
+   "key": "hist_6c00963b58_u70",
+   "run": "~/rv_final/work/live_runs/hist_6c00963b58_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_array_partition -type complete hist local"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 294,
+   "pred": {
+    "hot": 0,
+    "max": 0.547,
+    "patches": [
+     [
+      0.036,
+      0.078,
+      0.11,
+      0.116,
+      0.122,
+      0.101,
+      0.075,
+      0.029
+     ],
+     [
+      0.191,
+      0.403,
+      0.451,
+      0.46,
+      0.471,
+      0.413,
+      0.381,
+      0.133
+     ],
+     [
+      0.258,
+      0.466,
+      0.482,
+      0.515,
+      0.5,
+      0.486,
+      0.462,
+      0.177
+     ],
+     [
+      0.302,
+      0.478,
+      0.517,
+      0.503,
+      0.546,
+      0.506,
+      0.52,
+      0.2
+     ],
+     [
+      0.295,
+      0.505,
+      0.541,
+      0.533,
+      0.54,
+      0.535,
+      0.534,
+      0.216
+     ],
+     [
+      0.309,
+      0.521,
+      0.542,
+      0.525,
+      0.547,
+      0.543,
+      0.527,
+      0.22
+     ],
+     [
+      0.313,
+      0.529,
+      0.511,
+      0.531,
+      0.516,
+      0.518,
+      0.522,
+      0.224
+     ],
+     [
+      0.236,
+      0.414,
+      0.39,
+      0.478,
+      0.439,
+      0.379,
+      0.382,
+      0.139
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   }
+  },
+  "d3": {
+   "key": "hist_34e359e2b6_u70",
+   "run": "~/rv_final/work/live_runs/hist_34e359e2b6_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_array_partition -type complete hist local",
+    "set_directive_unroll hist/init",
+    "set_directive_unroll hist/out"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 276,
+   "pred": {
+    "hot": 0,
+    "max": 0.598,
+    "patches": [
+     [
+      0.025,
+      0.029,
+      0.032,
+      0.079,
+      0.087,
+      0.085,
+      0.063,
+      0.037
+     ],
+     [
+      0.155,
+      0.329,
+      0.349,
+      0.369,
+      0.393,
+      0.433,
+      0.397,
+      0.219
+     ],
+     [
+      0.277,
+      0.466,
+      0.475,
+      0.481,
+      0.509,
+      0.484,
+      0.467,
+      0.335
+     ],
+     [
+      0.281,
+      0.484,
+      0.511,
+      0.532,
+      0.522,
+      0.52,
+      0.484,
+      0.338
+     ],
+     [
+      0.272,
+      0.504,
+      0.521,
+      0.52,
+      0.532,
+      0.523,
+      0.505,
+      0.299
+     ],
+     [
+      0.281,
+      0.504,
+      0.509,
+      0.556,
+      0.524,
+      0.54,
+      0.491,
+      0.331
+     ],
+     [
+      0.297,
+      0.498,
+      0.541,
+      0.598,
+      0.539,
+      0.522,
+      0.498,
+      0.306
+     ],
+     [
+      0.158,
+      0.31,
+      0.367,
+      0.492,
+      0.455,
+      0.396,
+      0.331,
+      0.207
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   },
+   "true": {
+    "hot": 34,
+    "overflow": 0,
+    "max": 0.933,
+    "patches": [
+     [
+      0.0,
+      0.015,
+      0.016,
+      0.098,
+      0.105,
+      0.097,
+      0.07,
+      0.007
+     ],
+     [
+      0.179,
+      0.51,
+      0.585,
+      0.601,
+      0.623,
+      0.676,
+      0.635,
+      0.243
+     ],
+     [
+      0.406,
+      0.601,
+      0.612,
+      0.661,
+      0.705,
+      0.588,
+      0.615,
+      0.425
+     ],
+     [
+      0.445,
+      0.671,
+      0.715,
+      0.742,
+      0.765,
+      0.734,
+      0.71,
+      0.481
+     ],
+     [
+      0.408,
+      0.785,
+      0.815,
+      0.754,
+      0.816,
+      0.743,
+      0.686,
+      0.402
+     ],
+     [
+      0.384,
+      0.802,
+      0.769,
+      0.854,
+      0.93,
+      0.788,
+      0.709,
+      0.432
+     ],
+     [
+      0.385,
+      0.85,
+      0.824,
+      0.933,
+      0.843,
+      0.77,
+      0.818,
+      0.388
+     ],
+     [
+      0.14,
+      0.437,
+      0.519,
+      0.592,
+      0.614,
+      0.538,
+      0.482,
+      0.206
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d4": {
+   "key": "hist_675e107336_u70",
+   "run": "~/rv_final/work/live_runs/hist_675e107336_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_unroll -factor 2 hist/acc",
+    "set_directive_array_partition -type complete hist local",
+    "set_directive_array_partition -type cyclic -factor 2 hist in",
+    "set_directive_unroll hist/init",
+    "set_directive_unroll hist/out"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 148,
+   "pred": {
+    "hot": 29,
+    "max": 0.753,
+    "patches": [
+     [
+      0.288,
+      0.389,
+      0.434,
+      0.474,
+      0.528,
+      0.502,
+      0.231,
+      0.031
+     ],
+     [
+      0.432,
+      0.606,
+      0.628,
+      0.658,
+      0.654,
+      0.646,
+      0.484,
+      0.082
+     ],
+     [
+      0.431,
+      0.588,
+      0.673,
+      0.662,
+      0.654,
+      0.637,
+      0.534,
+      0.066
+     ],
+     [
+      0.64,
+      0.673,
+      0.726,
+      0.749,
+      0.703,
+      0.683,
+      0.576,
+      0.13
+     ],
+     [
+      0.602,
+      0.683,
+      0.712,
+      0.753,
+      0.692,
+      0.638,
+      0.569,
+      0.135
+     ],
+     [
+      0.524,
+      0.653,
+      0.645,
+      0.712,
+      0.668,
+      0.641,
+      0.566,
+      0.117
+     ],
+     [
+      0.438,
+      0.568,
+      0.597,
+      0.665,
+      0.652,
+      0.629,
+      0.585,
+      0.107
+     ],
+     [
+      0.29,
+      0.436,
+      0.49,
+      0.483,
+      0.499,
+      0.394,
+      0.272,
+      0.038
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   }
+  },
+  "d5": {
+   "key": "hist_675e107336_u55",
+   "run": "~/rv_final/work/live_runs/hist_675e107336_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_unroll -factor 2 hist/acc",
+    "set_directive_array_partition -type complete hist local",
+    "set_directive_array_partition -type cyclic -factor 2 hist in",
+    "set_directive_unroll hist/init",
+    "set_directive_unroll hist/out"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 148,
+   "pred": {
+    "hot": 16,
+    "max": 0.703,
+    "patches": [
+     [
+      0.234,
+      0.336,
+      0.284,
+      0.308,
+      0.288,
+      0.24,
+      0.126,
+      0.027
+     ],
+     [
+      0.349,
+      0.491,
+      0.515,
+      0.512,
+      0.521,
+      0.522,
+      0.354,
+      0.03
+     ],
+     [
+      0.39,
+      0.585,
+      0.645,
+      0.557,
+      0.613,
+      0.597,
+      0.411,
+      0.039
+     ],
+     [
+      0.498,
+      0.653,
+      0.703,
+      0.654,
+      0.632,
+      0.587,
+      0.428,
+      0.041
+     ],
+     [
+      0.535,
+      0.688,
+      0.642,
+      0.625,
+      0.626,
+      0.6,
+      0.445,
+      0.042
+     ],
+     [
+      0.463,
+      0.615,
+      0.646,
+      0.613,
+      0.561,
+      0.565,
+      0.427,
+      0.043
+     ],
+     [
+      0.417,
+      0.601,
+      0.665,
+      0.66,
+      0.578,
+      0.545,
+      0.391,
+      0.032
+     ],
+     [
+      0.299,
+      0.501,
+      0.557,
+      0.537,
+      0.447,
+      0.362,
+      0.136,
+      0.031
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   },
+   "true": {
+    "hot": 38,
+    "overflow": 0,
+    "max": 0.933,
+    "patches": [
+     [
+      0.268,
+      0.537,
+      0.433,
+      0.459,
+      0.426,
+      0.343,
+      0.142,
+      0.0
+     ],
+     [
+      0.571,
+      0.755,
+      0.837,
+      0.784,
+      0.761,
+      0.744,
+      0.467,
+      0.006
+     ],
+     [
+      0.649,
+      0.821,
+      0.876,
+      0.74,
+      0.776,
+      0.745,
+      0.613,
+      0.018
+     ],
+     [
+      0.668,
+      0.885,
+      0.902,
+      0.81,
+      0.785,
+      0.787,
+      0.657,
+      0.018
+     ],
+     [
+      0.732,
+      0.933,
+      0.863,
+      0.809,
+      0.817,
+      0.809,
+      0.617,
+      0.018
+     ],
+     [
+      0.679,
+      0.826,
+      0.832,
+      0.816,
+      0.748,
+      0.787,
+      0.598,
+      0.016
+     ],
+     [
+      0.615,
+      0.827,
+      0.851,
+      0.887,
+      0.756,
+      0.794,
+      0.544,
+      0.006
+     ],
+     [
+      0.311,
+      0.524,
+      0.527,
+      0.545,
+      0.5,
+      0.425,
+      0.115,
+      0.0
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d6": {
+   "key": "hist_007257f3b2_u70",
+   "run": "~/rv_final/work/live_runs/hist_007257f3b2_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_array_partition -type cyclic -factor 4 hist local",
+    "set_directive_pipeline -II 1 hist/init",
+    "set_directive_pipeline -II 1 hist/out"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 588,
+   "pred": {
+    "hot": 0,
+    "max": 0.475,
+    "patches": [
+     [
+      0.026,
+      0.028,
+      0.063,
+      0.079,
+      0.064,
+      0.07,
+      0.032,
+      0.028
+     ],
+     [
+      0.089,
+      0.208,
+      0.283,
+      0.299,
+      0.283,
+      0.278,
+      0.223,
+      0.104
+     ],
+     [
+      0.205,
+      0.324,
+      0.403,
+      0.398,
+      0.393,
+      0.406,
+      0.322,
+      0.213
+     ],
+     [
+      0.224,
+      0.316,
+      0.446,
+      0.425,
+      0.432,
+      0.412,
+      0.334,
+      0.226
+     ],
+     [
+      0.212,
+      0.33,
+      0.454,
+      0.381,
+      0.404,
+      0.428,
+      0.296,
+      0.23
+     ],
+     [
+      0.214,
+      0.318,
+      0.424,
+      0.399,
+      0.379,
+      0.382,
+      0.297,
+      0.231
+     ],
+     [
+      0.215,
+      0.323,
+      0.415,
+      0.475,
+      0.372,
+      0.396,
+      0.336,
+      0.23
+     ],
+     [
+      0.172,
+      0.215,
+      0.307,
+      0.397,
+      0.353,
+      0.243,
+      0.222,
+      0.202
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   },
+   "true": {
+    "hot": 3,
+    "overflow": 0,
+    "max": 0.849,
+    "patches": [
+     [
+      0.0,
+      0.005,
+      0.083,
+      0.102,
+      0.078,
+      0.093,
+      0.013,
+      0.0
+     ],
+     [
+      0.094,
+      0.282,
+      0.351,
+      0.393,
+      0.362,
+      0.369,
+      0.299,
+      0.125
+     ],
+     [
+      0.266,
+      0.371,
+      0.508,
+      0.5,
+      0.482,
+      0.51,
+      0.358,
+      0.304
+     ],
+     [
+      0.315,
+      0.348,
+      0.496,
+      0.514,
+      0.464,
+      0.471,
+      0.395,
+      0.295
+     ],
+     [
+      0.263,
+      0.441,
+      0.536,
+      0.438,
+      0.449,
+      0.503,
+      0.395,
+      0.349
+     ],
+     [
+      0.304,
+      0.394,
+      0.516,
+      0.553,
+      0.479,
+      0.51,
+      0.415,
+      0.33
+     ],
+     [
+      0.31,
+      0.508,
+      0.694,
+      0.849,
+      0.6,
+      0.651,
+      0.46,
+      0.343
+     ],
+     [
+      0.226,
+      0.32,
+      0.346,
+      0.452,
+      0.488,
+      0.371,
+      0.334,
+      0.279
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d7": {
+   "key": "hist_be65cd690e_u70",
+   "run": "~/rv_final/work/live_runs/hist_be65cd690e_u70",
+   "directives": [
+    "set_directive_pipeline -II 2 hist/acc",
+    "set_directive_unroll -factor 2 hist/acc",
+    "set_directive_array_partition -type cyclic -factor 4 hist local",
+    "set_directive_pipeline -II 1 hist/init",
+    "set_directive_pipeline -II 1 hist/out"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 588,
+   "pred": {
+    "hot": 0,
+    "max": 0.464,
+    "patches": [
+     [
+      0.026,
+      0.054,
+      0.085,
+      0.107,
+      0.106,
+      0.076,
+      0.037,
+      0.027
+     ],
+     [
+      0.117,
+      0.254,
+      0.279,
+      0.293,
+      0.295,
+      0.277,
+      0.26,
+      0.081
+     ],
+     [
+      0.201,
+      0.306,
+      0.34,
+      0.364,
+      0.35,
+      0.352,
+      0.344,
+      0.183
+     ],
+     [
+      0.226,
+      0.336,
+      0.363,
+      0.393,
+      0.377,
+      0.371,
+      0.332,
+      0.202
+     ],
+     [
+      0.208,
+      0.347,
+      0.347,
+      0.375,
+      0.369,
+      0.369,
+      0.337,
+      0.225
+     ],
+     [
+      0.229,
+      0.358,
+      0.344,
+      0.361,
+      0.355,
+      0.354,
+      0.354,
+      0.235
+     ],
+     [
+      0.228,
+      0.369,
+      0.371,
+      0.451,
+      0.421,
+      0.386,
+      0.382,
+      0.234
+     ],
+     [
+      0.173,
+      0.244,
+      0.349,
+      0.464,
+      0.433,
+      0.307,
+      0.267,
+      0.184
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   }
+  },
+  "d8": {
+   "key": "hist_6c00963b58_u55",
+   "run": "~/rv_final/work/live_runs/hist_6c00963b58_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_array_partition -type complete hist local"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 294,
+   "pred": {
+    "hot": 0,
+    "max": 0.545,
+    "patches": [
+     [
+      0.025,
+      0.129,
+      0.278,
+      0.288,
+      0.295,
+      0.307,
+      0.293,
+      0.226
+     ],
+     [
+      0.028,
+      0.272,
+      0.454,
+      0.455,
+      0.452,
+      0.44,
+      0.449,
+      0.331
+     ],
+     [
+      0.029,
+      0.288,
+      0.475,
+      0.445,
+      0.461,
+      0.469,
+      0.479,
+      0.334
+     ],
+     [
+      0.031,
+      0.295,
+      0.478,
+      0.474,
+      0.483,
+      0.476,
+      0.514,
+      0.385
+     ],
+     [
+      0.03,
+      0.235,
+      0.454,
+      0.47,
+      0.479,
+      0.429,
+      0.545,
+      0.396
+     ],
+     [
+      0.028,
+      0.202,
+      0.469,
+      0.48,
+      0.471,
+      0.426,
+      0.465,
+      0.328
+     ],
+     [
+      0.026,
+      0.189,
+      0.457,
+      0.467,
+      0.454,
+      0.457,
+      0.451,
+      0.304
+     ],
+     [
+      0.028,
+      0.101,
+      0.33,
+      0.335,
+      0.325,
+      0.294,
+      0.303,
+      0.226
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   },
+   "true": {
+    "hot": 29,
+    "overflow": 0,
+    "max": 0.862,
+    "patches": [
+     [
+      0.0,
+      0.138,
+      0.453,
+      0.458,
+      0.479,
+      0.46,
+      0.436,
+      0.31
+     ],
+     [
+      0.0,
+      0.361,
+      0.662,
+      0.645,
+      0.674,
+      0.596,
+      0.673,
+      0.523
+     ],
+     [
+      0.0,
+      0.344,
+      0.711,
+      0.533,
+      0.688,
+      0.775,
+      0.756,
+      0.47
+     ],
+     [
+      0.0,
+      0.361,
+      0.77,
+      0.677,
+      0.719,
+      0.761,
+      0.711,
+      0.501
+     ],
+     [
+      0.0,
+      0.252,
+      0.808,
+      0.719,
+      0.728,
+      0.699,
+      0.862,
+      0.604
+     ],
+     [
+      0.0,
+      0.221,
+      0.692,
+      0.676,
+      0.713,
+      0.76,
+      0.766,
+      0.56
+     ],
+     [
+      0.0,
+      0.208,
+      0.621,
+      0.655,
+      0.628,
+      0.65,
+      0.631,
+      0.577
+     ],
+     [
+      0.0,
+      0.073,
+      0.448,
+      0.524,
+      0.502,
+      0.433,
+      0.446,
+      0.283
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d9": {
+   "key": "hist_9dbf9e7225_u70",
+   "run": "~/rv_final/work/live_runs/hist_9dbf9e7225_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_array_partition -type cyclic -factor 4 hist local",
+    "set_directive_unroll hist/init",
+    "set_directive_unroll hist/out"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 536,
+   "pred": {
+    "hot": 10,
+    "max": 0.783,
+    "patches": [
+     [
+      0.028,
+      0.166,
+      0.232,
+      0.252,
+      0.252,
+      0.293,
+      0.255,
+      0.156
+     ],
+     [
+      0.049,
+      0.348,
+      0.41,
+      0.443,
+      0.452,
+      0.445,
+      0.42,
+      0.319
+     ],
+     [
+      0.086,
+      0.428,
+      0.483,
+      0.519,
+      0.543,
+      0.543,
+      0.491,
+      0.368
+     ],
+     [
+      0.06,
+      0.432,
+      0.554,
+      0.638,
+      0.689,
+      0.649,
+      0.639,
+      0.626
+     ],
+     [
+      0.063,
+      0.426,
+      0.562,
+      0.681,
+      0.783,
+      0.758,
+      0.73,
+      0.751
+     ],
+     [
+      0.089,
+      0.447,
+      0.489,
+      0.524,
+      0.53,
+      0.546,
+      0.498,
+      0.363
+     ],
+     [
+      0.085,
+      0.389,
+      0.418,
+      0.438,
+      0.418,
+      0.428,
+      0.389,
+      0.298
+     ],
+     [
+      0.052,
+      0.248,
+      0.261,
+      0.252,
+      0.261,
+      0.283,
+      0.265,
+      0.195
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   }
+  },
+  "d10": {
+   "key": "hist_8ac7ebcfc0_u70",
+   "run": "~/rv_final/work/live_runs/hist_8ac7ebcfc0_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_array_partition -type cyclic -factor 4 hist local",
+    "set_directive_unroll hist/init",
+    "set_directive_pipeline -II 1 hist/out"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 556,
+   "pred": {
+    "hot": 0,
+    "max": 0.451,
+    "patches": [
+     [
+      0.026,
+      0.037,
+      0.066,
+      0.068,
+      0.077,
+      0.057,
+      0.028,
+      0.027
+     ],
+     [
+      0.102,
+      0.284,
+      0.319,
+      0.306,
+      0.314,
+      0.291,
+      0.244,
+      0.103
+     ],
+     [
+      0.186,
+      0.356,
+      0.399,
+      0.39,
+      0.404,
+      0.367,
+      0.335,
+      0.19
+     ],
+     [
+      0.244,
+      0.368,
+      0.43,
+      0.418,
+      0.419,
+      0.388,
+      0.373,
+      0.226
+     ],
+     [
+      0.226,
+      0.369,
+      0.406,
+      0.407,
+      0.396,
+      0.392,
+      0.37,
+      0.235
+     ],
+     [
+      0.23,
+      0.375,
+      0.385,
+      0.391,
+      0.395,
+      0.379,
+      0.381,
+      0.224
+     ],
+     [
+      0.24,
+      0.392,
+      0.434,
+      0.451,
+      0.399,
+      0.389,
+      0.402,
+      0.241
+     ],
+     [
+      0.176,
+      0.276,
+      0.3,
+      0.426,
+      0.433,
+      0.305,
+      0.3,
+      0.198
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   },
+   "true": {
+    "hot": 6,
+    "overflow": 0,
+    "max": 0.952,
+    "patches": [
+     [
+      0.0,
+      0.015,
+      0.075,
+      0.092,
+      0.083,
+      0.064,
+      0.018,
+      0.0
+     ],
+     [
+      0.117,
+      0.395,
+      0.415,
+      0.416,
+      0.432,
+      0.459,
+      0.357,
+      0.116
+     ],
+     [
+      0.244,
+      0.465,
+      0.545,
+      0.575,
+      0.608,
+      0.516,
+      0.464,
+      0.262
+     ],
+     [
+      0.336,
+      0.505,
+      0.508,
+      0.494,
+      0.553,
+      0.418,
+      0.501,
+      0.374
+     ],
+     [
+      0.323,
+      0.538,
+      0.553,
+      0.588,
+      0.561,
+      0.484,
+      0.481,
+      0.395
+     ],
+     [
+      0.356,
+      0.54,
+      0.52,
+      0.697,
+      0.592,
+      0.551,
+      0.523,
+      0.369
+     ],
+     [
+      0.3,
+      0.537,
+      0.726,
+      0.952,
+      0.668,
+      0.685,
+      0.551,
+      0.328
+     ],
+     [
+      0.229,
+      0.401,
+      0.385,
+      0.512,
+      0.543,
+      0.396,
+      0.389,
+      0.231
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d11": {
+   "key": "hist_8ac7ebcfc0_u55",
+   "run": "~/rv_final/work/live_runs/hist_8ac7ebcfc0_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 hist/acc",
+    "set_directive_array_partition -type cyclic -factor 4 hist local",
+    "set_directive_unroll hist/init",
+    "set_directive_pipeline -II 1 hist/out"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 556,
+   "pred": {
+    "hot": 0,
+    "max": 0.442,
+    "patches": [
+     [
+      0.152,
+      0.231,
+      0.221,
+      0.213,
+      0.207,
+      0.209,
+      0.117,
+      0.026
+     ],
+     [
+      0.23,
+      0.323,
+      0.319,
+      0.316,
+      0.288,
+      0.315,
+      0.217,
+      0.026
+     ],
+     [
+      0.273,
+      0.388,
+      0.371,
+      0.347,
+      0.364,
+      0.378,
+      0.217,
+      0.027
+     ],
+     [
+      0.385,
+      0.402,
+      0.386,
+      0.368,
+      0.395,
+      0.385,
+      0.241,
+      0.028
+     ],
+     [
+      0.442,
+      0.412,
+      0.367,
+      0.348,
+      0.377,
+      0.354,
+      0.239,
+      0.028
+     ],
+     [
+      0.263,
+      0.345,
+      0.375,
+      0.344,
+      0.339,
+      0.329,
+      0.216,
+      0.029
+     ],
+     [
+      0.253,
+      0.378,
+      0.36,
+      0.348,
+      0.343,
+      0.315,
+      0.194,
+      0.027
+     ],
+     [
+      0.17,
+      0.202,
+      0.204,
+      0.2,
+      0.203,
+      0.181,
+      0.081,
+      0.029
+     ]
+    ],
+    "model": "leave-hist-out ensemble of 3"
+   },
+   "true": {
+    "hot": 6,
+    "overflow": 0,
+    "max": 0.761,
+    "patches": [
+     [
+      0.199,
+      0.373,
+      0.384,
+      0.332,
+      0.3,
+      0.29,
+      0.171,
+      0.0
+     ],
+     [
+      0.304,
+      0.446,
+      0.437,
+      0.476,
+      0.389,
+      0.403,
+      0.331,
+      0.001
+     ],
+     [
+      0.375,
+      0.638,
+      0.486,
+      0.449,
+      0.466,
+      0.486,
+      0.311,
+      0.001
+     ],
+     [
+      0.457,
+      0.686,
+      0.612,
+      0.55,
+      0.58,
+      0.525,
+      0.417,
+      0.0
+     ],
+     [
+      0.445,
+      0.761,
+      0.61,
+      0.572,
+      0.569,
+      0.53,
+      0.301,
+      0.0
+     ],
+     [
+      0.361,
+      0.617,
+      0.558,
+      0.487,
+      0.422,
+      0.416,
+      0.304,
+      0.0
+     ],
+     [
+      0.322,
+      0.543,
+      0.548,
+      0.57,
+      0.51,
+      0.42,
+      0.221,
+      0.0
+     ],
+     [
+      0.191,
+      0.307,
+      0.361,
+      0.328,
+      0.321,
+      0.236,
+      0.066,
+      0.0
+     ]
+    ],
+    "routable": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "time": "17:50:39",
+   "tool": "evaluate",
+   "args": {
+    "directives": [],
+    "util": 0.7
+   },
+   "rationale": "先跑空 directive 的基準線（util 0.7），了解預設延遲、各迴圈 II 與 RouteVision 熱點，作為之後比較的起點。",
+   "result": {
+    "design": "d1",
+    "directives": [
+     "（無：Vitis 預設）"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 1123,
+     "interval": 1124,
+     "DSP": 0,
+     "FF": 72,
+     "LUT": 236,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "init",
+      "trip": 32,
+      "latency": 32
+     },
+     {
+      "loop": "acc",
+      "trip": 256,
+      "latency": 1024
+     },
+     {
+      "loop": "out",
+      "trip": 32,
+      "latency": 64
+     }
+    ],
+    "cells": 3385,
+    "area_um2": 8497.0,
+    "evaluations_left": 11,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 0,
+     "max_patch_util": 0.467,
+     "util_map_8x8": "0.15 0.24 0.25 0.44 0.47 0.21 0.21 0.17\n0.21 0.33 0.37 0.42 0.43 0.30 0.27 0.22\n0.21 0.33 0.37 0.46 0.43 0.33 0.29 0.22\n0.21 0.36 0.40 0.44 0.40 0.35 0.30 0.22\n0.20 0.31 0.37 0.39 0.34 0.34 0.28 0.20\n0.18 0.29 0.36 0.32 0.32 0.30 0.26 0.19\n0.11 0.25 0.29 0.31 0.27 0.24 0.23 0.12\n0.03 0.03 0.04 0.05 0.04 0.04 0.02 0.03",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.044,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.148,
+       0.243,
+       0.245,
+       0.443,
+       0.467,
+       0.214,
+       0.208,
+       0.165
+      ],
+      [
+       0.207,
+       0.334,
+       0.367,
+       0.423,
+       0.429,
+       0.304,
+       0.27,
+       0.218
+      ],
+      [
+       0.207,
+       0.33,
+       0.367,
+       0.459,
+       0.428,
+       0.333,
+       0.295,
+       0.218
+      ],
+      [
+       0.213,
+       0.364,
+       0.403,
+       0.444,
+       0.402,
+       0.347,
+       0.297,
+       0.219
+      ],
+      [
+       0.201,
+       0.312,
+       0.371,
+       0.39,
+       0.343,
+       0.342,
+       0.279,
+       0.199
+      ],
+      [
+       0.177,
+       0.292,
+       0.357,
+       0.318,
+       0.319,
+       0.3,
+       0.261,
+       0.193
+      ],
+      [
+       0.109,
+       0.247,
+       0.29,
+       0.307,
+       0.272,
+       0.242,
+       0.229,
+       0.124
+      ],
+      [
+       0.027,
+       0.031,
+       0.042,
+       0.048,
+       0.039,
+       0.036,
+       0.024,
+       0.027
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.215,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "local",
+       "line": 7,
+       "code": "int local[BINS];",
+       "share": 0.144
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.069
+      },
+      {
+       "kind": "line",
+       "name": "15",
+       "line": 15,
+       "code": "for (int b = 0; b < BINS; b++)",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 2.7
+  },
+  {
+   "step": 2,
+   "time": "17:52:03",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type complete hist local"
+    ],
+    "util": 0.7
+   },
+   "rationale": "acc 迴圈是主要瓶頸（1024 cycles）。流水線化 acc 並把 local 完全分割成暫存器，目標 II=1；預期因資料相依的 RMW 可能被迫 II>1，需要看報告確認。",
+   "result": {
+    "design": "d2",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type complete hist local"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 294,
+     "interval": 295,
+     "DSP": 0,
+     "FF": 1055,
+     "LUT": 738,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "out",
+      "trip": 32,
+      "latency": 32
+     },
+     {
+      "loop": "acc",
+      "trip": 256,
+      "latency": 257,
+      "II": 1
+     }
+    ],
+    "cells": 5212,
+    "area_um2": 9446.0,
+    "evaluations_left": 10,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 25,
+     "max_patch_util": 0.547,
+     "util_map_8x8": "0.04 0.08 0.11 0.12 0.12 0.10 0.07 0.03\n0.19 0.40 0.45 0.46 0.47 0.41 0.38 0.13\n0.26 0.47 0.48 0.52 0.50 0.49 0.46 0.18\n0.30 0.48 0.52 0.50 0.55 0.51 0.52 0.20\n0.29 0.51 0.54 0.53 0.54 0.54 0.53 0.22\n0.31 0.52 0.54 0.53 0.55 0.54 0.53 0.22\n0.31 0.53 0.51 0.53 0.52 0.52 0.52 0.22\n0.24 0.41 0.39 0.48 0.44 0.38 0.38 0.14",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.034,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.036,
+       0.078,
+       0.11,
+       0.116,
+       0.122,
+       0.101,
+       0.075,
+       0.029
+      ],
+      [
+       0.191,
+       0.403,
+       0.451,
+       0.46,
+       0.471,
+       0.413,
+       0.381,
+       0.133
+      ],
+      [
+       0.258,
+       0.466,
+       0.482,
+       0.515,
+       0.5,
+       0.486,
+       0.462,
+       0.177
+      ],
+      [
+       0.302,
+       0.478,
+       0.517,
+       0.503,
+       0.546,
+       0.506,
+       0.52,
+       0.2
+      ],
+      [
+       0.295,
+       0.505,
+       0.541,
+       0.533,
+       0.54,
+       0.535,
+       0.534,
+       0.216
+      ],
+      [
+       0.309,
+       0.521,
+       0.542,
+       0.525,
+       0.547,
+       0.543,
+       0.527,
+       0.22
+      ],
+      [
+       0.313,
+       0.529,
+       0.511,
+       0.531,
+       0.516,
+       0.518,
+       0.522,
+       0.224
+      ],
+      [
+       0.236,
+       0.414,
+       0.39,
+       0.478,
+       0.439,
+       0.379,
+       0.382,
+       0.139
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.201,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.2
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 2,
+   "flow_seconds": 78,
+   "vtime_min": 4.0
+  },
+  {
+   "step": 3,
+   "time": "17:52:09",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type complete hist local",
+     "set_directive_unroll hist/init",
+     "set_directive_unroll hist/out"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d2 的 acc 已是 II=1（294 cycles），剩下 init(32) 與 out(32) 兩段都是 32 次的純迴圈。local 已完全分割，把 init 與 out 完全展開可讓它們並行完成，預期延遲降到約 260 以下。",
+   "result": {
+    "design": "d3",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type complete hist local",
+     "set_directive_unroll hist/init",
+     "set_directive_unroll hist/out"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 276,
+     "interval": 277,
+     "DSP": 0,
+     "FF": 1064,
+     "LUT": 954,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "acc",
+      "trip": 256,
+      "latency": 257,
+      "II": 1
+     }
+    ],
+    "cells": 5535,
+    "area_um2": 9735.0,
+    "evaluations_left": 9,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 20,
+     "max_patch_util": 0.598,
+     "util_map_8x8": "0.03 0.03 0.03 0.08 0.09 0.09 0.06 0.04\n0.16 0.33 0.35 0.37 0.39 0.43 0.40 0.22\n0.28 0.47 0.48 0.48 0.51 0.48 0.47 0.34\n0.28 0.48 0.51 0.53 0.52 0.52 0.48 0.34\n0.27 0.50 0.52 0.52 0.53 0.52 0.51 0.30\n0.28 0.50 0.51 0.56 0.52 0.54 0.49 0.33\n0.30 0.50 0.54 0.60 0.54 0.52 0.50 0.31\n0.16 0.31 0.37 0.49 0.45 0.40 0.33 0.21",
+     "models_disagree_patches": 1,
+     "max_patch_std_across_models": 0.029,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.025,
+       0.029,
+       0.032,
+       0.079,
+       0.087,
+       0.085,
+       0.063,
+       0.037
+      ],
+      [
+       0.155,
+       0.329,
+       0.349,
+       0.369,
+       0.393,
+       0.433,
+       0.397,
+       0.219
+      ],
+      [
+       0.277,
+       0.466,
+       0.475,
+       0.481,
+       0.509,
+       0.484,
+       0.467,
+       0.335
+      ],
+      [
+       0.281,
+       0.484,
+       0.511,
+       0.532,
+       0.522,
+       0.52,
+       0.484,
+       0.338
+      ],
+      [
+       0.272,
+       0.504,
+       0.521,
+       0.52,
+       0.532,
+       0.523,
+       0.505,
+       0.299
+      ],
+      [
+       0.281,
+       0.504,
+       0.509,
+       0.556,
+       0.524,
+       0.54,
+       0.491,
+       0.331
+      ],
+      [
+       0.297,
+       0.498,
+       0.541,
+       0.598,
+       0.539,
+       0.522,
+       0.498,
+       0.306
+      ],
+      [
+       0.158,
+       0.31,
+       0.367,
+       0.492,
+       0.455,
+       0.396,
+       0.331,
+       0.207
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.191,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.188
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.003
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 3,
+   "flow_seconds": 0,
+   "vtime_min": 6.6
+  },
+  {
+   "step": 4,
+   "time": "17:52:14",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_unroll -factor 2 hist/acc",
+     "set_directive_array_partition -type complete hist local",
+     "set_directive_array_partition -type cyclic -factor 2 hist in",
+     "set_directive_unroll hist/init",
+     "set_directive_unroll hist/out"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d3 的 acc 下限是 257 cycles（每 cycle 1 筆）。嘗試每 cycle 處理 2 筆：acc 展開 2 倍、保持 II=1，並把 in 做 cyclic factor 2 分割以同時讀兩個輸入。若排程仍得 II=2 則等同沒有收益，但能確認 RMW 相依是否限制。",
+   "result": {
+    "design": "d4",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_unroll -factor 2 hist/acc",
+     "set_directive_array_partition -type complete hist local",
+     "set_directive_array_partition -type cyclic -factor 2 hist in",
+     "set_directive_unroll hist/init",
+     "set_directive_unroll hist/out"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 148,
+     "interval": 149,
+     "DSP": 0,
+     "FF": 2096,
+     "LUT": 2463,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "acc",
+      "trip": 128,
+      "latency": 129,
+      "II": 1
+     }
+    ],
+    "cells": 12478,
+    "area_um2": 20847.0,
+    "evaluations_left": 8,
+    "routevision": {
+     "predicted_hot_patches": 29,
+     "patches_near_threshold_0.5_0.6": 11,
+     "max_patch_util": 0.753,
+     "util_map_8x8": "0.29 0.39 0.43 0.47 0.53 0.50 0.23 0.03\n0.43 0.61 0.63 0.66 0.65 0.65 0.48 0.08\n0.43 0.59 0.67 0.66 0.65 0.64 0.53 0.07\n0.64 0.67 0.73 0.75 0.70 0.68 0.58 0.13\n0.60 0.68 0.71 0.75 0.69 0.64 0.57 0.13\n0.52 0.65 0.64 0.71 0.67 0.64 0.57 0.12\n0.44 0.57 0.60 0.67 0.65 0.63 0.59 0.11\n0.29 0.44 0.49 0.48 0.50 0.39 0.27 0.04",
+     "models_disagree_patches": 22,
+     "max_patch_std_across_models": 0.154,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.288,
+       0.389,
+       0.434,
+       0.474,
+       0.528,
+       0.502,
+       0.231,
+       0.031
+      ],
+      [
+       0.432,
+       0.606,
+       0.628,
+       0.658,
+       0.654,
+       0.646,
+       0.484,
+       0.082
+      ],
+      [
+       0.431,
+       0.588,
+       0.673,
+       0.662,
+       0.654,
+       0.637,
+       0.534,
+       0.066
+      ],
+      [
+       0.64,
+       0.673,
+       0.726,
+       0.749,
+       0.703,
+       0.683,
+       0.576,
+       0.13
+      ],
+      [
+       0.602,
+       0.683,
+       0.712,
+       0.753,
+       0.692,
+       0.638,
+       0.569,
+       0.135
+      ],
+      [
+       0.524,
+       0.653,
+       0.645,
+       0.712,
+       0.668,
+       0.641,
+       0.566,
+       0.117
+      ],
+      [
+       0.438,
+       0.568,
+       0.597,
+       0.665,
+       0.652,
+       0.629,
+       0.585,
+       0.107
+      ],
+      [
+       0.29,
+       0.436,
+       0.49,
+       0.483,
+       0.499,
+       0.394,
+       0.272,
+       0.038
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 29,
+     "worst_patches_used": false,
+     "traced_share": 0.179,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.169
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.005
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.004
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 4,
+   "flow_seconds": 0,
+   "vtime_min": 7.3
+  },
+  {
+   "step": 5,
+   "time": "17:52:18",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_unroll -factor 2 hist/acc",
+     "set_directive_array_partition -type complete hist local",
+     "set_directive_array_partition -type cyclic -factor 2 hist in",
+     "set_directive_unroll hist/init",
+     "set_directive_unroll hist/out"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d4 的 HLS 延遲很好（148），但 util=0.7 時預測 29 個熱點，風險高。HLS 結果不變，只改擺放使用率到 0.55，看能否把熱點壓到 4 個以下。",
+   "result": {
+    "design": "d5",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_unroll -factor 2 hist/acc",
+     "set_directive_array_partition -type complete hist local",
+     "set_directive_array_partition -type cyclic -factor 2 hist in",
+     "set_directive_unroll hist/init",
+     "set_directive_unroll hist/out"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 148,
+     "interval": 149,
+     "DSP": 0,
+     "FF": 2096,
+     "LUT": 2463,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "acc",
+      "trip": 128,
+      "latency": 129,
+      "II": 1
+     }
+    ],
+    "cells": 12478,
+    "area_um2": 20847.0,
+    "evaluations_left": 7,
+    "routevision": {
+     "predicted_hot_patches": 16,
+     "patches_near_threshold_0.5_0.6": 17,
+     "max_patch_util": 0.703,
+     "util_map_8x8": "0.23 0.34 0.28 0.31 0.29 0.24 0.13 0.03\n0.35 0.49 0.52 0.51 0.52 0.52 0.35 0.03\n0.39 0.58 0.64 0.56 0.61 0.60 0.41 0.04\n0.50 0.65 0.70 0.65 0.63 0.59 0.43 0.04\n0.54 0.69 0.64 0.62 0.63 0.60 0.45 0.04\n0.46 0.61 0.65 0.61 0.56 0.57 0.43 0.04\n0.42 0.60 0.66 0.66 0.58 0.54 0.39 0.03\n0.30 0.50 0.56 0.54 0.45 0.36 0.14 0.03",
+     "models_disagree_patches": 24,
+     "max_patch_std_across_models": 0.099,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.234,
+       0.336,
+       0.284,
+       0.308,
+       0.288,
+       0.24,
+       0.126,
+       0.027
+      ],
+      [
+       0.349,
+       0.491,
+       0.515,
+       0.512,
+       0.521,
+       0.522,
+       0.354,
+       0.03
+      ],
+      [
+       0.39,
+       0.585,
+       0.645,
+       0.557,
+       0.613,
+       0.597,
+       0.411,
+       0.039
+      ],
+      [
+       0.498,
+       0.653,
+       0.703,
+       0.654,
+       0.632,
+       0.587,
+       0.428,
+       0.041
+      ],
+      [
+       0.535,
+       0.688,
+       0.642,
+       0.625,
+       0.626,
+       0.6,
+       0.445,
+       0.042
+      ],
+      [
+       0.463,
+       0.615,
+       0.646,
+       0.613,
+       0.561,
+       0.565,
+       0.427,
+       0.043
+      ],
+      [
+       0.417,
+       0.601,
+       0.665,
+       0.66,
+       0.578,
+       0.545,
+       0.391,
+       0.032
+      ],
+      [
+       0.299,
+       0.501,
+       0.557,
+       0.537,
+       0.447,
+       0.362,
+       0.136,
+       0.031
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 16,
+     "worst_patches_used": false,
+     "traced_share": 0.173,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.169
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.002
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 5,
+   "flow_seconds": 0,
+   "vtime_min": 8.1
+  },
+  {
+   "step": 6,
+   "time": "17:52:22",
+   "tool": "real_route",
+   "args": {
+    "design": "d5"
+   },
+   "rationale": "d5 延遲 148 cycles 是目前最好的候選，但 RouteVision 預測仍有 16 個熱點、24 個模型意見不一致。真實繞線是計分依據，值得花一次成本確認它是否可繞、熱點是否 ≤4。",
+   "result": {
+    "design": "d5",
+    "routable": false,
+    "true_hot_patches": 38,
+    "overflow": 0,
+    "max_patch_util": 0.933,
+    "util_map_8x8": "0.27 0.54 0.43 0.46 0.43 0.34 0.14 0.00\n0.57 0.76 0.84 0.78 0.76 0.74 0.47 0.01\n0.65 0.82 0.88 0.74 0.78 0.74 0.61 0.02\n0.67 0.89 0.90 0.81 0.79 0.79 0.66 0.02\n0.73 0.93 0.86 0.81 0.82 0.81 0.62 0.02\n0.68 0.83 0.83 0.82 0.75 0.79 0.60 0.02\n0.61 0.83 0.85 0.89 0.76 0.79 0.54 0.01\n0.31 0.52 0.53 0.55 0.50 0.42 0.12 0.00",
+    "time_left_min": 112
+   },
+   "cost": 5,
+   "cost_total": 10,
+   "flow_seconds": 0,
+   "vtime_min": 8.2
+  },
+  {
+   "step": 7,
+   "time": "17:52:32",
+   "tool": "real_route",
+   "args": {
+    "design": "d3"
+   },
+   "rationale": "d5 的 2 倍展開真實不可繞（38 個熱點）。d3 是 RouteVision 預測 0 熱點、延遲 276 的可靠候選，需要真實繞線確認，作為可交付的基準。",
+   "result": {
+    "design": "d3",
+    "routable": false,
+    "true_hot_patches": 34,
+    "overflow": 0,
+    "max_patch_util": 0.933,
+    "util_map_8x8": "0.00 0.01 0.02 0.10 0.10 0.10 0.07 0.01\n0.18 0.51 0.58 0.60 0.62 0.68 0.64 0.24\n0.41 0.60 0.61 0.66 0.70 0.59 0.61 0.42\n0.45 0.67 0.71 0.74 0.77 0.73 0.71 0.48\n0.41 0.79 0.81 0.75 0.82 0.74 0.69 0.40\n0.38 0.80 0.77 0.85 0.93 0.79 0.71 0.43\n0.39 0.85 0.82 0.93 0.84 0.77 0.82 0.39\n0.14 0.44 0.52 0.59 0.61 0.54 0.48 0.21",
+    "time_left_min": 112
+   },
+   "cost": 5,
+   "cost_total": 15,
+   "flow_seconds": 1,
+   "vtime_min": 8.4
+  },
+  {
+   "step": 8,
+   "time": "17:53:11",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_pipeline -II 1 hist/init",
+     "set_directive_pipeline -II 1 hist/out"
+    ],
+    "util": 0.7
+   },
+   "rationale": "完全分割 local 的設計（d3、d5）真實都塞（34、38 熱點），預測卻沒抓到。改用 cyclic factor 4，把 32 個 bin 分成 4 組，大幅減少多工與解碼。若仍能保持 acc 接近 II=1，就是可繞的甜蜜點；init/out 只做流水線化以降低面積。",
+   "result": {
+    "design": "d6",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_pipeline -II 1 hist/init",
+     "set_directive_pipeline -II 1 hist/out"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 588,
+     "interval": 589,
+     "DSP": 0,
+     "FF": 228,
+     "LUT": 678,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "init",
+      "trip": 32,
+      "latency": 32,
+      "II": 1
+     },
+     {
+      "loop": "acc",
+      "trip": 256,
+      "latency": 512,
+      "II": 2
+     },
+     {
+      "loop": "out",
+      "trip": 32,
+      "latency": 33,
+      "II": 1
+     }
+    ],
+    "cells": 3625,
+    "area_um2": 9234.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'hist_Pipeline_acc' (loop 'acc'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('local_1_addr_writ"
+    ],
+    "evaluations_left": 6,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 0,
+     "max_patch_util": 0.475,
+     "util_map_8x8": "0.03 0.03 0.06 0.08 0.06 0.07 0.03 0.03\n0.09 0.21 0.28 0.30 0.28 0.28 0.22 0.10\n0.21 0.32 0.40 0.40 0.39 0.41 0.32 0.21\n0.22 0.32 0.45 0.42 0.43 0.41 0.33 0.23\n0.21 0.33 0.45 0.38 0.40 0.43 0.30 0.23\n0.21 0.32 0.42 0.40 0.38 0.38 0.30 0.23\n0.21 0.32 0.41 0.47 0.37 0.40 0.34 0.23\n0.17 0.22 0.31 0.40 0.35 0.24 0.22 0.20",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.055,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.026,
+       0.028,
+       0.063,
+       0.079,
+       0.064,
+       0.07,
+       0.032,
+       0.028
+      ],
+      [
+       0.089,
+       0.208,
+       0.283,
+       0.299,
+       0.283,
+       0.278,
+       0.223,
+       0.104
+      ],
+      [
+       0.205,
+       0.324,
+       0.403,
+       0.398,
+       0.393,
+       0.406,
+       0.322,
+       0.213
+      ],
+      [
+       0.224,
+       0.316,
+       0.446,
+       0.425,
+       0.432,
+       0.412,
+       0.334,
+       0.226
+      ],
+      [
+       0.212,
+       0.33,
+       0.454,
+       0.381,
+       0.404,
+       0.428,
+       0.296,
+       0.23
+      ],
+      [
+       0.214,
+       0.318,
+       0.424,
+       0.399,
+       0.379,
+       0.382,
+       0.297,
+       0.231
+      ],
+      [
+       0.215,
+       0.323,
+       0.415,
+       0.475,
+       0.372,
+       0.396,
+       0.336,
+       0.23
+      ],
+      [
+       0.172,
+       0.215,
+       0.307,
+       0.397,
+       0.353,
+       0.243,
+       0.222,
+       0.202
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.21,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "local",
+       "line": 7,
+       "code": "int local[BINS];",
+       "share": 0.117
+      },
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.044
+      },
+      {
+       "kind": "loop",
+       "name": "init",
+       "line": 9,
+       "code": "for (int b = 0; b < BINS; b++)",
+       "share": 0.039
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 15,
+       "code": "for (int b = 0; b < BINS; b++)",
+       "share": 0.01
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 16,
+   "flow_seconds": 30,
+   "vtime_min": 9.0
+  },
+  {
+   "step": 9,
+   "time": "17:53:18",
+   "tool": "real_route",
+   "args": {
+    "design": "d6"
+   },
+   "rationale": "d3、d5 的完全分割設計真實都塞，預測失準。d6（cyclic 4，588 cycles）面積小、預測 0 熱點，需要真實確認它是否可繞，作為第一個可交付的保底候選。",
+   "result": {
+    "design": "d6",
+    "routable": true,
+    "true_hot_patches": 3,
+    "overflow": 0,
+    "max_patch_util": 0.849,
+    "util_map_8x8": "0.00 0.01 0.08 0.10 0.08 0.09 0.01 0.00\n0.09 0.28 0.35 0.39 0.36 0.37 0.30 0.12\n0.27 0.37 0.51 0.50 0.48 0.51 0.36 0.30\n0.32 0.35 0.50 0.51 0.46 0.47 0.40 0.29\n0.26 0.44 0.54 0.44 0.45 0.50 0.40 0.35\n0.30 0.39 0.52 0.55 0.48 0.51 0.41 0.33\n0.31 0.51 0.69 0.85 0.60 0.65 0.46 0.34\n0.23 0.32 0.35 0.45 0.49 0.37 0.33 0.28",
+    "time_left_min": 111
+   },
+   "cost": 5,
+   "cost_total": 21,
+   "flow_seconds": 1,
+   "vtime_min": 9.1
+  },
+  {
+   "step": 10,
+   "time": "17:54:08",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 2 hist/acc",
+     "set_directive_unroll -factor 2 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_pipeline -II 1 hist/init",
+     "set_directive_pipeline -II 1 hist/out"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d6 可繞但 II=2 得 588 cycles。改為 acc 展開 2 倍、II=2，每個迭代處理 2 筆，理論上可降到約 256+；只用 cyclic 分割，多工遠少於完全分割（後者真實會塞），是可能的中間甜蜜點。",
+   "result": {
+    "design": "d7",
+    "directives": [
+     "set_directive_pipeline -II 2 hist/acc",
+     "set_directive_unroll -factor 2 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_pipeline -II 1 hist/init",
+     "set_directive_pipeline -II 1 hist/out"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 588,
+     "interval": 589,
+     "DSP": 0,
+     "FF": 248,
+     "LUT": 835,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "init",
+      "trip": 32,
+      "latency": 32,
+      "II": 1
+     },
+     {
+      "loop": "acc",
+      "trip": 128,
+      "latency": 512,
+      "II": 4
+     },
+     {
+      "loop": "out",
+      "trip": 32,
+      "latency": 33,
+      "II": 1
+     }
+    ],
+    "cells": 3662,
+    "area_um2": 9318.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'hist_Pipeline_acc' (loop 'acc'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation 0 bit ('local_1_addr_1_wr",
+     "WARNING: [HLS 200-880] The II Violation in module 'hist_Pipeline_acc' (loop 'acc'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation 0 bit ('local_1_addr_1_wr"
+    ],
+    "evaluations_left": 5,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 0,
+     "max_patch_util": 0.464,
+     "util_map_8x8": "0.03 0.05 0.09 0.11 0.11 0.08 0.04 0.03\n0.12 0.25 0.28 0.29 0.30 0.28 0.26 0.08\n0.20 0.31 0.34 0.36 0.35 0.35 0.34 0.18\n0.23 0.34 0.36 0.39 0.38 0.37 0.33 0.20\n0.21 0.35 0.35 0.37 0.37 0.37 0.34 0.23\n0.23 0.36 0.34 0.36 0.36 0.35 0.35 0.23\n0.23 0.37 0.37 0.45 0.42 0.39 0.38 0.23\n0.17 0.24 0.35 0.46 0.43 0.31 0.27 0.18",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.037,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.026,
+       0.054,
+       0.085,
+       0.107,
+       0.106,
+       0.076,
+       0.037,
+       0.027
+      ],
+      [
+       0.117,
+       0.254,
+       0.279,
+       0.293,
+       0.295,
+       0.277,
+       0.26,
+       0.081
+      ],
+      [
+       0.201,
+       0.306,
+       0.34,
+       0.364,
+       0.35,
+       0.352,
+       0.344,
+       0.183
+      ],
+      [
+       0.226,
+       0.336,
+       0.363,
+       0.393,
+       0.377,
+       0.371,
+       0.332,
+       0.202
+      ],
+      [
+       0.208,
+       0.347,
+       0.347,
+       0.375,
+       0.369,
+       0.369,
+       0.337,
+       0.225
+      ],
+      [
+       0.229,
+       0.358,
+       0.344,
+       0.361,
+       0.355,
+       0.354,
+       0.354,
+       0.235
+      ],
+      [
+       0.228,
+       0.369,
+       0.371,
+       0.451,
+       0.421,
+       0.386,
+       0.382,
+       0.234
+      ],
+      [
+       0.173,
+       0.244,
+       0.349,
+       0.464,
+       0.433,
+       0.307,
+       0.267,
+       0.184
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.224,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.106
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.049
+      },
+      {
+       "kind": "loop",
+       "name": "init",
+       "line": 9,
+       "code": "for (int b = 0; b < BINS; b++)",
+       "share": 0.036
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 15,
+       "code": "for (int b = 0; b < BINS; b++)",
+       "share": 0.019
+      },
+      {
+       "kind": "array",
+       "name": "local",
+       "line": 7,
+       "code": "int local[BINS];",
+       "share": 0.009
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 22,
+   "flow_seconds": 40,
+   "vtime_min": 10.0
+  },
+  {
+   "step": 11,
+   "time": "17:55:27",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type complete hist local"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d2 的 directive（acc II=1、local 完全分割，294 cycles）比 d3 少了 init/out 展開的多工，面積較小；d3 真實 34 熱點，但 d2 的壅塞可能較輕。用 util 0.55 放寬擺放，若能真實繞線，延遲約是 d6 的一半。",
+   "result": {
+    "design": "d8",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type complete hist local"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 294,
+     "interval": 295,
+     "DSP": 0,
+     "FF": 1055,
+     "LUT": 738,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "out",
+      "trip": 32,
+      "latency": 32
+     },
+     {
+      "loop": "acc",
+      "trip": 256,
+      "latency": 257,
+      "II": 1
+     }
+    ],
+    "cells": 5212,
+    "area_um2": 9446.0,
+    "evaluations_left": 4,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 2,
+     "max_patch_util": 0.545,
+     "util_map_8x8": "0.03 0.13 0.28 0.29 0.29 0.31 0.29 0.23\n0.03 0.27 0.45 0.45 0.45 0.44 0.45 0.33\n0.03 0.29 0.48 0.45 0.46 0.47 0.48 0.33\n0.03 0.29 0.48 0.47 0.48 0.48 0.51 0.38\n0.03 0.24 0.45 0.47 0.48 0.43 0.55 0.40\n0.03 0.20 0.47 0.48 0.47 0.43 0.46 0.33\n0.03 0.19 0.46 0.47 0.45 0.46 0.45 0.30\n0.03 0.10 0.33 0.34 0.33 0.29 0.30 0.23",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.043,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.025,
+       0.129,
+       0.278,
+       0.288,
+       0.295,
+       0.307,
+       0.293,
+       0.226
+      ],
+      [
+       0.028,
+       0.272,
+       0.454,
+       0.455,
+       0.452,
+       0.44,
+       0.449,
+       0.331
+      ],
+      [
+       0.029,
+       0.288,
+       0.475,
+       0.445,
+       0.461,
+       0.469,
+       0.479,
+       0.334
+      ],
+      [
+       0.031,
+       0.295,
+       0.478,
+       0.474,
+       0.483,
+       0.476,
+       0.514,
+       0.385
+      ],
+      [
+       0.03,
+       0.235,
+       0.454,
+       0.47,
+       0.479,
+       0.429,
+       0.545,
+       0.396
+      ],
+      [
+       0.028,
+       0.202,
+       0.469,
+       0.48,
+       0.471,
+       0.426,
+       0.465,
+       0.328
+      ],
+      [
+       0.026,
+       0.189,
+       0.457,
+       0.467,
+       0.454,
+       0.457,
+       0.451,
+       0.304
+      ],
+      [
+       0.028,
+       0.101,
+       0.33,
+       0.335,
+       0.325,
+       0.294,
+       0.303,
+       0.226
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.196,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.196
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 23,
+   "flow_seconds": 72,
+   "vtime_min": 11.3
+  },
+  {
+   "step": 12,
+   "time": "17:55:31",
+   "tool": "real_route",
+   "args": {
+    "design": "d8"
+   },
+   "rationale": "d8 延遲 294（比可繞的 d6 快一倍），預測 0 熱點、模型一致。但完全分割的設計先前預測都失準（d3 預測 0、真實 34），必須真實繞線確認 util 0.55 下是否可繞。",
+   "result": {
+    "design": "d8",
+    "routable": false,
+    "true_hot_patches": 29,
+    "overflow": 0,
+    "max_patch_util": 0.862,
+    "util_map_8x8": "0.00 0.14 0.45 0.46 0.48 0.46 0.44 0.31\n0.00 0.36 0.66 0.65 0.67 0.60 0.67 0.52\n0.00 0.34 0.71 0.53 0.69 0.78 0.76 0.47\n0.00 0.36 0.77 0.68 0.72 0.76 0.71 0.50\n0.00 0.25 0.81 0.72 0.73 0.70 0.86 0.60\n0.00 0.22 0.69 0.68 0.71 0.76 0.77 0.56\n0.00 0.21 0.62 0.66 0.63 0.65 0.63 0.58\n0.00 0.07 0.45 0.52 0.50 0.43 0.45 0.28",
+    "time_left_min": 109
+   },
+   "cost": 5,
+   "cost_total": 28,
+   "flow_seconds": 2,
+   "vtime_min": 11.3
+  },
+  {
+   "step": 13,
+   "time": "17:57:05",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_unroll hist/init",
+     "set_directive_unroll hist/out"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d6 已真實可繞（588）。init/out 各約 32–33 cycles，且 local 已 cyclic 4 分割，完全展開它們只增加少量寫入/讀出的多工，不會像完全分割 local 那樣塞；預期延遲降到約 525，且保留 d6 的可繞性。",
+   "result": {
+    "design": "d9",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_unroll hist/init",
+     "set_directive_unroll hist/out"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 536,
+     "interval": 537,
+     "DSP": 0,
+     "FF": 309,
+     "LUT": 1084,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "acc",
+      "trip": 256,
+      "latency": 512,
+      "II": 2
+     }
+    ],
+    "cells": 6072,
+    "area_um2": 11325.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'hist_Pipeline_acc' (loop 'acc'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('local_1_addr_writ"
+    ],
+    "evaluations_left": 3,
+    "routevision": {
+     "predicted_hot_patches": 10,
+     "patches_near_threshold_0.5_0.6": 8,
+     "max_patch_util": 0.783,
+     "util_map_8x8": "0.03 0.17 0.23 0.25 0.25 0.29 0.26 0.16\n0.05 0.35 0.41 0.44 0.45 0.44 0.42 0.32\n0.09 0.43 0.48 0.52 0.54 0.54 0.49 0.37\n0.06 0.43 0.55 0.64 0.69 0.65 0.64 0.63\n0.06 0.43 0.56 0.68 0.78 0.76 0.73 0.75\n0.09 0.45 0.49 0.52 0.53 0.55 0.50 0.36\n0.09 0.39 0.42 0.44 0.42 0.43 0.39 0.30\n0.05 0.25 0.26 0.25 0.26 0.28 0.26 0.19",
+     "models_disagree_patches": 2,
+     "max_patch_std_across_models": 0.035,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.028,
+       0.166,
+       0.232,
+       0.252,
+       0.252,
+       0.293,
+       0.255,
+       0.156
+      ],
+      [
+       0.049,
+       0.348,
+       0.41,
+       0.443,
+       0.452,
+       0.445,
+       0.42,
+       0.319
+      ],
+      [
+       0.086,
+       0.428,
+       0.483,
+       0.519,
+       0.543,
+       0.543,
+       0.491,
+       0.368
+      ],
+      [
+       0.06,
+       0.432,
+       0.554,
+       0.638,
+       0.689,
+       0.649,
+       0.639,
+       0.626
+      ],
+      [
+       0.063,
+       0.426,
+       0.562,
+       0.681,
+       0.783,
+       0.758,
+       0.73,
+       0.751
+      ],
+      [
+       0.089,
+       0.447,
+       0.489,
+       0.524,
+       0.53,
+       0.546,
+       0.498,
+       0.363
+      ],
+      [
+       0.085,
+       0.389,
+       0.418,
+       0.438,
+       0.418,
+       0.428,
+       0.389,
+       0.298
+      ],
+      [
+       0.052,
+       0.248,
+       0.261,
+       0.252,
+       0.261,
+       0.283,
+       0.265,
+       0.195
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 10,
+     "worst_patches_used": false,
+     "traced_share": 0.193,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.084
+      },
+      {
+       "kind": "array",
+       "name": "local",
+       "line": 7,
+       "code": "int local[BINS];",
+       "share": 0.079
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.029
+      },
+      {
+       "kind": "line",
+       "name": "12",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 29,
+   "flow_seconds": 85,
+   "vtime_min": 12.9
+  },
+  {
+   "step": 14,
+   "time": "17:58:06",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_unroll hist/init",
+     "set_directive_pipeline -II 1 hist/out"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d9 雖降到 536，但預測 10 熱點，風險太高。把壅塞主要來源的 out 展開改回流水線（保留 II=1），只展開較輕的 init 清零，看能否在接近 d6 的可繞性下拿到部分延遲收益。",
+   "result": {
+    "design": "d10",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_unroll hist/init",
+     "set_directive_pipeline -II 1 hist/out"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 556,
+     "interval": 557,
+     "DSP": 0,
+     "FF": 349,
+     "LUT": 746,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "acc",
+      "trip": 256,
+      "latency": 512,
+      "II": 2
+     },
+     {
+      "loop": "out",
+      "trip": 32,
+      "latency": 33,
+      "II": 1
+     }
+    ],
+    "cells": 4131,
+    "area_um2": 9207.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'hist_Pipeline_acc' (loop 'acc'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('local_1_addr_writ"
+    ],
+    "evaluations_left": 2,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 0,
+     "max_patch_util": 0.451,
+     "util_map_8x8": "0.03 0.04 0.07 0.07 0.08 0.06 0.03 0.03\n0.10 0.28 0.32 0.31 0.31 0.29 0.24 0.10\n0.19 0.36 0.40 0.39 0.40 0.37 0.33 0.19\n0.24 0.37 0.43 0.42 0.42 0.39 0.37 0.23\n0.23 0.37 0.41 0.41 0.40 0.39 0.37 0.24\n0.23 0.38 0.38 0.39 0.39 0.38 0.38 0.22\n0.24 0.39 0.43 0.45 0.40 0.39 0.40 0.24\n0.18 0.28 0.30 0.43 0.43 0.31 0.30 0.20",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.048,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.026,
+       0.037,
+       0.066,
+       0.068,
+       0.077,
+       0.057,
+       0.028,
+       0.027
+      ],
+      [
+       0.102,
+       0.284,
+       0.319,
+       0.306,
+       0.314,
+       0.291,
+       0.244,
+       0.103
+      ],
+      [
+       0.186,
+       0.356,
+       0.399,
+       0.39,
+       0.404,
+       0.367,
+       0.335,
+       0.19
+      ],
+      [
+       0.244,
+       0.368,
+       0.43,
+       0.418,
+       0.419,
+       0.388,
+       0.373,
+       0.226
+      ],
+      [
+       0.226,
+       0.369,
+       0.406,
+       0.407,
+       0.396,
+       0.392,
+       0.37,
+       0.235
+      ],
+      [
+       0.23,
+       0.375,
+       0.385,
+       0.391,
+       0.395,
+       0.379,
+       0.381,
+       0.224
+      ],
+      [
+       0.24,
+       0.392,
+       0.434,
+       0.451,
+       0.399,
+       0.389,
+       0.402,
+       0.241
+      ],
+      [
+       0.176,
+       0.276,
+       0.3,
+       0.426,
+       0.433,
+       0.305,
+       0.3,
+       0.198
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.178,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.089
+      },
+      {
+       "kind": "array",
+       "name": "local",
+       "line": 7,
+       "code": "int local[BINS];",
+       "share": 0.047
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 15,
+       "code": "for (int b = 0; b < BINS; b++)",
+       "share": 0.023
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.019
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 30,
+   "flow_seconds": 55,
+   "vtime_min": 13.9
+  },
+  {
+   "step": 15,
+   "time": "17:58:10",
+   "tool": "real_route",
+   "args": {
+    "design": "d10"
+   },
+   "rationale": "d10 是目前延遲最低、且有可能真實可繞的候選（556 cycles，優於 d6 的 588）。預測 0 熱點、最高區塊 0.451，但先前預測有偏差，需真實確認後才能取代 d6 作為交付設計。",
+   "result": {
+    "design": "d10",
+    "routable": false,
+    "true_hot_patches": 6,
+    "overflow": 0,
+    "max_patch_util": 0.952,
+    "util_map_8x8": "0.00 0.01 0.07 0.09 0.08 0.06 0.02 0.00\n0.12 0.40 0.41 0.42 0.43 0.46 0.36 0.12\n0.24 0.47 0.55 0.57 0.61 0.52 0.46 0.26\n0.34 0.51 0.51 0.49 0.55 0.42 0.50 0.37\n0.32 0.54 0.55 0.59 0.56 0.48 0.48 0.40\n0.36 0.54 0.52 0.70 0.59 0.55 0.52 0.37\n0.30 0.54 0.73 0.95 0.67 0.69 0.55 0.33\n0.23 0.40 0.39 0.51 0.54 0.40 0.39 0.23",
+    "time_left_min": 106
+   },
+   "cost": 5,
+   "cost_total": 35,
+   "flow_seconds": 2,
+   "vtime_min": 13.9
+  },
+  {
+   "step": 16,
+   "time": "17:59:07",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_unroll hist/init",
+     "set_directive_pipeline -II 1 hist/out"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d10 在 util 0.7 真實有 6 個熱點（最高 0.95，集中在 row 6 col 3）。HLS 設計不變，只把擺放使用率降到 0.55 讓壅塞分散。這是最後一次嘗試；成功就能拿到 556 cycles 的可繞設計。",
+   "result": {
+    "design": "d11",
+    "directives": [
+     "set_directive_pipeline -II 1 hist/acc",
+     "set_directive_array_partition -type cyclic -factor 4 hist local",
+     "set_directive_unroll hist/init",
+     "set_directive_pipeline -II 1 hist/out"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 556,
+     "interval": 557,
+     "DSP": 0,
+     "FF": 349,
+     "LUT": 746,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "acc",
+      "trip": 256,
+      "latency": 512,
+      "II": 2
+     },
+     {
+      "loop": "out",
+      "trip": 32,
+      "latency": 33,
+      "II": 1
+     }
+    ],
+    "cells": 4131,
+    "area_um2": 9207.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'hist_Pipeline_acc' (loop 'acc'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('local_1_addr_writ"
+    ],
+    "evaluations_left": 1,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 0,
+     "max_patch_util": 0.442,
+     "util_map_8x8": "0.15 0.23 0.22 0.21 0.21 0.21 0.12 0.03\n0.23 0.32 0.32 0.32 0.29 0.31 0.22 0.03\n0.27 0.39 0.37 0.35 0.36 0.38 0.22 0.03\n0.39 0.40 0.39 0.37 0.39 0.39 0.24 0.03\n0.44 0.41 0.37 0.35 0.38 0.35 0.24 0.03\n0.26 0.34 0.37 0.34 0.34 0.33 0.22 0.03\n0.25 0.38 0.36 0.35 0.34 0.31 0.19 0.03\n0.17 0.20 0.20 0.20 0.20 0.18 0.08 0.03",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.037,
+     "model": "leave-hist-out ensemble of 3",
+     "patches": [
+      [
+       0.152,
+       0.231,
+       0.221,
+       0.213,
+       0.207,
+       0.209,
+       0.117,
+       0.026
+      ],
+      [
+       0.23,
+       0.323,
+       0.319,
+       0.316,
+       0.288,
+       0.315,
+       0.217,
+       0.026
+      ],
+      [
+       0.273,
+       0.388,
+       0.371,
+       0.347,
+       0.364,
+       0.378,
+       0.217,
+       0.027
+      ],
+      [
+       0.385,
+       0.402,
+       0.386,
+       0.368,
+       0.395,
+       0.385,
+       0.241,
+       0.028
+      ],
+      [
+       0.442,
+       0.412,
+       0.367,
+       0.348,
+       0.377,
+       0.354,
+       0.239,
+       0.028
+      ],
+      [
+       0.263,
+       0.345,
+       0.375,
+       0.344,
+       0.339,
+       0.329,
+       0.216,
+       0.029
+      ],
+      [
+       0.253,
+       0.378,
+       0.36,
+       0.348,
+       0.343,
+       0.315,
+       0.194,
+       0.027
+      ],
+      [
+       0.17,
+       0.202,
+       0.204,
+       0.2,
+       0.203,
+       0.181,
+       0.081,
+       0.029
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.178,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "acc",
+       "line": 12,
+       "code": "for (int i = 0; i < N; i++)",
+       "share": 0.079
+      },
+      {
+       "kind": "array",
+       "name": "local",
+       "line": 7,
+       "code": "int local[BINS];",
+       "share": 0.053
+      },
+      {
+       "kind": "array",
+       "name": "h",
+       "line": 6,
+       "code": "void hist(unsigned char in[N], int h[BINS]) {",
+       "share": 0.025
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 15,
+       "code": "for (int b = 0; b < BINS; b++)",
+       "share": 0.021
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 36,
+   "flow_seconds": 52,
+   "vtime_min": 14.9
+  },
+  {
+   "step": 17,
+   "time": "17:59:10",
+   "tool": "real_route",
+   "args": {
+    "design": "d11"
+   },
+   "rationale": "d11 與 d10 的 HLS 相同（556 cycles），只把 util 降到 0.55。預測最高區塊 0.442、0 熱點，若真實可繞，就是比 d6（588）更快的交付候選。",
+   "result": {
+    "design": "d11",
+    "routable": false,
+    "true_hot_patches": 6,
+    "overflow": 0,
+    "max_patch_util": 0.761,
+    "util_map_8x8": "0.20 0.37 0.38 0.33 0.30 0.29 0.17 0.00\n0.30 0.45 0.44 0.48 0.39 0.40 0.33 0.00\n0.38 0.64 0.49 0.45 0.47 0.49 0.31 0.00\n0.46 0.69 0.61 0.55 0.58 0.53 0.42 0.00\n0.45 0.76 0.61 0.57 0.57 0.53 0.30 0.00\n0.36 0.62 0.56 0.49 0.42 0.42 0.30 0.00\n0.32 0.54 0.55 0.57 0.51 0.42 0.22 0.00\n0.19 0.31 0.36 0.33 0.32 0.24 0.07 0.00",
+    "time_left_min": 105
+   },
+   "cost": 5,
+   "cost_total": 41,
+   "flow_seconds": 1,
+   "vtime_min": 14.9
+  },
+  {
+   "step": 18,
+   "time": "17:59:17",
+   "tool": "finish",
+   "args": {
+    "design": "d6"
+   },
+   "rationale": "交付 d6：directives = pipeline acc II=1、array_partition cyclic factor 4 於 local、pipeline init 與 out II=1，util 0.7。HLS 延遲 588 cycles（acc 實際 II=2）。真實繞線 routable=true、overflow=0、真實熱點 3 個（≤4）、最高區塊 0.849，符合「真實可繞」門檻。\n\n為什麼選它：在已真實驗證的設計中，d6 是延遲最低且可繞的。比基準 d1（1123）快約 1.9 倍。\n\n試過的更激進方向與結果：\n- d2/d3/d8：local 完全分割（acc II=1，延遲 294/276）。d3 真實 34 熱點、d8（util 0.55）真實 29 熱點，皆不可繞。\n- d4/d5：acc 展開 2 倍 + II=1 + 完全分割（延遲 148）。d5 真實 38 熱點，不可繞。\n- d7：acc 展開 2 倍 + II=2 + cyclic 4（延遲 588），沒有收益，acc 退到 II=4。\n- d9：cyclic 4 + init/out 皆展開（延遲 536，acc II=2），預測 10 熱點，未送 real_route，風險過高。\n- d10（556）：util 0.7 真實 6 熱點，不可繞；d11（同 d10、util 0.55）真實仍 6 熱點，不可繞。\n\n停止原因：可繞候選中延遲最低的 d6 已確認；所有能降到 556 以下的變體（完全分割或 2 倍展開，以及 init/out 展開的組合）真實都不可繞。RouteVision 預測對這類設計系統性偏樂觀（預測 0 熱點，真實 6–38），剩下 1 次評估不足以再探索出新方向，因此停止並交付 d6。",
+   "result": {
+    "accepted": "d6",
+    "verified_before_submit": true,
+    "auto": false
+   },
+   "cost": 0,
+   "cost_total": 41,
+   "flow_seconds": 0
+  }
+ ],
+ "evaluated": [
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "d6",
+  "d7",
+  "d8",
+  "d9",
+  "d10",
+  "d11"
+ ],
+ "routed": [
+  "d5",
+  "d3",
+  "d6",
+  "d8",
+  "d10",
+  "d11"
+ ],
+ "cost": 41,
+ "flow_seconds": 419,
+ "finished": {
+  "design": "d6",
+  "directives": [
+   "set_directive_pipeline -II 1 hist/acc",
+   "set_directive_array_partition -type cyclic -factor 4 hist local",
+   "set_directive_pipeline -II 1 hist/init",
+   "set_directive_pipeline -II 1 hist/out"
+  ],
+  "util": 0.7,
+  "latency": 588,
+  "cells": 3625,
+  "verified_before_submit": true,
+  "true": {
+   "hot": 3,
+   "overflow": 0,
+   "max": 0.849,
+   "patches": [
+    [
+     0.0,
+     0.005,
+     0.083,
+     0.102,
+     0.078,
+     0.093,
+     0.013,
+     0.0
+    ],
+    [
+     0.094,
+     0.282,
+     0.351,
+     0.393,
+     0.362,
+     0.369,
+     0.299,
+     0.125
+    ],
+    [
+     0.266,
+     0.371,
+     0.508,
+     0.5,
+     0.482,
+     0.51,
+     0.358,
+     0.304
+    ],
+    [
+     0.315,
+     0.348,
+     0.496,
+     0.514,
+     0.464,
+     0.471,
+     0.395,
+     0.295
+    ],
+    [
+     0.263,
+     0.441,
+     0.536,
+     0.438,
+     0.449,
+     0.503,
+     0.395,
+     0.349
+    ],
+    [
+     0.304,
+     0.394,
+     0.516,
+     0.553,
+     0.479,
+     0.51,
+     0.415,
+     0.33
+    ],
+    [
+     0.31,
+     0.508,
+     0.694,
+     0.849,
+     0.6,
+     0.651,
+     0.46,
+     0.343
+    ],
+    [
+     0.226,
+     0.32,
+     0.346,
+     0.452,
+     0.488,
+     0.371,
+     0.334,
+     0.279
+    ]
+   ],
+   "routable": true
+  },
+  "feasible": true,
+  "vs_best_of_36": 0.6425,
+  "beats_best_of_36": false,
+  "evaluations": 11,
+  "routes": 6,
+  "iter_routes": 5,
+  "auto_finished": false,
+  "vtime_min": 15.0,
+  "new_designs": 11,
+  "scoring_route_seconds": 0
+ },
+ "reference": {
+  "best_of_36": {
+   "id": "pipe@65",
+   "latency": 358,
+   "cells": 5085
+  },
+  "base@65": {
+   "latency": 1123,
+   "cells": 3385
+  }
+ },
+ "group": "B",
+ "assist": [],
+ "budget_min": 120,
+ "soft_min": 100,
+ "t0": 1796896231.5843728,
+ "tool_wall": 431.17514276504517,
+ "charged": 807.0,
+ "transcript": "1210_175030_d098.transcript.jsonl",
+ "wall_seconds": 532
+}

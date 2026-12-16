@@ -1,0 +1,6 @@
+flask
+numpy
+opencv-python
+shapely
+mcp
+# real models and training: torch torchvision timm ultralytics bert-score scikit-learn scipy

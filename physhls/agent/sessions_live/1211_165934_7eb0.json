@@ -1,0 +1,2740 @@
+{
+ "session": "1211_165934_7eb0",
+ "mode": "live",
+ "kernel": "fft",
+ "level": "rv_trace",
+ "level_text": "HLS 報告 + RouteVision 壅塞預測 + 熱點溯源（熱點對應到哪幾行 C 程式、哪個迴圈或陣列）",
+ "objective": "min_latency",
+ "objective_text": "目標：在「真實繞線可行」（沒有 overflow，且 8×8 共 64 個區塊中熱點不超過 4 個）的前提下，延遲（cycles）越低越好。",
+ "agent": "claude-code/haiku/medium/grpB",
+ "tag": "rep1",
+ "fake": false,
+ "max_evaluations": 12,
+ "started": "2026-12-11 16:59:35",
+ "designs": {
+  "d1": {
+   "key": "fft_da39a3ee5e_u70",
+   "run": "~/rv_final/work/live_runs/fft_da39a3ee5e_u70",
+   "directives": [],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 1807,
+   "pred": {
+    "hot": 4,
+    "max": 0.618,
+    "patches": [
+     [
+      0.102,
+      0.326,
+      0.413,
+      0.484,
+      0.472,
+      0.438,
+      0.329,
+      0.12
+     ],
+     [
+      0.291,
+      0.44,
+      0.541,
+      0.592,
+      0.562,
+      0.512,
+      0.399,
+      0.222
+     ],
+     [
+      0.331,
+      0.465,
+      0.504,
+      0.532,
+      0.517,
+      0.486,
+      0.414,
+      0.216
+     ],
+     [
+      0.522,
+      0.552,
+      0.565,
+      0.605,
+      0.618,
+      0.567,
+      0.418,
+      0.21
+     ],
+     [
+      0.603,
+      0.615,
+      0.522,
+      0.495,
+      0.522,
+      0.492,
+      0.26,
+      0.1
+     ],
+     [
+      0.4,
+      0.55,
+      0.523,
+      0.469,
+      0.554,
+      0.575,
+      0.169,
+      0.03
+     ],
+     [
+      0.396,
+      0.539,
+      0.543,
+      0.461,
+      0.472,
+      0.51,
+      0.36,
+      0.029
+     ],
+     [
+      0.345,
+      0.481,
+      0.489,
+      0.457,
+      0.438,
+      0.526,
+      0.3,
+      0.026
+     ]
+    ],
+    "model": "leave-fft-out ensemble of 3"
+   }
+  },
+  "d2": {
+   "key": "fft_957a993ca9_u70",
+   "run": "~/rv_final/work/live_runs/fft_957a993ca9_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 fft/bfly",
+    "set_directive_pipeline -II 1 fft/bitrev",
+    "set_directive_pipeline -II 1 fft/out",
+    "set_directive_array_partition -type cyclic -factor 4 fft re"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 910,
+   "pred": {
+    "hot": 6,
+    "max": 0.651,
+    "patches": [
+     [
+      0.14,
+      0.398,
+      0.417,
+      0.403,
+      0.381,
+      0.313,
+      0.059,
+      0.025
+     ],
+     [
+      0.206,
+      0.503,
+      0.605,
+      0.649,
+      0.546,
+      0.437,
+      0.071,
+      0.025
+     ],
+     [
+      0.2,
+      0.483,
+      0.571,
+      0.627,
+      0.543,
+      0.463,
+      0.227,
+      0.097
+     ],
+     [
+      0.321,
+      0.438,
+      0.453,
+      0.46,
+      0.455,
+      0.543,
+      0.485,
+      0.363
+     ],
+     [
+      0.358,
+      0.474,
+      0.487,
+      0.486,
+      0.48,
+      0.528,
+      0.545,
+      0.442
+     ],
+     [
+      0.351,
+      0.536,
+      0.624,
+      0.575,
+      0.534,
+      0.563,
+      0.53,
+      0.46
+     ],
+     [
+      0.349,
+      0.545,
+      0.627,
+      0.651,
+      0.508,
+      0.48,
+      0.506,
+      0.37
+     ],
+     [
+      0.236,
+      0.37,
+      0.413,
+      0.589,
+      0.522,
+      0.394,
+      0.379,
+      0.273
+     ]
+    ],
+    "model": "leave-fft-out ensemble of 3"
+   }
+  },
+  "d3": {
+   "key": "fft_957a993ca9_u60",
+   "run": "~/rv_final/work/live_runs/fft_957a993ca9_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 fft/bfly",
+    "set_directive_pipeline -II 1 fft/bitrev",
+    "set_directive_pipeline -II 1 fft/out",
+    "set_directive_array_partition -type cyclic -factor 4 fft re"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 910,
+   "pred": {
+    "hot": 1,
+    "max": 0.631,
+    "patches": [
+     [
+      0.025,
+      0.157,
+      0.364,
+      0.404,
+      0.436,
+      0.342,
+      0.149,
+      0.024
+     ],
+     [
+      0.028,
+      0.27,
+      0.491,
+      0.557,
+      0.548,
+      0.458,
+      0.239,
+      0.024
+     ],
+     [
+      0.032,
+      0.173,
+      0.424,
+      0.528,
+      0.549,
+      0.457,
+      0.295,
+      0.101
+     ],
+     [
+      0.281,
+      0.388,
+      0.395,
+      0.425,
+      0.41,
+      0.488,
+      0.511,
+      0.336
+     ],
+     [
+      0.368,
+      0.461,
+      0.469,
+      0.451,
+      0.509,
+      0.506,
+      0.524,
+      0.359
+     ],
+     [
+      0.365,
+      0.557,
+      0.631,
+      0.558,
+      0.546,
+      0.512,
+      0.508,
+      0.433
+     ],
+     [
+      0.38,
+      0.547,
+      0.595,
+      0.567,
+      0.52,
+      0.44,
+      0.408,
+      0.353
+     ],
+     [
+      0.284,
+      0.402,
+      0.411,
+      0.459,
+      0.469,
+      0.365,
+      0.333,
+      0.267
+     ]
+    ],
+    "model": "leave-fft-out ensemble of 3"
+   },
+   "true": {
+    "hot": 4,
+    "overflow": 0,
+    "max": 0.702,
+    "patches": [
+     [
+      0.0,
+      0.129,
+      0.335,
+      0.345,
+      0.363,
+      0.305,
+      0.13,
+      0.0
+     ],
+     [
+      0.0,
+      0.24,
+      0.46,
+      0.527,
+      0.53,
+      0.471,
+      0.235,
+      0.0
+     ],
+     [
+      0.001,
+      0.145,
+      0.443,
+      0.624,
+      0.627,
+      0.515,
+      0.363,
+      0.085
+     ],
+     [
+      0.294,
+      0.419,
+      0.428,
+      0.467,
+      0.415,
+      0.452,
+      0.464,
+      0.304
+     ],
+     [
+      0.369,
+      0.421,
+      0.436,
+      0.438,
+      0.456,
+      0.453,
+      0.526,
+      0.321
+     ],
+     [
+      0.38,
+      0.576,
+      0.702,
+      0.678,
+      0.563,
+      0.507,
+      0.493,
+      0.419
+     ],
+     [
+      0.329,
+      0.455,
+      0.575,
+      0.567,
+      0.462,
+      0.426,
+      0.411,
+      0.327
+     ],
+     [
+      0.26,
+      0.376,
+      0.36,
+      0.446,
+      0.395,
+      0.301,
+      0.351,
+      0.239
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d4": {
+   "key": "fft_04f2ee062a_u60",
+   "run": "~/rv_final/work/live_runs/fft_04f2ee062a_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 fft/bfly",
+    "set_directive_pipeline -II 1 fft/bitrev",
+    "set_directive_pipeline -II 1 fft/out",
+    "set_directive_array_partition -type cyclic -factor 4 fft re",
+    "set_directive_pipeline -II 8 fft/stage"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 716,
+   "pred": {
+    "hot": 20,
+    "max": 0.912,
+    "patches": [
+     [
+      0.06,
+      0.343,
+      0.434,
+      0.39,
+      0.471,
+      0.381,
+      0.414,
+      0.115
+     ],
+     [
+      0.346,
+      0.57,
+      0.586,
+      0.547,
+      0.608,
+      0.49,
+      0.5,
+      0.402
+     ],
+     [
+      0.447,
+      0.587,
+      0.656,
+      0.746,
+      0.661,
+      0.583,
+      0.508,
+      0.35
+     ],
+     [
+      0.431,
+      0.621,
+      0.685,
+      0.809,
+      0.742,
+      0.663,
+      0.573,
+      0.406
+     ],
+     [
+      0.422,
+      0.596,
+      0.671,
+      0.895,
+      0.912,
+      0.74,
+      0.563,
+      0.415
+     ],
+     [
+      0.35,
+      0.568,
+      0.645,
+      0.776,
+      0.803,
+      0.729,
+      0.566,
+      0.41
+     ],
+     [
+      0.216,
+      0.474,
+      0.596,
+      0.647,
+      0.632,
+      0.632,
+      0.538,
+      0.292
+     ],
+     [
+      0.036,
+      0.203,
+      0.382,
+      0.45,
+      0.481,
+      0.423,
+      0.285,
+      0.061
+     ]
+    ],
+    "model": "leave-fft-out ensemble of 3"
+   }
+  },
+  "d5": {
+   "key": "fft_3d8c5b3a3c_u60",
+   "run": "~/rv_final/work/live_runs/fft_3d8c5b3a3c_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 fft/bfly",
+    "set_directive_unroll -factor 2 fft/bfly",
+    "set_directive_pipeline -II 1 fft/bitrev",
+    "set_directive_pipeline -II 1 fft/out",
+    "set_directive_array_partition -type cyclic -factor 4 fft re"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 716,
+   "pred": {
+    "hot": 16,
+    "max": 0.736,
+    "patches": [
+     [
+      0.026,
+      0.151,
+      0.394,
+      0.375,
+      0.418,
+      0.332,
+      0.431,
+      0.338
+     ],
+     [
+      0.028,
+      0.254,
+      0.577,
+      0.506,
+      0.573,
+      0.518,
+      0.607,
+      0.516
+     ],
+     [
+      0.027,
+      0.393,
+      0.529,
+      0.627,
+      0.638,
+      0.624,
+      0.664,
+      0.538
+     ],
+     [
+      0.028,
+      0.421,
+      0.517,
+      0.552,
+      0.59,
+      0.621,
+      0.707,
+      0.604
+     ],
+     [
+      0.102,
+      0.482,
+      0.56,
+      0.491,
+      0.561,
+      0.577,
+      0.628,
+      0.57
+     ],
+     [
+      0.13,
+      0.587,
+      0.727,
+      0.628,
+      0.53,
+      0.614,
+      0.602,
+      0.443
+     ],
+     [
+      0.113,
+      0.569,
+      0.736,
+      0.606,
+      0.529,
+      0.611,
+      0.578,
+      0.453
+     ],
+     [
+      0.063,
+      0.375,
+      0.538,
+      0.45,
+      0.415,
+      0.51,
+      0.467,
+      0.265
+     ]
+    ],
+    "model": "leave-fft-out ensemble of 3"
+   }
+  },
+  "d6": {
+   "key": "fft_3d8c5b3a3c_u55",
+   "run": "~/rv_final/work/live_runs/fft_3d8c5b3a3c_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 fft/bfly",
+    "set_directive_unroll -factor 2 fft/bfly",
+    "set_directive_pipeline -II 1 fft/bitrev",
+    "set_directive_pipeline -II 1 fft/out",
+    "set_directive_array_partition -type cyclic -factor 4 fft re"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 716,
+   "pred": {
+    "hot": 15,
+    "max": 0.776,
+    "patches": [
+     [
+      0.025,
+      0.207,
+      0.502,
+      0.573,
+      0.466,
+      0.506,
+      0.49,
+      0.345
+     ],
+     [
+      0.028,
+      0.365,
+      0.662,
+      0.776,
+      0.638,
+      0.637,
+      0.652,
+      0.513
+     ],
+     [
+      0.025,
+      0.384,
+      0.628,
+      0.699,
+      0.639,
+      0.633,
+      0.662,
+      0.537
+     ],
+     [
+      0.032,
+      0.384,
+      0.524,
+      0.516,
+      0.605,
+      0.604,
+      0.699,
+      0.605
+     ],
+     [
+      0.075,
+      0.456,
+      0.553,
+      0.582,
+      0.592,
+      0.562,
+      0.612,
+      0.561
+     ],
+     [
+      0.236,
+      0.505,
+      0.555,
+      0.588,
+      0.496,
+      0.533,
+      0.543,
+      0.441
+     ],
+     [
+      0.186,
+      0.399,
+      0.479,
+      0.525,
+      0.457,
+      0.534,
+      0.517,
+      0.417
+     ],
+     [
+      0.026,
+      0.055,
+      0.308,
+      0.358,
+      0.202,
+      0.359,
+      0.407,
+      0.219
+     ]
+    ],
+    "model": "leave-fft-out ensemble of 3"
+   }
+  },
+  "d7": {
+   "key": "fft_2caa00694e_u60",
+   "run": "~/rv_final/work/live_runs/fft_2caa00694e_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 fft/bfly",
+    "set_directive_unroll -factor 2 fft/bfly",
+    "set_directive_pipeline -II 1 fft/bitrev",
+    "set_directive_pipeline -II 1 fft/out",
+    "set_directive_array_partition -type cyclic -factor 2 fft re"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 715,
+   "pred": {
+    "hot": 10,
+    "max": 0.711,
+    "patches": [
+     [
+      0.027,
+      0.191,
+      0.247,
+      0.363,
+      0.354,
+      0.374,
+      0.424,
+      0.245
+     ],
+     [
+      0.209,
+      0.515,
+      0.478,
+      0.598,
+      0.579,
+      0.51,
+      0.606,
+      0.492
+     ],
+     [
+      0.286,
+      0.609,
+      0.574,
+      0.536,
+      0.524,
+      0.553,
+      0.645,
+      0.539
+     ],
+     [
+      0.179,
+      0.493,
+      0.509,
+      0.449,
+      0.528,
+      0.618,
+      0.709,
+      0.677
+     ],
+     [
+      0.207,
+      0.524,
+      0.609,
+      0.54,
+      0.515,
+      0.565,
+      0.612,
+      0.59
+     ],
+     [
+      0.199,
+      0.563,
+      0.711,
+      0.593,
+      0.463,
+      0.605,
+      0.586,
+      0.432
+     ],
+     [
+      0.157,
+      0.496,
+      0.586,
+      0.495,
+      0.428,
+      0.587,
+      0.564,
+      0.405
+     ],
+     [
+      0.028,
+      0.066,
+      0.161,
+      0.144,
+      0.282,
+      0.464,
+      0.413,
+      0.223
+     ]
+    ],
+    "model": "leave-fft-out ensemble of 3"
+   }
+  },
+  "d8": {
+   "key": "fft_2a3636035b_u60",
+   "run": "~/rv_final/work/live_runs/fft_2a3636035b_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 fft/bfly",
+    "set_directive_unroll -factor 2 fft/bfly",
+    "set_directive_pipeline -II 1 fft/bitrev",
+    "set_directive_pipeline -II 1 fft/out",
+    "set_directive_array_reshape -type cyclic -factor 2 fft re"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 718,
+   "pred": {
+    "hot": 7,
+    "max": 0.795,
+    "patches": [
+     [
+      0.36,
+      0.567,
+      0.601,
+      0.555,
+      0.578,
+      0.568,
+      0.523,
+      0.375
+     ],
+     [
+      0.536,
+      0.795,
+      0.766,
+      0.546,
+      0.545,
+      0.592,
+      0.587,
+      0.469
+     ],
+     [
+      0.538,
+      0.794,
+      0.755,
+      0.569,
+      0.514,
+      0.568,
+      0.584,
+      0.443
+     ],
+     [
+      0.469,
+      0.618,
+      0.616,
+      0.507,
+      0.465,
+      0.494,
+      0.503,
+      0.412
+     ],
+     [
+      0.239,
+      0.489,
+      0.517,
+      0.468,
+      0.546,
+      0.52,
+      0.506,
+      0.411
+     ],
+     [
+      0.229,
+      0.536,
+      0.566,
+      0.555,
+      0.557,
+      0.527,
+      0.255,
+      0.103
+     ],
+     [
+      0.162,
+      0.465,
+      0.516,
+      0.533,
+      0.556,
+      0.56,
+      0.173,
+      0.029
+     ],
+     [
+      0.031,
+      0.101,
+      0.112,
+      0.261,
+      0.428,
+      0.384,
+      0.084,
+      0.026
+     ]
+    ],
+    "model": "leave-fft-out ensemble of 3"
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "time": "16:59:42",
+   "tool": "evaluate",
+   "args": {
+    "directives": [],
+    "util": 0.7
+   },
+   "rationale": "先用空 directive 建立基準（Vitis 預設），看各迴圈延遲與 II，以及 RouteVision 熱點基線，再決定加哪些 pipeline/partition。",
+   "result": {
+    "design": "d1",
+    "directives": [
+     "（無：Vitis 預設）"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 1807,
+     "interval": 1808,
+     "DSP": 4,
+     "FF": 377,
+     "LUT": 569,
+     "BRAM": 2
+    },
+    "loops": [
+     {
+      "loop": "bitrev",
+      "trip": 64,
+      "latency": 128
+     },
+     {
+      "loop": "stage",
+      "trip": 6,
+      "latency": 1548
+     },
+     {
+      "loop": "bfly",
+      "trip": 32,
+      "latency": 256
+     },
+     {
+      "loop": "out",
+      "trip": 64,
+      "latency": 128
+     }
+    ],
+    "cells": 14185,
+    "area_um2": 26614.0,
+    "evaluations_left": 11,
+    "routevision": {
+     "predicted_hot_patches": 4,
+     "patches_near_threshold_0.5_0.6": 21,
+     "max_patch_util": 0.618,
+     "util_map_8x8": "0.10 0.33 0.41 0.48 0.47 0.44 0.33 0.12\n0.29 0.44 0.54 0.59 0.56 0.51 0.40 0.22\n0.33 0.46 0.50 0.53 0.52 0.49 0.41 0.22\n0.52 0.55 0.56 0.61 0.62 0.57 0.42 0.21\n0.60 0.61 0.52 0.50 0.52 0.49 0.26 0.10\n0.40 0.55 0.52 0.47 0.55 0.58 0.17 0.03\n0.40 0.54 0.54 0.46 0.47 0.51 0.36 0.03\n0.35 0.48 0.49 0.46 0.44 0.53 0.30 0.03",
+     "models_disagree_patches": 9,
+     "max_patch_std_across_models": 0.044,
+     "model": "leave-fft-out ensemble of 3",
+     "patches": [
+      [
+       0.102,
+       0.326,
+       0.413,
+       0.484,
+       0.472,
+       0.438,
+       0.329,
+       0.12
+      ],
+      [
+       0.291,
+       0.44,
+       0.541,
+       0.592,
+       0.562,
+       0.512,
+       0.399,
+       0.222
+      ],
+      [
+       0.331,
+       0.465,
+       0.504,
+       0.532,
+       0.517,
+       0.486,
+       0.414,
+       0.216
+      ],
+      [
+       0.522,
+       0.552,
+       0.565,
+       0.605,
+       0.618,
+       0.567,
+       0.418,
+       0.21
+      ],
+      [
+       0.603,
+       0.615,
+       0.522,
+       0.495,
+       0.522,
+       0.492,
+       0.26,
+       0.1
+      ],
+      [
+       0.4,
+       0.55,
+       0.523,
+       0.469,
+       0.554,
+       0.575,
+       0.169,
+       0.03
+      ],
+      [
+       0.396,
+       0.539,
+       0.543,
+       0.461,
+       0.472,
+       0.51,
+       0.36,
+       0.029
+      ],
+      [
+       0.345,
+       0.481,
+       0.489,
+       0.457,
+       0.438,
+       0.526,
+       0.3,
+       0.026
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 4,
+     "worst_patches_used": false,
+     "traced_share": 0.126,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "re",
+       "line": 13,
+       "code": "dt re[N], im[N];",
+       "share": 0.05
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "re[i0] = r0 + tr; im[i0] = m0 + ti;",
+       "share": 0.016
+      },
+      {
+       "kind": "array",
+       "name": "out_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.01
+      },
+      {
+       "kind": "line",
+       "name": "31",
+       "line": 31,
+       "code": "re[i1] = r0 - tr; im[i1] = m0 - ti;",
+       "share": 0.009
+      },
+      {
+       "kind": "array",
+       "name": "in_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.009
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 1.8
+  },
+  {
+   "step": 2,
+   "time": "16:59:47",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re",
+     "set_directive_array_partition -type cyclic -factor 4 fft im"
+    ],
+    "util": 0.7
+   },
+   "rationale": "基準 1807 cycles 且 bfly 迴圈延遲佔大頭（stage 1548）。把 bfly/bitrev/out 都 pipeline 到 II=1，並 cyclic 分割 re/im 四路，讓 bfly 的讀寫不被 BRAM/暫存埠卡住。先用中等幅度，不一次拉滿。",
+   "result": {
+    "error": "「set_directive_array_partition -type cyclic -factor 4 fft im」：沒有陣列「im」，可用的陣列：['REV', 'W_IM', 'W_RE', 'in_im', 'in_re', 'out_im', 'out_re', 're']",
+    "cost": "未計次"
+   },
+   "cost": 0,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 1.9
+  },
+  {
+   "step": 3,
+   "time": "16:59:51",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re"
+    ],
+    "util": 0.7
+   },
+   "rationale": "上一組因 im 不在可用陣列清單而被拒（未計次）。改為只分割 re，並把 bitrev/bfly/out 都 pipeline 到 II=1，看延遲下降幅度與熱點變化。",
+   "result": {
+    "design": "d2",
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 910,
+     "interval": 911,
+     "DSP": 4,
+     "FF": 526,
+     "LUT": 1243,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "bitrev",
+      "trip": 64,
+      "latency": 64,
+      "II": 1
+     },
+     {
+      "loop": "stage_bfly",
+      "trip": 192,
+      "latency": 770,
+      "II": 4
+     },
+     {
+      "loop": "out",
+      "trip": 64,
+      "latency": 65,
+      "II": 1
+     }
+    ],
+    "cells": 17689,
+    "area_um2": 30570.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a"
+    ],
+    "evaluations_left": 10,
+    "routevision": {
+     "predicted_hot_patches": 6,
+     "patches_near_threshold_0.5_0.6": 17,
+     "max_patch_util": 0.651,
+     "util_map_8x8": "0.14 0.40 0.42 0.40 0.38 0.31 0.06 0.03\n0.21 0.50 0.60 0.65 0.55 0.44 0.07 0.02\n0.20 0.48 0.57 0.63 0.54 0.46 0.23 0.10\n0.32 0.44 0.45 0.46 0.46 0.54 0.48 0.36\n0.36 0.47 0.49 0.49 0.48 0.53 0.55 0.44\n0.35 0.54 0.62 0.57 0.53 0.56 0.53 0.46\n0.35 0.54 0.63 0.65 0.51 0.48 0.51 0.37\n0.24 0.37 0.41 0.59 0.52 0.39 0.38 0.27",
+     "models_disagree_patches": 7,
+     "max_patch_std_across_models": 0.048,
+     "model": "leave-fft-out ensemble of 3",
+     "patches": [
+      [
+       0.14,
+       0.398,
+       0.417,
+       0.403,
+       0.381,
+       0.313,
+       0.059,
+       0.025
+      ],
+      [
+       0.206,
+       0.503,
+       0.605,
+       0.649,
+       0.546,
+       0.437,
+       0.071,
+       0.025
+      ],
+      [
+       0.2,
+       0.483,
+       0.571,
+       0.627,
+       0.543,
+       0.463,
+       0.227,
+       0.097
+      ],
+      [
+       0.321,
+       0.438,
+       0.453,
+       0.46,
+       0.455,
+       0.543,
+       0.485,
+       0.363
+      ],
+      [
+       0.358,
+       0.474,
+       0.487,
+       0.486,
+       0.48,
+       0.528,
+       0.545,
+       0.442
+      ],
+      [
+       0.351,
+       0.536,
+       0.624,
+       0.575,
+       0.534,
+       0.563,
+       0.53,
+       0.46
+      ],
+      [
+       0.349,
+       0.545,
+       0.627,
+       0.651,
+       0.508,
+       0.48,
+       0.506,
+       0.37
+      ],
+      [
+       0.236,
+       0.37,
+       0.413,
+       0.589,
+       0.522,
+       0.394,
+       0.379,
+       0.273
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 6,
+     "worst_patches_used": false,
+     "traced_share": 0.12,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "re",
+       "line": 13,
+       "code": "dt re[N], im[N];",
+       "share": 0.075
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 36,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.027
+      },
+      {
+       "kind": "loop",
+       "name": "stage",
+       "line": 20,
+       "code": "for (int s = 1; s <= LOGN; s++) {",
+       "share": 0.016
+      },
+      {
+       "kind": "loop",
+       "name": "bitrev",
+       "line": 15,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.001
+      },
+      {
+       "kind": "array",
+       "name": "out_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 2,
+   "flow_seconds": 0,
+   "vtime_min": 3.0
+  },
+  {
+   "step": 4,
+   "time": "17:01:15",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d2 延遲很好（910）但熱點 6 超過上限 4。保持 directive 不變，只降低 util 到 0.6，分離「設計本身」與「擺放密度」兩個因素，確認 util 是否是有效的壓熱點手段。",
+   "result": {
+    "design": "d3",
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 910,
+     "interval": 911,
+     "DSP": 4,
+     "FF": 526,
+     "LUT": 1243,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "bitrev",
+      "trip": 64,
+      "latency": 64,
+      "II": 1
+     },
+     {
+      "loop": "stage_bfly",
+      "trip": 192,
+      "latency": 770,
+      "II": 4
+     },
+     {
+      "loop": "out",
+      "trip": 64,
+      "latency": 65,
+      "II": 1
+     }
+    ],
+    "cells": 17689,
+    "area_um2": 30570.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a"
+    ],
+    "evaluations_left": 9,
+    "routevision": {
+     "predicted_hot_patches": 1,
+     "patches_near_threshold_0.5_0.6": 17,
+     "max_patch_util": 0.631,
+     "util_map_8x8": "0.02 0.16 0.36 0.40 0.44 0.34 0.15 0.02\n0.03 0.27 0.49 0.56 0.55 0.46 0.24 0.02\n0.03 0.17 0.42 0.53 0.55 0.46 0.29 0.10\n0.28 0.39 0.40 0.43 0.41 0.49 0.51 0.34\n0.37 0.46 0.47 0.45 0.51 0.51 0.52 0.36\n0.37 0.56 0.63 0.56 0.55 0.51 0.51 0.43\n0.38 0.55 0.60 0.57 0.52 0.44 0.41 0.35\n0.28 0.40 0.41 0.46 0.47 0.36 0.33 0.27",
+     "models_disagree_patches": 5,
+     "max_patch_std_across_models": 0.045,
+     "model": "leave-fft-out ensemble of 3",
+     "patches": [
+      [
+       0.025,
+       0.157,
+       0.364,
+       0.404,
+       0.436,
+       0.342,
+       0.149,
+       0.024
+      ],
+      [
+       0.028,
+       0.27,
+       0.491,
+       0.557,
+       0.548,
+       0.458,
+       0.239,
+       0.024
+      ],
+      [
+       0.032,
+       0.173,
+       0.424,
+       0.528,
+       0.549,
+       0.457,
+       0.295,
+       0.101
+      ],
+      [
+       0.281,
+       0.388,
+       0.395,
+       0.425,
+       0.41,
+       0.488,
+       0.511,
+       0.336
+      ],
+      [
+       0.368,
+       0.461,
+       0.469,
+       0.451,
+       0.509,
+       0.506,
+       0.524,
+       0.359
+      ],
+      [
+       0.365,
+       0.557,
+       0.631,
+       0.558,
+       0.546,
+       0.512,
+       0.508,
+       0.433
+      ],
+      [
+       0.38,
+       0.547,
+       0.595,
+       0.567,
+       0.52,
+       0.44,
+       0.408,
+       0.353
+      ],
+      [
+       0.284,
+       0.402,
+       0.411,
+       0.459,
+       0.469,
+       0.365,
+       0.333,
+       0.267
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 1,
+     "worst_patches_used": false,
+     "traced_share": 0.221,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "re",
+       "line": 13,
+       "code": "dt re[N], im[N];",
+       "share": 0.175
+      },
+      {
+       "kind": "loop",
+       "name": "stage",
+       "line": 20,
+       "code": "for (int s = 1; s <= LOGN; s++) {",
+       "share": 0.038
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 36,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.007
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 3,
+   "flow_seconds": 77,
+   "vtime_min": 4.3
+  },
+  {
+   "step": 5,
+   "time": "17:12:15",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re",
+     "set_directive_pipeline -II 8 fft/stage"
+    ],
+    "util": 0.6
+   },
+   "rationale": "bfly II 被 im 的 carried dependence 卡在 4（770 cycles 是主要成本）。嘗試把 stage 外層 pipeline II=8，看能否用更多並行把 stage 延遲壓下來；util 維持 0.6 以控熱點。",
+   "result": {
+    "design": "d4",
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re",
+     "set_directive_pipeline -II 8 fft/stage"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 716,
+     "interval": 717,
+     "DSP": 124,
+     "FF": 3423,
+     "LUT": 12550,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "bitrev",
+      "trip": 64,
+      "latency": 64,
+      "II": 1
+     },
+     {
+      "loop": "stage",
+      "trip": 6,
+      "latency": 576,
+      "II": 96
+     },
+     {
+      "loop": "out",
+      "trip": 64,
+      "latency": 65,
+      "II": 1
+     }
+    ],
+    "cells": 145885,
+    "area_um2": 179614.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage' (loop 'stage'): Unable to enforce a carried dependence constraint (II = 8, distance = 1, offset = 1) between 'store' operation 0 bit ('im_addr_3_writ",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage' (loop 'stage'): Unable to enforce a carried dependence constraint (II = 9, distance = 1, offset = 1) between 'store' operation 0 bit ('im_addr_6_writ",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage' (loop 'stage'): Unable to enforce a carried dependence constraint (II = 10, distance = 1, offset = 1) between 'store' operation 0 bit ('im_addr_6_wri",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage' (loop 'stage'): Unable to enforce a carried dependence constraint (II = 11, distance = 1, offset = 1) between 'store' operation 0 bit ('im_addr_7_wri"
+    ],
+    "evaluations_left": 8,
+    "routevision": {
+     "predicted_hot_patches": 20,
+     "patches_near_threshold_0.5_0.6": 14,
+     "max_patch_util": 0.912,
+     "util_map_8x8": "0.06 0.34 0.43 0.39 0.47 0.38 0.41 0.11\n0.35 0.57 0.59 0.55 0.61 0.49 0.50 0.40\n0.45 0.59 0.66 0.75 0.66 0.58 0.51 0.35\n0.43 0.62 0.69 0.81 0.74 0.66 0.57 0.41\n0.42 0.60 0.67 0.90 0.91 0.74 0.56 0.42\n0.35 0.57 0.65 0.78 0.80 0.73 0.57 0.41\n0.22 0.47 0.60 0.65 0.63 0.63 0.54 0.29\n0.04 0.20 0.38 0.45 0.48 0.42 0.29 0.06",
+     "models_disagree_patches": 13,
+     "max_patch_std_across_models": 0.06,
+     "model": "leave-fft-out ensemble of 3",
+     "patches": [
+      [
+       0.06,
+       0.343,
+       0.434,
+       0.39,
+       0.471,
+       0.381,
+       0.414,
+       0.115
+      ],
+      [
+       0.346,
+       0.57,
+       0.586,
+       0.547,
+       0.608,
+       0.49,
+       0.5,
+       0.402
+      ],
+      [
+       0.447,
+       0.587,
+       0.656,
+       0.746,
+       0.661,
+       0.583,
+       0.508,
+       0.35
+      ],
+      [
+       0.431,
+       0.621,
+       0.685,
+       0.809,
+       0.742,
+       0.663,
+       0.573,
+       0.406
+      ],
+      [
+       0.422,
+       0.596,
+       0.671,
+       0.895,
+       0.912,
+       0.74,
+       0.563,
+       0.415
+      ],
+      [
+       0.35,
+       0.568,
+       0.645,
+       0.776,
+       0.803,
+       0.729,
+       0.566,
+       0.41
+      ],
+      [
+       0.216,
+       0.474,
+       0.596,
+       0.647,
+       0.632,
+       0.632,
+       0.538,
+       0.292
+      ],
+      [
+       0.036,
+       0.203,
+       0.382,
+       0.45,
+       0.481,
+       0.423,
+       0.285,
+       0.061
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 20,
+     "worst_patches_used": false,
+     "traced_share": 0.114,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "stage",
+       "line": 20,
+       "code": "for (int s = 1; s <= LOGN; s++) {",
+       "share": 0.075
+      },
+      {
+       "kind": "array",
+       "name": "re",
+       "line": 13,
+       "code": "dt re[N], im[N];",
+       "share": 0.013
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 36,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.012
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "re[i0] = r0 + tr; im[i0] = m0 + ti;",
+       "share": 0.007
+      },
+      {
+       "kind": "line",
+       "name": "25",
+       "line": 25,
+       "code": "int i0 = ((k >> (s - 1)) << s) + j;",
+       "share": 0.004
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 4,
+   "flow_seconds": 630,
+   "vtime_min": 15.1
+  },
+  {
+   "step": 6,
+   "time": "17:13:35",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_unroll -factor 2 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d4 的全 stage pipeline 讓熱點爆到 20，不可行。改用較小幅度：bfly 部分展開 2 倍，在 d3 的基礎上每個 pipeline 迭代做兩個 butterfly，延遲目標約減半的 bfly 成本，同時控制面積與熱點。",
+   "result": {
+    "design": "d5",
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_unroll -factor 2 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 716,
+     "interval": 717,
+     "DSP": 8,
+     "FF": 506,
+     "LUT": 1748,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "bitrev",
+      "trip": 64,
+      "latency": 64,
+      "II": 1
+     },
+     {
+      "loop": "stage_bfly",
+      "trip": 96,
+      "latency": 576,
+      "II": 6
+     },
+     {
+      "loop": "out",
+      "trip": 64,
+      "latency": 65,
+      "II": 1
+     }
+    ],
+    "cells": 26095,
+    "area_um2": 38851.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a"
+    ],
+    "evaluations_left": 7,
+    "routevision": {
+     "predicted_hot_patches": 16,
+     "patches_near_threshold_0.5_0.6": 21,
+     "max_patch_util": 0.736,
+     "util_map_8x8": "0.03 0.15 0.39 0.37 0.42 0.33 0.43 0.34\n0.03 0.25 0.58 0.51 0.57 0.52 0.61 0.52\n0.03 0.39 0.53 0.63 0.64 0.62 0.66 0.54\n0.03 0.42 0.52 0.55 0.59 0.62 0.71 0.60\n0.10 0.48 0.56 0.49 0.56 0.58 0.63 0.57\n0.13 0.59 0.73 0.63 0.53 0.61 0.60 0.44\n0.11 0.57 0.74 0.61 0.53 0.61 0.58 0.45\n0.06 0.38 0.54 0.45 0.42 0.51 0.47 0.26",
+     "models_disagree_patches": 21,
+     "max_patch_std_across_models": 0.071,
+     "model": "leave-fft-out ensemble of 3",
+     "patches": [
+      [
+       0.026,
+       0.151,
+       0.394,
+       0.375,
+       0.418,
+       0.332,
+       0.431,
+       0.338
+      ],
+      [
+       0.028,
+       0.254,
+       0.577,
+       0.506,
+       0.573,
+       0.518,
+       0.607,
+       0.516
+      ],
+      [
+       0.027,
+       0.393,
+       0.529,
+       0.627,
+       0.638,
+       0.624,
+       0.664,
+       0.538
+      ],
+      [
+       0.028,
+       0.421,
+       0.517,
+       0.552,
+       0.59,
+       0.621,
+       0.707,
+       0.604
+      ],
+      [
+       0.102,
+       0.482,
+       0.56,
+       0.491,
+       0.561,
+       0.577,
+       0.628,
+       0.57
+      ],
+      [
+       0.13,
+       0.587,
+       0.727,
+       0.628,
+       0.53,
+       0.614,
+       0.602,
+       0.443
+      ],
+      [
+       0.113,
+       0.569,
+       0.736,
+       0.606,
+       0.529,
+       0.611,
+       0.578,
+       0.453
+      ],
+      [
+       0.063,
+       0.375,
+       0.538,
+       0.45,
+       0.415,
+       0.51,
+       0.467,
+       0.265
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 16,
+     "worst_patches_used": false,
+     "traced_share": 0.087,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "stage",
+       "line": 20,
+       "code": "for (int s = 1; s <= LOGN; s++) {",
+       "share": 0.049
+      },
+      {
+       "kind": "array",
+       "name": "re",
+       "line": 13,
+       "code": "dt re[N], im[N];",
+       "share": 0.014
+      },
+      {
+       "kind": "array",
+       "name": "out_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.012
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 36,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.007
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "re[i0] = r0 + tr; im[i0] = m0 + ti;",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 5,
+   "flow_seconds": 73,
+   "vtime_min": 16.4
+  },
+  {
+   "step": 7,
+   "time": "17:15:11",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_unroll -factor 2 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d5 延遲 716（比 d3 的 910 快 21%）但在 util 0.6 熱點 16。util 是可用的壓熱點旋鈕（d2→d3 證明有效），試最低的 0.55，看能否讓這個較快設計真實可繞。",
+   "result": {
+    "design": "d6",
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_unroll -factor 2 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 4 fft re"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 716,
+     "interval": 717,
+     "DSP": 8,
+     "FF": 506,
+     "LUT": 1748,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "bitrev",
+      "trip": 64,
+      "latency": 64,
+      "II": 1
+     },
+     {
+      "loop": "stage_bfly",
+      "trip": 96,
+      "latency": 576,
+      "II": 6
+     },
+     {
+      "loop": "out",
+      "trip": 64,
+      "latency": 65,
+      "II": 1
+     }
+    ],
+    "cells": 26095,
+    "area_um2": 38851.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a"
+    ],
+    "evaluations_left": 6,
+    "routevision": {
+     "predicted_hot_patches": 15,
+     "patches_near_threshold_0.5_0.6": 20,
+     "max_patch_util": 0.776,
+     "util_map_8x8": "0.02 0.21 0.50 0.57 0.47 0.51 0.49 0.34\n0.03 0.36 0.66 0.78 0.64 0.64 0.65 0.51\n0.03 0.38 0.63 0.70 0.64 0.63 0.66 0.54\n0.03 0.38 0.52 0.52 0.60 0.60 0.70 0.61\n0.07 0.46 0.55 0.58 0.59 0.56 0.61 0.56\n0.24 0.51 0.55 0.59 0.50 0.53 0.54 0.44\n0.19 0.40 0.48 0.52 0.46 0.53 0.52 0.42\n0.03 0.06 0.31 0.36 0.20 0.36 0.41 0.22",
+     "models_disagree_patches": 18,
+     "max_patch_std_across_models": 0.074,
+     "model": "leave-fft-out ensemble of 3",
+     "patches": [
+      [
+       0.025,
+       0.207,
+       0.502,
+       0.573,
+       0.466,
+       0.506,
+       0.49,
+       0.345
+      ],
+      [
+       0.028,
+       0.365,
+       0.662,
+       0.776,
+       0.638,
+       0.637,
+       0.652,
+       0.513
+      ],
+      [
+       0.025,
+       0.384,
+       0.628,
+       0.699,
+       0.639,
+       0.633,
+       0.662,
+       0.537
+      ],
+      [
+       0.032,
+       0.384,
+       0.524,
+       0.516,
+       0.605,
+       0.604,
+       0.699,
+       0.605
+      ],
+      [
+       0.075,
+       0.456,
+       0.553,
+       0.582,
+       0.592,
+       0.562,
+       0.612,
+       0.561
+      ],
+      [
+       0.236,
+       0.505,
+       0.555,
+       0.588,
+       0.496,
+       0.533,
+       0.543,
+       0.441
+      ],
+      [
+       0.186,
+       0.399,
+       0.479,
+       0.525,
+       0.457,
+       0.534,
+       0.517,
+       0.417
+      ],
+      [
+       0.026,
+       0.055,
+       0.308,
+       0.358,
+       0.202,
+       0.359,
+       0.407,
+       0.219
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 15,
+     "worst_patches_used": false,
+     "traced_share": 0.062,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "stage",
+       "line": 20,
+       "code": "for (int s = 1; s <= LOGN; s++) {",
+       "share": 0.044
+      },
+      {
+       "kind": "array",
+       "name": "out_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.013
+      },
+      {
+       "kind": "line",
+       "name": "32",
+       "line": 32,
+       "code": "re[i0] = r0 + tr; im[i0] = m0 + ti;",
+       "share": 0.002
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 36,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.001
+      },
+      {
+       "kind": "array",
+       "name": "in_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 6,
+   "flow_seconds": 89,
+   "vtime_min": 17.9
+  },
+  {
+   "step": 8,
+   "time": "17:15:23",
+   "tool": "real_route",
+   "args": {
+    "design": "d3"
+   },
+   "rationale": "d3 是目前唯一預測可繞且延遲 910 的設計，先真實繞線確認，作為之後探索的保底；若真實也可繞，就有可靠的交出選項。",
+   "result": {
+    "design": "d3",
+    "routable": true,
+    "true_hot_patches": 4,
+    "overflow": 0,
+    "max_patch_util": 0.702,
+    "util_map_8x8": "0.00 0.13 0.34 0.34 0.36 0.30 0.13 0.00\n0.00 0.24 0.46 0.53 0.53 0.47 0.23 0.00\n0.00 0.14 0.44 0.62 0.63 0.52 0.36 0.09\n0.29 0.42 0.43 0.47 0.41 0.45 0.46 0.30\n0.37 0.42 0.44 0.44 0.46 0.45 0.53 0.32\n0.38 0.58 0.70 0.68 0.56 0.51 0.49 0.42\n0.33 0.46 0.57 0.57 0.46 0.43 0.41 0.33\n0.26 0.38 0.36 0.45 0.40 0.30 0.35 0.24",
+    "time_left_min": 102
+   },
+   "cost": 5,
+   "cost_total": 11,
+   "flow_seconds": 6,
+   "vtime_min": 18.1
+  },
+  {
+   "step": 9,
+   "time": "17:15:32",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_unroll -factor 2 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 2 fft re"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d5 延遲 716 但熱點 16。推測過多的 re 分割（factor 4）帶來大量 mux 與佈線壅塞。把 re 分割降到 factor 2，保留 bfly unroll 2 的延遲收益，看能否同時降低熱點。",
+   "result": {
+    "design": "d7",
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_unroll -factor 2 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_partition -type cyclic -factor 2 fft re"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 715,
+     "interval": 716,
+     "DSP": 8,
+     "FF": 405,
+     "LUT": 1400,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "bitrev",
+      "trip": 64,
+      "latency": 64,
+      "II": 1
+     },
+     {
+      "loop": "stage_bfly",
+      "trip": 96,
+      "latency": 576,
+      "II": 6
+     },
+     {
+      "loop": "out",
+      "trip": 64,
+      "latency": 64,
+      "II": 1
+     }
+    ],
+    "cells": 25548,
+    "area_um2": 38124.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a"
+    ],
+    "evaluations_left": 5,
+    "routevision": {
+     "predicted_hot_patches": 10,
+     "patches_near_threshold_0.5_0.6": 22,
+     "max_patch_util": 0.711,
+     "util_map_8x8": "0.03 0.19 0.25 0.36 0.35 0.37 0.42 0.25\n0.21 0.51 0.48 0.60 0.58 0.51 0.61 0.49\n0.29 0.61 0.57 0.54 0.52 0.55 0.64 0.54\n0.18 0.49 0.51 0.45 0.53 0.62 0.71 0.68\n0.21 0.52 0.61 0.54 0.52 0.56 0.61 0.59\n0.20 0.56 0.71 0.59 0.46 0.60 0.59 0.43\n0.16 0.50 0.59 0.50 0.43 0.59 0.56 0.40\n0.03 0.07 0.16 0.14 0.28 0.46 0.41 0.22",
+     "models_disagree_patches": 17,
+     "max_patch_std_across_models": 0.068,
+     "model": "leave-fft-out ensemble of 3",
+     "patches": [
+      [
+       0.027,
+       0.191,
+       0.247,
+       0.363,
+       0.354,
+       0.374,
+       0.424,
+       0.245
+      ],
+      [
+       0.209,
+       0.515,
+       0.478,
+       0.598,
+       0.579,
+       0.51,
+       0.606,
+       0.492
+      ],
+      [
+       0.286,
+       0.609,
+       0.574,
+       0.536,
+       0.524,
+       0.553,
+       0.645,
+       0.539
+      ],
+      [
+       0.179,
+       0.493,
+       0.509,
+       0.449,
+       0.528,
+       0.618,
+       0.709,
+       0.677
+      ],
+      [
+       0.207,
+       0.524,
+       0.609,
+       0.54,
+       0.515,
+       0.565,
+       0.612,
+       0.59
+      ],
+      [
+       0.199,
+       0.563,
+       0.711,
+       0.593,
+       0.463,
+       0.605,
+       0.586,
+       0.432
+      ],
+      [
+       0.157,
+       0.496,
+       0.586,
+       0.495,
+       0.428,
+       0.587,
+       0.564,
+       0.405
+      ],
+      [
+       0.028,
+       0.066,
+       0.161,
+       0.144,
+       0.282,
+       0.464,
+       0.413,
+       0.223
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 10,
+     "worst_patches_used": false,
+     "traced_share": 0.102,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "stage",
+       "line": 20,
+       "code": "for (int s = 1; s <= LOGN; s++) {",
+       "share": 0.054
+      },
+      {
+       "kind": "array",
+       "name": "out_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.019
+      },
+      {
+       "kind": "array",
+       "name": "re",
+       "line": 13,
+       "code": "dt re[N], im[N];",
+       "share": 0.015
+      },
+      {
+       "kind": "loop",
+       "name": "out",
+       "line": 36,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.003
+      },
+      {
+       "kind": "array",
+       "name": "in_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.003
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 12,
+   "flow_seconds": 0,
+   "vtime_min": 19.5
+  },
+  {
+   "step": 10,
+   "time": "17:17:35",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_unroll -factor 2 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_reshape -type cyclic -factor 2 fft re"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d7 延遲 715 但熱點 10 仍超標，分割本身造成的 mux 與暫存器佈線可能是主因。改用 array_reshape（cyclic factor 2）把 re 打包成寬字，減少分散的暫存器與多工器，保留 unroll 2 的延遲優勢，看能否壓下熱點。",
+   "result": {
+    "design": "d8",
+    "directives": [
+     "set_directive_pipeline -II 1 fft/bfly",
+     "set_directive_unroll -factor 2 fft/bfly",
+     "set_directive_pipeline -II 1 fft/bitrev",
+     "set_directive_pipeline -II 1 fft/out",
+     "set_directive_array_reshape -type cyclic -factor 2 fft re"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 718,
+     "interval": 719,
+     "DSP": 8,
+     "FF": 426,
+     "LUT": 2225,
+     "BRAM": 3
+    },
+    "loops": [
+     {
+      "loop": "bitrev",
+      "trip": 64,
+      "latency": 65,
+      "II": 1
+     },
+     {
+      "loop": "stage_bfly",
+      "trip": 96,
+      "latency": 576,
+      "II": 6
+     },
+     {
+      "loop": "out",
+      "trip": 64,
+      "latency": 66,
+      "II": 1
+     }
+    ],
+    "cells": 24217,
+    "area_um2": 36147.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a",
+     "WARNING: [HLS 200-880] The II Violation in module 'fft_Pipeline_stage_bfly' (loop 'stage_bfly'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'store' operation 0 bit ('im_a"
+    ],
+    "evaluations_left": 4,
+    "routevision": {
+     "predicted_hot_patches": 7,
+     "patches_near_threshold_0.5_0.6": 30,
+     "max_patch_util": 0.795,
+     "util_map_8x8": "0.36 0.57 0.60 0.55 0.58 0.57 0.52 0.38\n0.54 0.79 0.77 0.55 0.54 0.59 0.59 0.47\n0.54 0.79 0.75 0.57 0.51 0.57 0.58 0.44\n0.47 0.62 0.62 0.51 0.46 0.49 0.50 0.41\n0.24 0.49 0.52 0.47 0.55 0.52 0.51 0.41\n0.23 0.54 0.57 0.55 0.56 0.53 0.26 0.10\n0.16 0.46 0.52 0.53 0.56 0.56 0.17 0.03\n0.03 0.10 0.11 0.26 0.43 0.38 0.08 0.03",
+     "models_disagree_patches": 17,
+     "max_patch_std_across_models": 0.068,
+     "model": "leave-fft-out ensemble of 3",
+     "patches": [
+      [
+       0.36,
+       0.567,
+       0.601,
+       0.555,
+       0.578,
+       0.568,
+       0.523,
+       0.375
+      ],
+      [
+       0.536,
+       0.795,
+       0.766,
+       0.546,
+       0.545,
+       0.592,
+       0.587,
+       0.469
+      ],
+      [
+       0.538,
+       0.794,
+       0.755,
+       0.569,
+       0.514,
+       0.568,
+       0.584,
+       0.443
+      ],
+      [
+       0.469,
+       0.618,
+       0.616,
+       0.507,
+       0.465,
+       0.494,
+       0.503,
+       0.412
+      ],
+      [
+       0.239,
+       0.489,
+       0.517,
+       0.468,
+       0.546,
+       0.52,
+       0.506,
+       0.411
+      ],
+      [
+       0.229,
+       0.536,
+       0.566,
+       0.555,
+       0.557,
+       0.527,
+       0.255,
+       0.103
+      ],
+      [
+       0.162,
+       0.465,
+       0.516,
+       0.533,
+       0.556,
+       0.56,
+       0.173,
+       0.029
+      ],
+      [
+       0.031,
+       0.101,
+       0.112,
+       0.261,
+       0.428,
+       0.384,
+       0.084,
+       0.026
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 7,
+     "worst_patches_used": false,
+     "traced_share": 0.001,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "out_im",
+       "line": 12,
+       "code": "void fft(dt in_re[N], dt in_im[N], dt out_re[N], dt out_im[N]) {",
+       "share": 0.0
+      },
+      {
+       "kind": "loop",
+       "name": "stage",
+       "line": 20,
+       "code": "for (int s = 1; s <= LOGN; s++) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 13,
+   "flow_seconds": 109,
+   "vtime_min": 21.5
+  },
+  {
+   "step": 11,
+   "time": "17:17:46",
+   "tool": "finish",
+   "args": {
+    "design": "d3"
+   },
+   "rationale": "交出 d3：directives = pipeline II=1 於 fft/bfly、fft/bitrev、fft/out，array_partition cyclic factor 4 於 fft re，util 0.6。延遲 910 cycles（基準 1807，約快 2 倍）。已用 real_route 真實繞線確認：routable=true、overflow=0、真實熱點 4（上限 4，剛好符合）。\n\n探索過的更激進方向與結果：\n- d2（同 directive、util 0.7）：延遲 910，但預測熱點 6、超標，證明高 util 會塞。\n- d4（再加 pipeline II=8 於 stage）：延遲 716，但面積暴增（LUT 12550）、預測熱點 20，不可繞。\n- d5/d6（bfly unroll 2）：延遲 716，預測熱點 16（util 0.6）與 15（util 0.55），不可繞。\n- d7（unroll 2 + re 分割 factor 2）：延遲 715，預測熱點 10，不可繞。\n- d8（unroll 2 + re array_reshape factor 2）：延遲 718，預測熱點 7，不可繞。\n\n停止原因：unroll 系列延遲約快 21%，但全部預測超標，且模型意見不一致（disagree 不為 0），不符合「預測塞且意見一致」的停止條件；我沒有找到能同時壓低熱點的變體。剩餘 4 次評估，但判斷 unroll 方向的鄰近變體（util、分割、reshape）已經試過主要旋鈕、效果都不足，繼續燒額度的預期收益低。另外 bfly 的 II=4 來自未能分割的 im 陣列的 carried dependence（工具不接受 im 作為陣列名），這是 d3 延遲的實際下限。\n\n注意：d3 的真實熱點剛好等於上限 4，雖然符合規則，但餘裕很小；RouteVision 預測只有 1，與真實 4 有落差，這點需要使用者知道。",
+   "result": {
+    "accepted": "d3",
+    "verified_before_submit": true,
+    "auto": false
+   },
+   "cost": 0,
+   "cost_total": 13,
+   "flow_seconds": 0
+  }
+ ],
+ "evaluated": [
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "d6",
+  "d7",
+  "d8"
+ ],
+ "routed": [
+  "d3"
+ ],
+ "cost": 13,
+ "flow_seconds": 984,
+ "finished": {
+  "design": "d3",
+  "directives": [
+   "set_directive_pipeline -II 1 fft/bfly",
+   "set_directive_pipeline -II 1 fft/bitrev",
+   "set_directive_pipeline -II 1 fft/out",
+   "set_directive_array_partition -type cyclic -factor 4 fft re"
+  ],
+  "util": 0.6,
+  "latency": 910,
+  "cells": 17689,
+  "verified_before_submit": true,
+  "true": {
+   "hot": 4,
+   "overflow": 0,
+   "max": 0.702,
+   "patches": [
+    [
+     0.0,
+     0.129,
+     0.335,
+     0.345,
+     0.363,
+     0.305,
+     0.13,
+     0.0
+    ],
+    [
+     0.0,
+     0.24,
+     0.46,
+     0.527,
+     0.53,
+     0.471,
+     0.235,
+     0.0
+    ],
+    [
+     0.001,
+     0.145,
+     0.443,
+     0.624,
+     0.627,
+     0.515,
+     0.363,
+     0.085
+    ],
+    [
+     0.294,
+     0.419,
+     0.428,
+     0.467,
+     0.415,
+     0.452,
+     0.464,
+     0.304
+    ],
+    [
+     0.369,
+     0.421,
+     0.436,
+     0.438,
+     0.456,
+     0.453,
+     0.526,
+     0.321
+    ],
+    [
+     0.38,
+     0.576,
+     0.702,
+     0.678,
+     0.563,
+     0.507,
+     0.493,
+     0.419
+    ],
+    [
+     0.329,
+     0.455,
+     0.575,
+     0.567,
+     0.462,
+     0.426,
+     0.411,
+     0.327
+    ],
+    [
+     0.26,
+     0.376,
+     0.36,
+     0.446,
+     0.395,
+     0.301,
+     0.351,
+     0.239
+    ]
+   ],
+   "routable": true
+  },
+  "feasible": true,
+  "vs_best_of_36": -0.4964,
+  "beats_best_of_36": true,
+  "evaluations": 8,
+  "routes": 1,
+  "iter_routes": 0,
+  "auto_finished": false,
+  "vtime_min": 21.7,
+  "new_designs": 8,
+  "scoring_route_seconds": 0
+ },
+ "reference": {
+  "best_of_36": {
+   "id": "base@65",
+   "latency": 1807,
+   "cells": 14185
+  },
+  "base@65": {
+   "latency": 1807,
+   "cells": 14185
+  }
+ },
+ "group": "B",
+ "assist": [],
+ "budget_min": 120,
+ "soft_min": 100,
+ "t0": 1796979575.1475108,
+ "tool_wall": 1013.7131993770599,
+ "charged": 1222.0,
+ "transcript": "1211_165934_7eb0.transcript.jsonl",
+ "wall_seconds": 1097
+}

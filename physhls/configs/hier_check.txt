@@ -1,0 +1,9 @@
+# same configs as dataset.txt / unseen.txt, run with HIER=1 (module hierarchy kept) to validate the C-level tracing
+gemm_pcol_full_u75_hier gemm ds_gemm_pcol_full.tcl 0.75 metal6 0.75,6,4,4,1,3
+gemm_u4_cyc4_u75_hier gemm ds_gemm_u4_cyc4.tcl 0.75 metal6 0.75,6,2,2,0,1
+hist_full_u75_hier hist ds_hist_full.tcl 0.75 metal6 0.75,6,0,5,0,3
+hist_pipe_cyc4_u75_hier hist ds_hist_pipe_cyc4.tcl 0.75 metal6 0.75,6,0,2,1,1
+fft_pipe_full_u75_hier fft ds_fft_pipe_full.tcl 0.75 metal6 0.75,6,0,6,1,3
+stencil_pcol_full2_u75_hier stencil ds_stencil_pcol_full2.tcl 0.75 metal6 0.75,6,3.16993,5,1,3
+fir_psamp_full_u75_hier fir ds_fir_psamp_full.tcl 0.75 metal6 0.75,6,5,5,1,3
+edgecls_pipe_pool_full_u75_hier edgecls ds_edgecls_pipe_pool_full.tcl 0.75 metal6 0.75,6,5.16993,2,1,3

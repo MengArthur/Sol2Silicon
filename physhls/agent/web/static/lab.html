@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteVision Agent</title>
+<style>
+:root { --bg:#f4f3ef; --surface:#fff; --surface-2:#faf9f6; --border:#e6e3db; --border-strong:#d2cec3; --text:#1c1e21;
+  --text-2:#4a4e55; --muted:#7a7e85; --accent:#0f766e; --accent-soft:#e4f1ee; --good:#15803d; --bad:#c62828; --warn:#b45309;
+  --add:#e7f5ec; --rem:#fbeaea; color-scheme: light;
+  font-family:"Segoe UI","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif; font-size:14px; color:var(--text); }
+* { box-sizing:border-box; } html,body { margin:0; background:var(--bg); }
+button, select, input, textarea { font:inherit; color:inherit; }
+.top { position:sticky; top:0; z-index:5; display:flex; gap:24px; align-items:center; height:54px; padding:0 20px; background:rgba(255,255,255,.95); border-bottom:1px solid var(--border); }
+.brand { font-weight:700; font-size:16px; } .brand span { color:var(--muted); font-weight:400; font-size:13px; margin-left:8px; }
+.tabs { display:flex; gap:2px; height:100%; } .tab { border:0; background:none; padding:0 14px; color:var(--text-2); cursor:pointer; border-bottom:2px solid transparent; }
+.tab.on { color:var(--accent); border-color:var(--accent); font-weight:600; }
+.wrap { display:grid; grid-template-columns:300px 1fr; gap:16px; padding:16px 20px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.rail { height:calc(100vh - 86px); overflow:auto; position:sticky; top:70px; }
+.rail .item { padding:8px 10px; border-radius:8px; cursor:pointer; border:1px solid transparent; margin-bottom:4px; }
+.rail .item:hover { background:var(--surface-2); } .rail .item.on { border-color:var(--accent); background:var(--accent-soft); }
+.rail .t { font-weight:600; } .rail .s { color:var(--muted); font-size:12px; }
+.pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; background:var(--surface-2); border:1px solid var(--border); white-space:nowrap; }
+.ok { color:var(--good); } .no { color:var(--bad); } .muted { color:var(--muted); } .small { font-size:12px; }
+.grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; } .kpi b { display:block; font-size:20px; }
+h2 { font-size:17px; margin:0 0 4px; } h3 { font-size:14px; margin:0 0 8px; }
+.charts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px; } .charts svg { width:100%; height:130px; }
+.step { display:grid; grid-template-columns:150px 1fr 230px; gap:14px; border-top:1px solid var(--border); padding:12px 0; }
+.step:first-child { border-top:0; } .step .tool { font-weight:600; } .why { background:var(--surface-2); border-left:3px solid var(--accent); padding:6px 10px; border-radius:6px; margin:6px 0; white-space:pre-wrap; }
+.diff div { font-family:ui-monospace,Consolas,monospace; font-size:12px; padding:1px 6px; border-radius:4px; margin:1px 0; }
+.diff .a { background:var(--add); } .diff .r { background:var(--rem); text-decoration:line-through; color:#8a2a2a; }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; border-bottom:1px solid var(--border); padding:5px 8px; } th { color:var(--muted); font-weight:600; }
+.heat canvas { width:220px; height:220px; image-rendering:pixelated; border-radius:6px; display:block; }
+.trace li { margin:2px 0; } code { font-family:ui-monospace,Consolas,monospace; font-size:12px; background:#efede7; padding:1px 4px; border-radius:4px; }
+.notes { max-height:360px; overflow:auto; white-space:pre-wrap; font-size:13px; } .notes .tl { color:var(--muted); font-size:12px; }
+.form { display:grid; grid-template-columns:140px 1fr; gap:10px 12px; align-items:center; max-width:820px; }
+textarea { width:100%; min-height:70px; padding:8px; border:1px solid var(--border-strong); border-radius:8px; }
+select, input { padding:6px 8px; border:1px solid var(--border-strong); border-radius:8px; background:#fff; }
+.go { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 18px; font-weight:600; cursor:pointer; }
+.go:disabled { opacity:.5; } pre.log { background:#1c1e21; color:#d9dde3; padding:10px; border-radius:8px; max-height:220px; overflow:auto; font-size:12px; }
+.legend { display:flex; gap:6px; align-items:center; font-size:12px; color:var(--muted); }
+.legend i { display:inline-block; width:120px; height:8px; border-radius:4px; background:linear-gradient(90deg,#000004,#420a68,#932667,#dd513a,#fca50a,#fcffa4); }
+.hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">RouteVision Agent<span>HLS → 擺放 → 壅塞預測 → 溯源 → Agent 決定下一組 pragma，自主迴圈</span></div>
+  <nav class="tabs"><button class="tab on" data-v="loop">真實閉迴圈（自己寫 pragma）</button><button class="tab" data-v="replay">從 36 組選：優化過程</button><button class="tab" data-v="compare">從 36 組選：實驗比較</button><button class="tab" data-v="live">現場執行</button></nav>
+</div>
+
+<!-- ============ 真實閉迴圈 -->
+<div id="v-loop">
+  <div style="padding:16px 20px 0">
+    <div class="card">
+      <h2>真實閉迴圈：Agent 自己寫 Vitis HLS directive，每次評估都真的跑 HLS → Yosys → OpenROAD 擺放</h2>
+      <p class="muted small" style="margin:4px 0 10px">在 EDA 伺服器上跑（本機沒有 Vitis HLS / OpenROAD），這裡是逐步重播。「36 組最佳」= 原本事先跑好的 36 組設定裡，真實可繞線且延遲最低的那組；每格只跑 1 次，屬初步實測。</p>
+      <div id="loopSummary" class="muted small">載入中…</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <aside class="card rail">
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <select id="lAgent"><option value="">全部模型</option></select>
+        <select id="lLevel"><option value="">全部資訊</option></select>
+      </div>
+      <div id="loopList"></div>
+    </aside>
+    <main id="loopDetail"><div class="card muted">從左邊選一次紀錄。</div></main>
+  </div>
+</div>
+
+<!-- ============ 優化過程 -->
+<div id="v-replay" class="wrap hide">
+  <aside class="card rail">
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <select id="fAgent"><option value="">全部 Agent</option></select>
+      <select id="fLevel"><option value="">全部資訊</option></select>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <main id="detail"><div class="card muted">從左邊選一次優化紀錄。</div></main>
+</div>
+
+<!-- ============ 實驗比較 -->
+<div id="v-compare" class="hide" style="padding:16px 20px">
+  <div class="card" style="margin-bottom:14px">
+    <h2>RouteVision 在各 kernel 的預測品質</h2>
+    <p class="muted small">「leave-X-out」= 預測這個 kernel 的模型訓練時完全沒看過它；「never seen」= 期末新加入、訓練資料沒有的 kernel；「in-sample」只供開發，不當結論。</p>
+    <div id="quality"></div>
+  </div>
+  <div id="tables"></div>
+</div>
+
+<!-- ============ 現場執行 -->
+<div id="v-live" class="hide" style="padding:16px 20px">
+  <div class="card" style="margin-bottom:14px">
+    <h2>讓 Agent 現場跑一次（從事先跑好的 36 組設定中選）</h2>
+    <p class="muted small">用你自己的 Claude Code 登入在本機背景執行（不需要 API key）。Agent 只能用這組 HLS 工具，看不到也改不了資訊層級。
+      本機沒有 Vitis HLS / OpenROAD，所以這裡跑的是「從 36 組選」的版本；Agent 自己寫 pragma 的真實閉迴圈要在 EDA 伺服器執行：
+      <code>bash ~/rv_final/physhls/server/live_batch.sh 3 1 sonnet</code>（Haiku：<code>live_batch.sh 3 1 haiku medium</code>），結果會出現在「真實閉迴圈」分頁。</p>
+    <div class="form">
+      <label>Kernel</label><select id="rKernel"></select>
+      <label>給 Agent 的資訊</label><select id="rLevel"></select>
+      <label>優化目標</label><select id="rObj"></select>
+      <label>或自己寫目標</label><textarea id="rCustom" placeholder="例如：延遲盡量低，但 cell 數不要超過 20000，真實繞線最多跑 2 次"></textarea>
+      <label>Token 手段（不需微調）</label>
+      <div class="small"><label><input type="checkbox" class="rAs" value="skill4"> Skill（固定決策流程）</label>
+        <label><input type="checkbox" class="rAs" value="rag2"> RAG（其他 kernel 的經驗）</label>
+        <label><input type="checkbox" class="rAs" value="compact"> 精簡輸出（省 token）</label></div>
+      <label>模型</label><select id="rModel"><option value="">Claude Code 預設</option><option>opus</option><option>sonnet</option><option>haiku</option></select>
+      <span></span><div><button class="go" id="rGo">開始</button> <span id="rMsg" class="muted small"></span></div>
+    </div>
+  </div>
+  <pre class="log hide" id="rLog"></pre>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LV = {hls:'只有 HLS 報告', rv:'+ RouteVision 預測', rv_trace:'+ 預測 + 溯源'};
+const AS = {skill:'Skill v1', skill2:'Skill v2', skill3:'Skill v3', skill4:'Skill', rag:'RAG v1', rag2:'RAG', compact:'精簡輸出'};
+const lvl = s => LV[s.level] + ((s.assist || []).length ? ' · ' + s.assist.map(x => AS[x] || x).join('+') : '');
+const TOOL = {evaluate:'評估（HLS＋合成＋擺放）', real_route:'真實繞線確認', finish:'結束並交出設計'};
+let META = null, SESS = [], CUR = null, POLL = null;
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  ['loop','replay','compare','live'].forEach(v => $('#v-' + v).classList.toggle('hide', v !== b.dataset.v));
+  if (b.dataset.v === 'compare') loadCompare();
+});
+
+// ---------------------------------------------------------------- heat map
+const STOPS = [[0,0,0,4],[.2,66,10,104],[.4,147,38,103],[.6,221,81,58],[.8,252,165,10],[1,252,255,164]];
+function color(v){ v = Math.max(0, Math.min(1, v / 1.2)); for (let i = 1; i < STOPS.length; i++) if (v <= STOPS[i][0]) {
+  const a = STOPS[i-1], b = STOPS[i], t = (v - a[0]) / (b[0] - a[0]); return [0,1,2].map(j => Math.round(a[j+1] + t * (b[j+1] - a[j+1]))); } return STOPS[5].slice(1); }
+function heat(map, title){
+  if (!map) return '';
+  const id = 'h' + Math.random().toString(36).slice(2);
+  setTimeout(() => { const c = document.getElementById(id); if (!c) return; const n = map.length, g = c.getContext('2d');
+    const k4 = Math.max(4, Math.floor(224 / n)); c.width = n * k4; c.height = n * k4; const img = g.createImageData(n, n);
+    map.forEach((row, y) => row.forEach((v, x) => { const k = (y * n + x) * 4, col = color(v); img.data[k] = col[0]; img.data[k+1] = col[1]; img.data[k+2] = col[2]; img.data[k+3] = 255; }));
+    const tmp = document.createElement('canvas'); tmp.width = n; tmp.height = n; tmp.getContext('2d').putImageData(img, 0, 0);
+    g.imageSmoothingEnabled = false; g.drawImage(tmp, 0, 0, n * k4, n * k4);
+    const s = n / 8; g.lineWidth = 2; g.strokeStyle = '#22d3ee';           // outline 8x8 patches whose mean >= 0.6
+    for (let r = 0; r < 8; r++) for (let q = 0; q < 8; q++) { let m = 0; for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) m += map[r*s+y][q*s+x];
+      if (m / (s*s) >= 0.6) g.strokeRect(q*s*k4 + 1, r*s*k4 + 1, s*k4 - 2, s*k4 - 2); } }, 0);
+  return `<div class="heat"><div class="small muted">${esc(title)}</div><canvas id="${id}"></canvas></div>`;
+}
+
+// ---------------------------------------------------------------- small line chart
+function chart(title, series){
+  const W = 300, H = 120, pad = 26, pts = series.flatMap(s => s.v.filter(v => v != null));
+  if (!pts.length) return `<div class="card"><h3>${title}</h3><div class="muted small">沒有資料</div></div>`;
+  const n = Math.max(...series.map(s => s.v.length)), lo = Math.min(0, ...pts), hi = Math.max(...pts) || 1;
+  const X = i => pad + (n > 1 ? i * (W - pad - 8) / (n - 1) : 0), Y = v => H - 16 - (v - lo) / (hi - lo || 1) * (H - 26);
+  const lines = series.map(s => { const p = s.v.map((v, i) => v == null ? null : [X(i), Y(v)]);
+    const path = p.filter(Boolean).map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('');
+    return `<path d="${path}" fill="none" stroke="${s.c}" stroke-width="2"/>` + p.filter(Boolean).map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="${s.c}"/>`).join(''); }).join('');
+  const xs = Array.from({length:n}, (_, i) => `<text x="${X(i)}" y="${H - 2}" font-size="10" text-anchor="middle" fill="#7a7e85">${i+1}</text>`).join('');
+  const leg = series.map(s => `<span style="color:${s.c}">● ${s.n}</span>`).join('　');
+  return `<div class="card"><h3>${title}</h3><svg viewBox="0 0 ${W} ${H}"><text x="2" y="12" font-size="10" fill="#7a7e85">${Math.round(hi)}</text>${lines}${xs}</svg><div class="small">${leg}</div></div>`;
+}
+
+// ---------------------------------------------------------------- session list
+async function loadList(){
+  SESS = await (await fetch('/api/sessions')).json();
+  const ag = [...new Set(SESS.map(s => s.agent))], fa = $('#fAgent'), fl = $('#fLevel');
+  if (fa.options.length === 1) { ag.forEach(a => fa.add(new Option(a, a))); Object.entries(LV).forEach(([k, v]) => fl.add(new Option(v, k))); }
+  drawList();
+}
+function drawList(){
+  const a = $('#fAgent').value, l = $('#fLevel').value;
+  $('#list').innerHTML = SESS.filter(s => (!a || s.agent === a) && (!l || s.level === l)).map(s => `
+    <div class="item ${CUR === s.session ? 'on' : ''}" data-s="${s.session}">
+      <div class="t">${esc(s.kernel)} · ${esc(lvl(s))} ${s.running ? '<span class="pill">執行中</span>' : ''}</div>
+      <div class="s">${esc(s.agent)} · ${esc(s.objective)} · ${esc(s.started || '')}</div>
+      <div class="s">${s.design ? esc(s.design) + ' ' + (s.success === true ? '<span class="ok">✓ 達標</span>' : s.success === false ? '<span class="no">✗ 未達標</span>' : '') : '未結束'}
+        · 評估 ${s.evals} · 繞線 ${s.routes} · 成本 ${s.cost}</div></div>`).join('') || '<div class="muted small">還沒有紀錄</div>';
+  document.querySelectorAll('#list .item').forEach(e => e.onclick = () => openSession(e.dataset.s));
+}
+$('#fAgent').onchange = drawList; $('#fLevel').onchange = drawList;
+
+// ---------------------------------------------------------------- one session
+async function openSession(sid, keep){
+  CUR = sid; drawList();
+  const s = await (await fetch('/api/session/' + sid)).json();
+  if (s.error) { $('#detail').innerHTML = `<div class="card no">${esc(s.error)}</div>`; return; }
+  const ev = s.steps.filter(x => x.tool === 'evaluate' && !x.result.error);
+  const routed = Object.fromEntries(s.steps.filter(x => x.tool === 'real_route' && !x.result.error).map(x => [x.result.design, x.result.true_hot_patches]));
+  const f = s.finished;
+  let h = `<div class="card"><h2>${esc(s.kernel)} · ${esc(lvl(s))}</h2>
+    <div class="muted">${esc(s.objective_text)}</div>
+    <div class="small muted" style="margin-top:4px">${esc(s.agent)} · ${esc(s.started)} · 評估上限 ${s.max_evaluations}${s.max_routes != null ? ' · 繞線上限 ' + s.max_routes : ''}</div>
+    <div class="grid4" style="margin-top:12px">
+      <div class="kpi"><span class="muted small">最終設計</span><b>${f ? esc(f.design) : (s.running ? '執行中…' : '未結束')}</b></div>
+      <div class="kpi"><span class="muted small">真實結果</span><b class="${f && f.feasible ? 'ok' : 'no'}">${f ? (f.feasible === true ? '達標' : f.feasible === false ? '未達標' : '—') : '—'}</b>
+        <span class="small muted">${f && f.oracle ? '最佳解 ' + esc(f.oracle) + (f.regret != null ? '，差距 ' + f.regret : '') : ''}</span></div>
+      <div class="kpi"><span class="muted small">評估 / 真實繞線</span><b>${s.evaluated.length} / ${s.routed.length}</b>
+        <span class="small muted">${f && f.feasible != null ? (f.verified ? '交出前有驗證' : '交出前沒驗證') : ''}</span></div>
+      <div class="kpi"><span class="muted small">成本（評估 1、繞線 5）</span><b>${s.cost}</b></div>
+    </div></div>`;
+  h += `<div class="charts">
+    ${chart('延遲（cycles）', [{n:'latency', c:'#0f766e', v:ev.map(x => x.result.hls.latency)}])}
+    ${chart('硬體資源', [{n:'cells/100', c:'#6366f1', v:ev.map(x => x.result.cells / 100)}, {n:'DSP', c:'#f59e0b', v:ev.map(x => x.result.hls.DSP)}])}
+    ${chart('熱點區塊數', [{n:'預測', c:'#dd513a', v:ev.map(x => x.result.routevision ? x.result.routevision.predicted_hot_patches : null)},
+                         {n:'真實（有繞線才有）', c:'#1c1e21', v:ev.map(x => routed[x.result.design] ?? null)}])}</div>`;
+  h += `<div class="card" style="margin-top:12px"><h3>每一輪的決策</h3>`;
+  for (const st of s.steps) h += stepHtml(st, s);
+  h += `</div>`;
+  if (s.notes && s.notes.length) h += `<div class="card" style="margin-top:12px"><h3>Agent 工作時說的話（Claude Code 對話紀錄）</h3><div class="notes">${
+    s.notes.map(n => n.kind === 'tool' ? `<div class="tl">→ 呼叫 ${esc(n.name)}</div>` : n.kind === 'result' ? `<div class="tl">[${esc(n.text)}]</div>` : `<div>${esc(n.text)}</div>`).join('')}</div></div>`;
+  if (s.space) h += spaceHtml(s);
+  $('#detail').innerHTML = h;
+  clearInterval(POLL);
+  if (s.running) POLL = setInterval(() => openSession(sid, true), 2500);
+}
+
+function stepHtml(st, s){
+  const r = st.result || {};
+  let mid = `<div class="why">${esc(st.rationale || '（沒有寫理由）')}</div>`, right = '';
+  if (r.error) mid += `<div class="no small">${esc(r.error)}</div>`;
+  if (st.tool === 'evaluate' && !r.error) {
+    const hl = r.hls;
+    mid += `<div class="small">延遲 <b>${hl.latency}</b> cycles · II ${hl.interval} · DSP ${hl.DSP} · FF ${hl.FF} · LUT ${hl.LUT} · BRAM ${hl.BRAM} · cell <b>${r.cells}</b></div>`;
+    if (st.diff) mid += `<div class="diff" style="margin-top:6px"><div class="small muted" style="font-family:inherit">相對上一個設定 ${esc(st.diff.from)}${st.diff.util[0] !== st.diff.util[1] ? `（util ${st.diff.util[0]} → ${st.diff.util[1]}）` : ''}</div>
+      ${st.diff.removed.map(l => `<div class="r">- ${esc(l)}</div>`).join('')}${st.diff.added.map(l => `<div class="a">+ ${esc(l)}</div>`).join('')}
+      ${!st.diff.removed.length && !st.diff.added.length ? '<div class="muted">pragma 相同，只改 util</div>' : ''}</div>`;
+    else if (st.directives) mid += `<div class="diff" style="margin-top:6px">${st.directives.map(l => `<div class="a">${esc(l)}</div>`).join('') || '<div class="muted">沒有 pragma（Vitis 預設）</div>'}</div>`;
+    if (r.routevision) mid += `<div class="small" style="margin-top:6px">RouteVision 預測熱點 <b>${r.routevision.predicted_hot_patches}</b> 個，接近門檻 ${r.routevision['patches_near_threshold_0.5_0.6']} 個，最大區塊 ${r.routevision.max_patch_util}${
+      r.routevision.models_disagree_patches != null ? `，<span style="color:#8b5cf6">模型意見分歧 ${r.routevision.models_disagree_patches} 個區塊</span>` : ''}</div>`;
+    if (r.hotspot_trace && r.hotspot_trace.locations) mid += `<ul class="trace small">${r.hotspot_trace.locations.map(l => `<li>${(l.share * 100).toFixed(0)}% · ${esc(l.kind)} <b>${esc(l.name)}</b> 第 ${l.line} 行 <code>${esc(l.code)}</code></li>`).join('')}</ul>`;
+    right = st.pred_map ? heat(st.pred_map, '預測使用率（框 = 熱點區塊）') : `<div class="muted small">這個資訊層級看不到壅塞</div>`;
+  }
+  if (st.tool === 'real_route' && !r.error) {
+    mid += `<div class="small">真實熱點 <b>${r.true_hot_patches}</b> 個 · overflow ${r.overflow} · 最大區塊 ${r.max_patch_util} → <b class="${r.routable ? 'ok' : 'no'}">${r.routable ? '可繞線' : '不可行'}</b></div>`;
+    right = heat(st.true_map, '真實繞線使用率');
+  }
+  if (st.tool === 'finish') { const f = s.finished || {};
+    mid += f.feasible != null ? `<div class="small">${f.feasible ? '<b class="ok">達標</b>' : '<b class="no">未達標</b>'} · 最佳解 ${esc(f.oracle)}（值 ${f.oracle_value}）· 本次 ${f.value}${f.regret != null ? ' · 差距 ' + f.regret : ''}</div>` : '<div class="small muted">自訂目標，不自動計分</div>'; }
+  return `<div class="step"><div><div class="tool">第 ${st.step} 步</div><div>${esc(TOOL[st.tool] || st.tool)}</div>
+    <div class="small muted">${esc((st.args || {}).pragma || '')}${st.args && st.args.util ? ' @ ' + st.args.util : ''}</div><div class="small muted">成本 +${st.cost}（累計 ${st.cost_total}）· ${esc(st.time)}</div></div>
+    <div>${mid}</div><div>${right}</div></div>`;
+}
+
+function spaceHtml(s){
+  const pts = s.space.filter(p => p.latency && p.cells), W = 640, H = 260, pad = 40;
+  const lx = pts.map(p => Math.log10(p.latency)), ly = pts.map(p => Math.log10(p.cells));
+  const [x0, x1, y0, y1] = [Math.min(...lx), Math.max(...lx), Math.min(...ly), Math.max(...ly)];
+  const X = v => pad + (Math.log10(v) - x0) / (x1 - x0 || 1) * (W - pad - 10), Y = v => H - 24 - (Math.log10(v) - y0) / (y1 - y0 || 1) * (H - 34);
+  const dots = pts.map(p => `<circle cx="${X(p.latency)}" cy="${Y(p.cells)}" r="${p.evaluated ? 6 : 4}" fill="${p.feasible ? '#15803d' : '#c62828'}" fill-opacity="${p.evaluated ? .9 : .25}" stroke="${p.id === s.finished.design ? '#000' : 'none'}" stroke-width="2"><title>${p.id}  lat ${p.latency}  cells ${p.cells}  true hot ${p.true_hot}</title></circle>`
+    + (p.id === s.oracle ? `<text x="${X(p.latency) + 7}" y="${Y(p.cells) - 6}" font-size="11">★ 最佳</text>` : '')).join('');
+  return `<div class="card" style="margin-top:12px"><h3>整個設計空間（結束後才公開真實結果）</h3>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:760px">${dots}<text x="${W/2}" y="${H-4}" font-size="11" text-anchor="middle" fill="#7a7e85">延遲（cycles，log）→</text>
+    <text x="10" y="14" font-size="11" fill="#7a7e85">cell 數（log）</text></svg>
+    <div class="small muted">綠 = 符合目標的硬性條件、紅 = 不符合；實心 = Agent 評估過；黑框 = Agent 交出的設計；滑鼠移上去看數值。</div></div>`;
+}
+
+// ---------------------------------------------------------------- compare
+async function loadCompare(){
+  const [m, sm] = await Promise.all([fetch('/api/meta').then(r => r.json()), fetch('/api/summary').then(r => r.json())]);
+  $('#quality').innerHTML = `<table><tr><th>kernel</th><th>預測模型</th><th>版圖數</th><th>像素 Pearson</th><th>熱點數相關</th><th>可繞線判斷一致率</th><th>有溯源</th></tr>${
+    Object.entries(m.kernels).map(([k, v]) => `<tr><td>${k}</td><td>${esc(v.model)}</td><td>${v.quality.layouts}</td><td>${v.quality.mean_pixel_pearson}</td><td>${v.quality.hot_count_corr}</td><td>${v.quality.routable_agreement}</td><td>${v.quality.traced}</td></tr>`).join('')}</table>`;
+  const cols = ['n','success','regret_mean','optimal','evals','routes','cost','blind'], head = {n:'次數', success:'達標', regret_mean:'平均差距', optimal:'找到最佳解', evals:'平均評估', routes:'平均繞線', cost:'平均成本', blind:'沒驗證就交'};
+  $('#tables').innerHTML = Object.entries(sm).map(([title, rows]) => `<div class="card" style="margin-bottom:14px"><h3>${esc(title)}</h3><table><tr><th>組別</th>${cols.map(c => `<th>${head[c]}</th>`).join('')}</tr>${
+    Object.entries(rows).sort().map(([k, a]) => `<tr><td>${esc(k)}</td>${cols.map(c => `<td>${esc(a[c])}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')
+    || '<div class="card muted">還沒有結果：先跑實驗，再執行 analyze.py。</div>';
+}
+
+// ---------------------------------------------------------------- live run
+async function initLive(){
+  META = await (await fetch('/api/meta')).json();
+  Object.entries(META.kernels).forEach(([k, v]) => $('#rKernel').add(new Option(`${k}${v.seen_in_training ? '' : '（RouteVision 沒看過）'}`, k)));
+  Object.entries(META.levels).forEach(([k, v]) => $('#rLevel').add(new Option(v, k))); $('#rLevel').value = 'rv_trace';
+  Object.entries(META.objectives).forEach(([k, v]) => $('#rObj').add(new Option(k + '：' + v.replace(/\{.*?\}/g, '…').slice(0, 40), k)));
+}
+$('#rGo').onclick = async () => {
+  $('#rGo').disabled = true; $('#rMsg').textContent = '啟動中…';
+  const body = {kernel:$('#rKernel').value, level:$('#rLevel').value, objective:$('#rObj').value, custom:$('#rCustom').value.trim(), model:$('#rModel').value,
+                assist:[...document.querySelectorAll('.rAs:checked')].map(x => x.value)};
+  const r = await (await fetch('/api/run', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})).json();
+  if (r.error) { $('#rMsg').textContent = r.error; $('#rGo').disabled = false; return; }
+  $('#rMsg').textContent = '已啟動：' + r.session + '（切到「優化過程」即時觀看）'; $('#rLog').classList.remove('hide');
+  const t = setInterval(async () => { const l = await (await fetch('/api/runlog/' + r.session)).json(); $('#rLog').textContent = l.text || '等待 Claude Code 啟動…';
+    if (!l.running) { clearInterval(t); $('#rGo').disabled = false; loadList(); } }, 2500);
+  setTimeout(async () => { await loadList(); document.querySelector('.tab[data-v=replay]').click(); openSession(r.session); }, 4000);
+};
+
+// ---------------------------------------------------------------- real closed loop (sessions_live)
+const MODEL = a => a.endsWith('/explore') ? MODEL(a.slice(0, -8)) + '（用完額度）' : a.includes('haiku') ? 'Haiku' : a.includes('sonnet') ? 'Sonnet'
+  : a.startsWith('search/greedy') ? '瓶頸貪婪搜尋' : a.startsWith('search/random') ? '隨機搜尋' + (/\/s\d+$/.test(a) ? ' seed ' + a.split('/s').pop() : '') : a;
+const FAM = a => a.replace(/\/s\d+$/, '');          // the seeds of one search method are one method
+const isSearch = a => a.startsWith('search/');
+const SLV = {hls:'只看 HLS：依延遲由快到慢真實繞線', rv:'+ RouteVision 預測：預測會塞的不收、先繞預測可繞的'};
+const KN = {gemm:'GEMM', hist:'Histogram', fft:'FFT', stencil:'Stencil', fir:'FIR', edgecls:'CNN 加速器（edgecls）'};
+const vs = v => v == null ? '' : v === 0 ? '打平' : (v > 0 ? '+' : '') + Math.round(v * 100) + '%';
+const vsCls = v => v == null ? '' : v < 0 ? 'ok' : v > 0 ? 'no' : '';
+let LSESS = [], LCUR = null;
+async function loadLoop(){
+  const [rows, sm] = await Promise.all([fetch('/api/live/sessions').then(r => r.json()), fetch('/api/live/summary').then(r => r.json())]);
+  LSESS = rows;
+  const fa = $('#lAgent'), fl = $('#lLevel');
+  if (fa.options.length === 1) { [...new Set(rows.map(r => FAM(r.agent)))].forEach(a => fa.add(new Option(MODEL(a), a))); ['hls','rv','rv_trace'].forEach(k => fl.add(new Option(LV[k], k))); }
+  drawLoopList();
+  if (!rows.length) { $('#loopSummary').textContent = '還沒有真實閉迴圈的紀錄（伺服器跑完 live_batch.sh 後，把 rv_live_results.tgz 解開到 physhls/）。'; return; }
+  // methods from weakest to strongest; Agent rows are in a fixed order (results are shown as they are, not sorted)
+  const KS = ['gemm','hist','fft','stencil','fir','edgecls'].filter(k => rows.some(r => r.kernel === k));
+  const ref = Object.fromEntries(KS.map(k => [k, rows.find(r => r.kernel === k)]));
+  const geo = vals => { const v = KS.map(k => vals[k]).filter(x => x); return v.length === KS.length ? Math.exp(v.reduce((a, x) => a + Math.log(x), 0) / v.length) : null; };
+  const fams = [...new Set(rows.map(r => FAM(r.agent)))];
+  const llm = fams.filter(a => !isSearch(a)).sort((a, b) => (a.includes('sonnet') ? 0 : 1) - (b.includes('sonnet') ? 0 : 1));
+  const search = fams.filter(isSearch).sort((a, b) => (a.includes('random') ? 0 : 1) - (b.includes('random') ? 0 : 1));
+  // one method row: per kernel the median run over seeds; a submission that is not truly routable is shown in red and
+  // counts as the no-pragma design in the geometric mean
+  const eff = r => r.feasible ? r.latency : r.base;
+  const row = (a, l, name) => {
+    const rs = rows.filter(r => FAM(r.agent) === a && r.level === l);
+    if (!rs.length) return null;
+    const pick = Object.fromEntries(KS.map(k => { const xs = rs.filter(r => r.kernel === k).sort((x, y) => eff(x) - eff(y));
+      return [k, xs.length ? Object.assign({}, xs[(xs.length - 1) >> 1], {n: xs.length, nok: xs.filter(r => r.feasible).length}) : null]; }));
+    return {name, lat: k => pick[k] && pick[k].latency, eff: k => pick[k] && eff(pick[k]), link: k => pick[k] && pick[k].session,
+            bad: k => pick[k] && !pick[k].feasible, seeds: k => pick[k] ? pick[k].n : 0, nok: k => pick[k] ? pick[k].nok : 0,
+            note: (rs.reduce((s, r) => s + r.evals, 0) / rs.length).toFixed(1) + ' / ' + (rs.reduce((s, r) => s + r.routes, 0) / rs.length).toFixed(1)};
+  };
+  const groups = [['對照：不用 Agent', [
+      {name:'不加 pragma（Vitis 預設）', lat: k => ref[k].base, note:'—'},
+      {name:'36 組最佳（36 組手寫設定全部跑完真實流程＋繞線，再挑最快可繞的；只是參考線，不是最佳解）', lat: k => ref[k].best36, note:'36 / 36'}]],
+    ...search.map(a => [MODEL(a) + '（不用 LLM，同樣自己寫 directive、同樣 12 次評估上限）', ['hls','rv'].map(l => row(a, l, SLV[l])).filter(x => x)]),
+    ...llm.map(a => [MODEL(a) + '（LLM Agent 自己寫 pragma）', ['hls','rv_trace'].map(l => row(a, l, LV[l])).filter(x => x)])];
+  let h = `<table><tr><th>方法</th>${KS.map(k => `<th style="text-align:right">${KN[k].replace('（edgecls）', '')}</th>`).join('')}<th style="text-align:right">延遲 ÷ 36 組最佳<br><span class="small">幾何平均，越小越好</span></th><th style="text-align:right">平均評估 / 真實繞線</th></tr>`;
+  for (const [g, ms] of groups) {
+    h += `<tr><td colspan="${KS.length + 3}" style="background:var(--surface-2);font-weight:600">${esc(g)}</td></tr>`;
+    for (const m of ms) {
+      const ratio = geo(Object.fromEntries(KS.map(k => [k, (m.eff || m.lat)(k) && (m.eff || m.lat)(k) / ref[k].best36])));
+      h += `<tr><td>${esc(m.name)}</td>${KS.map(k => { const v = m.lat(k), b = ref[k].best36, bad = m.bad && m.bad(k);
+        const cls = !m.link || !v ? '' : bad || v > b ? 'no' : v < b ? 'ok' : '';
+        const t = v ? v.toLocaleString() + (bad ? ' ✗' : '') + (m.seeds && m.seeds(k) > 1 ? `<span class="small muted"> (${m.nok(k)}/${m.seeds(k)} 可繞)</span>` : '') : '—';
+        return `<td style="text-align:right" class="${cls}">${m.link && m.link(k) ? `<a href="#" data-live="${m.link(k)}" class="${cls}">${t}</a>` : t}</td>`; }).join('')}
+        <td style="text-align:right"><b>${ratio ? ratio.toFixed(2) : '—'}</b></td><td style="text-align:right">${m.note}</td></tr>`;
+    }
+  }
+  h += `</table><div class="small muted" style="margin-top:4px">延遲（cycles）；綠 = 比 36 組最佳快、紅 = 比較慢；✗ = 交出的設計真實不可繞（幾何平均時以「不加 pragma」計）。點數字看那次的逐步過程。LLM Agent 每格跑 1 次（Haiku 用 medium effort）；隨機搜尋每格是多個 seed 的中位數。
+    「36 組最佳」是手寫 36 組設定全部跑完的參考線，不是設計空間的最佳解；同樣自己寫 directive、同樣評估上限的公平對照是「不用 LLM 的自動搜尋」。</div>`;
+  const ba = sm.by_agent || {};
+  h += `<table style="margin-top:12px"><tr><th>模型 · 資訊</th><th>真實可繞</th><th>比 36 組最佳 快／打平／慢</th></tr>${
+    [...search, ...llm].flatMap(a => ['hls','rv','rv_trace'].filter(l => (ba[a] || {})[l]).map(l => { const x = ba[a][l]; return `<tr><td>${MODEL(a)} · ${isSearch(a) ? SLV[l] : LV[l]}</td><td>${x.feasible}/${x.n}</td><td>${x.beats}／${x.ties}／${x.worse}</td></tr>`; })).join('')}</table>`;
+  const pv = sm.pred_vs_true || [], ag = pv.filter(p => p.pred_routable === p.true_routable).length, miss = pv.filter(p => p.pred_routable && !p.true_routable).length;
+  h += `<div class="small" style="margin-top:8px">Agent／搜尋送去真實繞線的 ${pv.length} 個設計，RouteVision「可不可繞」判斷對 ${ag} 個；預測可繞但實際會塞的 ${miss} 個都被真實繞線擋下。共新跑了 ${sm.unique_new_designs} 個不同設計。</div>`;
+  $('#loopSummary').innerHTML = h; $('#loopSummary').classList.remove('muted', 'small');
+  document.querySelectorAll('[data-live]').forEach(e => e.onclick = ev => { ev.preventDefault(); openLive(e.dataset.live); });
+}
+function drawLoopList(){
+  const a = $('#lAgent').value, l = $('#lLevel').value;
+  $('#loopList').innerHTML = LSESS.filter(s => (!a || FAM(s.agent) === a) && (!l || s.level === l)).map(s => `
+    <div class="item ${LCUR === s.session ? 'on' : ''}" data-l="${s.session}">
+      <div class="t">${esc(KN[s.kernel] || s.kernel)} · ${esc(LV[s.level])}</div>
+      <div class="s">${esc(MODEL(s.agent))} · ${esc(s.started || '')}</div>
+      <div class="s">延遲 <b>${s.latency}</b> <span class="${vsCls(s.vs_best36)}">${vs(s.vs_best36)}</span> · ${s.feasible ? '<span class="ok">可繞</span>' : '<span class="no">不可繞</span>'}
+        · 評估 ${s.evals} · 繞線 ${s.routes} · 流程 ${s.flow_min} 分</div></div>`).join('') || '<div class="muted small">沒有紀錄</div>';
+  document.querySelectorAll('#loopList .item').forEach(e => e.onclick = () => openLive(e.dataset.l));
+}
+$('#lAgent').onchange = drawLoopList; $('#lLevel').onchange = drawLoopList;
+
+async function openLive(sid){
+  document.querySelector('.tab[data-v=loop]').click();
+  LCUR = sid; drawLoopList();
+  const s = await (await fetch('/api/live/session/' + sid)).json();
+  if (s.error) { $('#loopDetail').innerHTML = `<div class="card no">${esc(s.error)}</div>`; return; }
+  const ev = s.steps.filter(x => x.tool === 'evaluate' && x.result && !x.result.error && x.result.hls);
+  const routed = Object.fromEntries(s.steps.filter(x => x.tool === 'real_route' && x.result && !x.result.error).map(x => [x.result.design, x.result.true_hot_patches]));
+  const f = s.finished || {}, ref = s.reference || {}, b36 = ref.best_of_36 || {}, base = ref['base@65'] || {};
+  let h = `<div class="card"><h2>${esc(KN[s.kernel] || s.kernel)} · ${esc(LV[s.level])} · ${esc(MODEL(s.agent))}</h2>
+    <div class="muted">${esc(s.objective_text)}</div>
+    <div class="small muted" style="margin-top:4px">${esc(s.agent)} · ${esc(s.started)} · 評估上限 ${s.max_evaluations}（${isSearch(s.agent) ? '搜尋演算法照固定規則決定下一步與何時停' : '何時停由 Agent 決定'}）· 流程時間 ${Math.round((s.flow_seconds || 0) / 60)} 分</div>
+    <div class="grid4" style="margin-top:12px">
+      <div class="kpi"><span class="muted small">交出的設計</span><b>${esc(f.design)} · ${f.latency} cycles</b><span class="small muted">util ${f.util} · ${f.cells} cells</span></div>
+      <div class="kpi"><span class="muted small">真實繞線</span><b class="${f.feasible ? 'ok' : 'no'}">${f.feasible ? '可繞線' : '不可繞'}</b>
+        <span class="small muted">熱點 ${(f.true || {}).hot} 個 · ${f.verified_before_submit ? '交出前有驗證' : '交出後補驗證'}</span></div>
+      <div class="kpi"><span class="muted small">和原本 36 組最佳比</span><b class="${vsCls(f.vs_best_of_36)}">${vs(f.vs_best_of_36)}</b>
+        <span class="small muted">36 組最佳 ${esc(b36.id)} ${b36.latency} cycles · ${b36.cells} cells；不加 pragma ${base.latency}</span></div>
+      <div class="kpi"><span class="muted small">評估 / 真實繞線 / 新跑設計</span><b>${f.evaluations} / ${f.routes} / ${f.new_designs}</b></div>
+    </div>
+    <div class="diff" style="margin-top:10px">${(f.directives || []).map(l => `<div class="a">${esc(l)}</div>`).join('') || '<div class="muted">沒有 directive</div>'}</div></div>`;
+  h += `<div class="charts">
+    ${chart('延遲（cycles）', [{n:'latency', c:'#0f766e', v:ev.map(x => x.result.hls.latency)}])}
+    ${chart('硬體資源', [{n:'cells/100', c:'#6366f1', v:ev.map(x => x.result.cells / 100)}, {n:'DSP', c:'#f59e0b', v:ev.map(x => x.result.hls.DSP)}])}
+    ${chart('熱點區塊數', [{n:'預測', c:'#dd513a', v:ev.map(x => x.result.routevision ? x.result.routevision.predicted_hot_patches : null)},
+                         {n:'真實（有繞線才有）', c:'#1c1e21', v:ev.map(x => routed[x.result.design] ?? null)}])}</div>`;
+  h += `<div class="card" style="margin-top:12px"><h3>每一輪的決策</h3>${s.steps.map(st => liveStepHtml(st, s)).join('')}</div>`;
+  if (s.notes && s.notes.length) h += `<div class="card" style="margin-top:12px"><h3>Agent 工作時說的話（Claude Code 對話紀錄）</h3><div class="notes">${
+    s.notes.map(n => n.kind === 'tool' ? `<div class="tl">→ 呼叫 ${esc(n.name)}</div>` : n.kind === 'result' ? `<div class="tl">[${esc(n.text)}]</div>` : `<div>${esc(n.text)}</div>`).join('')}</div></div>`;
+  $('#loopDetail').innerHTML = h;
+  window.scrollTo({top: $('#loopDetail').getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth'});
+}
+function liveStepHtml(st, s){
+  const r = st.result || {}, a = st.args || {};
+  let mid = `<div class="why">${esc(st.rationale || a.rationale || a.reason || '（沒有寫理由）')}</div>`, right = '';
+  if (r.error) mid += `<div class="no small">${esc(r.error)}</div>`;
+  if (st.tool === 'evaluate' && !r.error && r.hls) {
+    const hl = r.hls;
+    mid += `<div class="small">延遲 <b>${hl.latency}</b> cycles · DSP ${hl.DSP} · FF ${hl.FF} · LUT ${hl.LUT} · BRAM ${hl.BRAM} · cell <b>${r.cells}</b> · util ${r.util}
+      ${r.cached ? '<span class="pill">重用已跑過的設計</span>' : '<span class="pill">新跑 HLS→擺放</span>'}</div>`;
+    if (r.loops && r.loops.length) mid += `<div class="small muted">迴圈：${r.loops.map(l => `${esc(l.loop)} ×${l.trip} II=${l.II}`).join('，')}</div>`;
+    if (st.diff) mid += `<div class="diff" style="margin-top:6px"><div class="small muted" style="font-family:inherit">相對上一個設計 ${esc(st.diff.from)}${st.diff.util[0] !== st.diff.util[1] ? `（util ${st.diff.util[0]} → ${st.diff.util[1]}）` : ''}</div>
+      ${st.diff.removed.map(l => `<div class="r">- ${esc(l)}</div>`).join('')}${st.diff.added.map(l => `<div class="a">+ ${esc(l)}</div>`).join('')}
+      ${!st.diff.removed.length && !st.diff.added.length ? '<div class="muted">directive 相同，只改 util</div>' : ''}</div>`;
+    else mid += `<div class="diff" style="margin-top:6px">${(r.directives || []).map(l => `<div class="a">${esc(l)}</div>`).join('') || '<div class="muted">沒有 directive（Vitis 預設）</div>'}</div>`;
+    if (r.hls_warnings && r.hls_warnings.length) mid += `<div class="small" style="color:var(--warn);margin-top:4px">HLS 警告：${r.hls_warnings.map(w => esc(w.slice(0, 160))).join('<br>')}</div>`;
+    if (r.routevision) mid += `<div class="small" style="margin-top:6px">RouteVision 預測熱點 <b>${r.routevision.predicted_hot_patches}</b> 個，接近門檻 ${r.routevision['patches_near_threshold_0.5_0.6']} 個，最大區塊 ${r.routevision.max_patch_util}${
+      r.routevision.models_disagree_patches != null ? `，<span style="color:#8b5cf6">模型意見分歧 ${r.routevision.models_disagree_patches} 個區塊</span>` : ''}</div>`;
+    if (r.hotspot_trace && r.hotspot_trace.locations) mid += `<ul class="trace small">${r.hotspot_trace.locations.map(l => `<li>${(l.share * 100).toFixed(0)}% · ${esc(l.kind)} <b>${esc(l.name)}</b> 第 ${l.line} 行 <code>${esc(l.code)}</code></li>`).join('')}</ul>`;
+    right = st.pred_map ? heat(st.pred_map, '預測使用率 8×8（框 = 熱點區塊）') : `<div class="muted small">這個資訊層級看不到壅塞</div>`;
+  }
+  if (st.tool === 'real_route' && !r.error) {
+    mid += `<div class="small">真實熱點 <b>${r.true_hot_patches}</b> 個 · overflow ${r.overflow} · 最大區塊 ${r.max_patch_util} → <b class="${r.routable ? 'ok' : 'no'}">${r.routable ? '可繞線' : '不可行'}</b></div>`;
+    right = heat(st.true_map, '真實繞線使用率 8×8');
+  }
+  if (st.tool === 'finish') { const f = s.finished || {};
+    mid += `<div class="small">交出 ${esc(f.design)}：${f.latency} cycles，${f.feasible ? '<b class="ok">真實可繞</b>' : '<b class="no">不可繞</b>'}，比 36 組最佳 <b class="${vsCls(f.vs_best_of_36)}">${vs(f.vs_best_of_36)}</b></div>`; }
+  const TT = {evaluate:'評估（真跑 HLS＋合成＋擺放）', real_route:'真實繞線確認', finish:'結束並交出設計', get_task:'讀任務與 C 程式'};
+  return `<div class="step"><div><div class="tool">第 ${st.step} 步</div><div>${esc(TT[st.tool] || st.tool)}</div>
+    <div class="small muted">${esc(st.time || '')}${st.flow_seconds ? ' · 流程 ' + st.flow_seconds + ' 秒' : ''}</div></div>
+    <div>${mid}</div><div>${right}</div></div>`;
+}
+
+loadList(); initLive(); loadLoop();
+const QS = new URLSearchParams(location.search), q = QS.get('s'), ql = QS.get('live');
+if (q) { document.querySelector('.tab[data-v=replay]').click(); openSession(q); }
+if (ql) openLive(ql);
+</script>
+</body>
+</html>

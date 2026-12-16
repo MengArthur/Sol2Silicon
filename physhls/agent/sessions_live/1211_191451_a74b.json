@@ -1,0 +1,3392 @@
+{
+ "session": "1211_191451_a74b",
+ "mode": "live",
+ "kernel": "fir",
+ "level": "rv_trace",
+ "level_text": "HLS 報告 + RouteVision 壅塞預測 + 熱點溯源（熱點對應到哪幾行 C 程式、哪個迴圈或陣列）",
+ "objective": "min_latency",
+ "objective_text": "目標：在「真實繞線可行」（沒有 overflow，且 8×8 共 64 個區塊中熱點不超過 4 個）的前提下，延遲（cycles）越低越好。",
+ "agent": "claude-code/haiku/medium/grpB",
+ "tag": "rep2",
+ "fake": false,
+ "max_evaluations": 12,
+ "started": "2026-12-11 19:14:52",
+ "designs": {
+  "d1": {
+   "key": "fir_da39a3ee5e_u70",
+   "run": "~/rv_final/work/live_runs/fir_da39a3ee5e_u70",
+   "directives": [],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 57890,
+   "pred": {
+    "hot": 2,
+    "max": 0.649,
+    "patches": [
+     [
+      0.231,
+      0.388,
+      0.403,
+      0.349,
+      0.068,
+      0.019,
+      0.021,
+      0.024
+     ],
+     [
+      0.342,
+      0.483,
+      0.491,
+      0.5,
+      0.259,
+      0.202,
+      0.206,
+      0.088
+     ],
+     [
+      0.435,
+      0.489,
+      0.551,
+      0.559,
+      0.382,
+      0.371,
+      0.356,
+      0.206
+     ],
+     [
+      0.649,
+      0.478,
+      0.525,
+      0.564,
+      0.424,
+      0.393,
+      0.347,
+      0.214
+     ],
+     [
+      0.626,
+      0.45,
+      0.419,
+      0.457,
+      0.432,
+      0.403,
+      0.354,
+      0.218
+     ],
+     [
+      0.377,
+      0.392,
+      0.39,
+      0.411,
+      0.416,
+      0.404,
+      0.36,
+      0.209
+     ],
+     [
+      0.28,
+      0.386,
+      0.386,
+      0.408,
+      0.402,
+      0.391,
+      0.366,
+      0.186
+     ],
+     [
+      0.186,
+      0.31,
+      0.288,
+      0.297,
+      0.29,
+      0.24,
+      0.239,
+      0.095
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d2": {
+   "key": "fir_5b95e4084a_u70",
+   "run": "~/rv_final/work/live_runs/fir_5b95e4084a_u70",
+   "directives": [
+    "set_directive_array_partition -type complete fir shift",
+    "set_directive_array_partition -type complete fir c",
+    "set_directive_unroll fir/mac",
+    "set_directive_unroll fir/shift_loop",
+    "set_directive_pipeline fir/samp"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 265,
+   "pred": {
+    "hot": 2,
+    "max": 0.622,
+    "patches": [
+     [
+      0.15,
+      0.215,
+      0.071,
+      0.107,
+      0.167,
+      0.183,
+      0.268,
+      0.204
+     ],
+     [
+      0.416,
+      0.449,
+      0.433,
+      0.466,
+      0.498,
+      0.495,
+      0.498,
+      0.437
+     ],
+     [
+      0.494,
+      0.489,
+      0.504,
+      0.51,
+      0.496,
+      0.506,
+      0.422,
+      0.483
+     ],
+     [
+      0.608,
+      0.558,
+      0.562,
+      0.507,
+      0.443,
+      0.468,
+      0.533,
+      0.544
+     ],
+     [
+      0.544,
+      0.558,
+      0.501,
+      0.509,
+      0.489,
+      0.515,
+      0.622,
+      0.516
+     ],
+     [
+      0.395,
+      0.455,
+      0.487,
+      0.509,
+      0.522,
+      0.415,
+      0.485,
+      0.372
+     ],
+     [
+      0.298,
+      0.41,
+      0.492,
+      0.477,
+      0.479,
+      0.467,
+      0.489,
+      0.277
+     ],
+     [
+      0.024,
+      0.195,
+      0.457,
+      0.52,
+      0.528,
+      0.476,
+      0.386,
+      0.107
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d3": {
+   "key": "fir_15f07d8043_u70",
+   "run": "~/rv_final/work/live_runs/fir_15f07d8043_u70",
+   "directives": [
+    "set_directive_array_partition -type complete fir shift",
+    "set_directive_array_partition -type complete fir c",
+    "set_directive_array_partition -type cyclic fir x -factor 2",
+    "set_directive_array_partition -type cyclic fir y -factor 2",
+    "set_directive_unroll fir/mac",
+    "set_directive_unroll fir/shift_loop",
+    "set_directive_unroll -factor 2 fir/samp",
+    "set_directive_pipeline fir/samp"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 137,
+   "pred": {
+    "hot": 1,
+    "max": 0.602,
+    "patches": [
+     [
+      0.12,
+      0.237,
+      0.337,
+      0.426,
+      0.509,
+      0.471,
+      0.477,
+      0.166
+     ],
+     [
+      0.385,
+      0.503,
+      0.482,
+      0.48,
+      0.524,
+      0.524,
+      0.545,
+      0.308
+     ],
+     [
+      0.446,
+      0.526,
+      0.466,
+      0.441,
+      0.459,
+      0.481,
+      0.492,
+      0.209
+     ],
+     [
+      0.445,
+      0.571,
+      0.543,
+      0.469,
+      0.498,
+      0.575,
+      0.566,
+      0.225
+     ],
+     [
+      0.474,
+      0.573,
+      0.577,
+      0.495,
+      0.471,
+      0.602,
+      0.564,
+      0.209
+     ],
+     [
+      0.392,
+      0.509,
+      0.517,
+      0.472,
+      0.461,
+      0.48,
+      0.497,
+      0.341
+     ],
+     [
+      0.163,
+      0.479,
+      0.528,
+      0.512,
+      0.513,
+      0.465,
+      0.497,
+      0.343
+     ],
+     [
+      0.091,
+      0.43,
+      0.483,
+      0.489,
+      0.491,
+      0.422,
+      0.404,
+      0.131
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 5,
+    "overflow": 0,
+    "max": 0.708,
+    "patches": [
+     [
+      0.129,
+      0.284,
+      0.41,
+      0.479,
+      0.592,
+      0.571,
+      0.521,
+      0.155
+     ],
+     [
+      0.433,
+      0.537,
+      0.484,
+      0.485,
+      0.555,
+      0.587,
+      0.573,
+      0.292
+     ],
+     [
+      0.513,
+      0.501,
+      0.401,
+      0.422,
+      0.441,
+      0.581,
+      0.558,
+      0.197
+     ],
+     [
+      0.535,
+      0.65,
+      0.578,
+      0.428,
+      0.523,
+      0.669,
+      0.593,
+      0.178
+     ],
+     [
+      0.524,
+      0.694,
+      0.662,
+      0.528,
+      0.463,
+      0.708,
+      0.599,
+      0.177
+     ],
+     [
+      0.438,
+      0.562,
+      0.501,
+      0.416,
+      0.443,
+      0.589,
+      0.549,
+      0.317
+     ],
+     [
+      0.13,
+      0.475,
+      0.482,
+      0.503,
+      0.508,
+      0.554,
+      0.512,
+      0.305
+     ],
+     [
+      0.069,
+      0.471,
+      0.538,
+      0.535,
+      0.516,
+      0.484,
+      0.442,
+      0.117
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d4": {
+   "key": "fir_34621d8e35_u70",
+   "run": "~/rv_final/work/live_runs/fir_34621d8e35_u70",
+   "directives": [
+    "set_directive_array_partition -type complete fir shift",
+    "set_directive_array_partition -type complete fir c",
+    "set_directive_array_partition -type cyclic fir x -factor 4",
+    "set_directive_array_partition -type cyclic fir y -factor 4",
+    "set_directive_unroll fir/mac",
+    "set_directive_unroll fir/shift_loop",
+    "set_directive_unroll -factor 4 fir/samp",
+    "set_directive_pipeline fir/samp"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 73,
+   "pred": {
+    "hot": 6,
+    "max": 0.656,
+    "patches": [
+     [
+      0.11,
+      0.217,
+      0.345,
+      0.463,
+      0.411,
+      0.388,
+      0.413,
+      0.248
+     ],
+     [
+      0.436,
+      0.544,
+      0.576,
+      0.632,
+      0.582,
+      0.576,
+      0.589,
+      0.51
+     ],
+     [
+      0.514,
+      0.578,
+      0.613,
+      0.656,
+      0.568,
+      0.576,
+      0.564,
+      0.471
+     ],
+     [
+      0.523,
+      0.587,
+      0.581,
+      0.612,
+      0.578,
+      0.55,
+      0.529,
+      0.447
+     ],
+     [
+      0.497,
+      0.585,
+      0.495,
+      0.588,
+      0.501,
+      0.542,
+      0.598,
+      0.492
+     ],
+     [
+      0.438,
+      0.601,
+      0.544,
+      0.592,
+      0.506,
+      0.507,
+      0.56,
+      0.449
+     ],
+     [
+      0.424,
+      0.574,
+      0.568,
+      0.604,
+      0.546,
+      0.471,
+      0.447,
+      0.419
+     ],
+     [
+      0.141,
+      0.415,
+      0.499,
+      0.525,
+      0.479,
+      0.382,
+      0.282,
+      0.239
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d5": {
+   "key": "fir_34621d8e35_u55",
+   "run": "~/rv_final/work/live_runs/fir_34621d8e35_u55",
+   "directives": [
+    "set_directive_array_partition -type complete fir shift",
+    "set_directive_array_partition -type complete fir c",
+    "set_directive_array_partition -type cyclic fir x -factor 4",
+    "set_directive_array_partition -type cyclic fir y -factor 4",
+    "set_directive_unroll fir/mac",
+    "set_directive_unroll fir/shift_loop",
+    "set_directive_unroll -factor 4 fir/samp",
+    "set_directive_pipeline fir/samp"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 73,
+   "pred": {
+    "hot": 0,
+    "max": 0.556,
+    "patches": [
+     [
+      0.091,
+      0.184,
+      0.264,
+      0.317,
+      0.34,
+      0.265,
+      0.318,
+      0.226
+     ],
+     [
+      0.389,
+      0.473,
+      0.487,
+      0.53,
+      0.477,
+      0.436,
+      0.448,
+      0.414
+     ],
+     [
+      0.407,
+      0.498,
+      0.52,
+      0.556,
+      0.485,
+      0.482,
+      0.455,
+      0.404
+     ],
+     [
+      0.441,
+      0.509,
+      0.493,
+      0.506,
+      0.479,
+      0.482,
+      0.462,
+      0.385
+     ],
+     [
+      0.416,
+      0.437,
+      0.435,
+      0.468,
+      0.434,
+      0.5,
+      0.538,
+      0.454
+     ],
+     [
+      0.35,
+      0.479,
+      0.455,
+      0.511,
+      0.45,
+      0.448,
+      0.467,
+      0.372
+     ],
+     [
+      0.298,
+      0.473,
+      0.486,
+      0.494,
+      0.455,
+      0.399,
+      0.413,
+      0.381
+     ],
+     [
+      0.077,
+      0.3,
+      0.418,
+      0.44,
+      0.413,
+      0.321,
+      0.223,
+      0.134
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 2,
+    "overflow": 0,
+    "max": 0.65,
+    "patches": [
+     [
+      0.053,
+      0.136,
+      0.213,
+      0.257,
+      0.311,
+      0.236,
+      0.328,
+      0.228
+     ],
+     [
+      0.421,
+      0.451,
+      0.472,
+      0.55,
+      0.507,
+      0.493,
+      0.524,
+      0.489
+     ],
+     [
+      0.507,
+      0.567,
+      0.524,
+      0.65,
+      0.546,
+      0.573,
+      0.536,
+      0.47
+     ],
+     [
+      0.592,
+      0.63,
+      0.558,
+      0.579,
+      0.533,
+      0.506,
+      0.567,
+      0.468
+     ],
+     [
+      0.505,
+      0.51,
+      0.447,
+      0.546,
+      0.489,
+      0.472,
+      0.598,
+      0.535
+     ],
+     [
+      0.376,
+      0.484,
+      0.494,
+      0.52,
+      0.471,
+      0.46,
+      0.519,
+      0.452
+     ],
+     [
+      0.319,
+      0.52,
+      0.528,
+      0.501,
+      0.475,
+      0.419,
+      0.423,
+      0.407
+     ],
+     [
+      0.056,
+      0.342,
+      0.523,
+      0.543,
+      0.519,
+      0.347,
+      0.197,
+      0.109
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d6": {
+   "key": "fir_15f07d8043_u55",
+   "run": "~/rv_final/work/live_runs/fir_15f07d8043_u55",
+   "directives": [
+    "set_directive_array_partition -type complete fir shift",
+    "set_directive_array_partition -type complete fir c",
+    "set_directive_array_partition -type cyclic fir x -factor 2",
+    "set_directive_array_partition -type cyclic fir y -factor 2",
+    "set_directive_unroll fir/mac",
+    "set_directive_unroll fir/shift_loop",
+    "set_directive_unroll -factor 2 fir/samp",
+    "set_directive_pipeline fir/samp"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 137,
+   "pred": {
+    "hot": 0,
+    "max": 0.532,
+    "patches": [
+     [
+      0.06,
+      0.118,
+      0.308,
+      0.358,
+      0.449,
+      0.417,
+      0.321,
+      0.102
+     ],
+     [
+      0.38,
+      0.425,
+      0.407,
+      0.452,
+      0.474,
+      0.455,
+      0.424,
+      0.25
+     ],
+     [
+      0.397,
+      0.461,
+      0.409,
+      0.435,
+      0.455,
+      0.407,
+      0.444,
+      0.241
+     ],
+     [
+      0.42,
+      0.482,
+      0.433,
+      0.395,
+      0.396,
+      0.424,
+      0.48,
+      0.372
+     ],
+     [
+      0.463,
+      0.486,
+      0.445,
+      0.45,
+      0.444,
+      0.478,
+      0.532,
+      0.466
+     ],
+     [
+      0.416,
+      0.437,
+      0.44,
+      0.491,
+      0.452,
+      0.467,
+      0.478,
+      0.437
+     ],
+     [
+      0.379,
+      0.434,
+      0.416,
+      0.444,
+      0.424,
+      0.443,
+      0.436,
+      0.401
+     ],
+     [
+      0.121,
+      0.244,
+      0.185,
+      0.121,
+      0.079,
+      0.212,
+      0.257,
+      0.134
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d7": {
+   "key": "fir_2db55fc10f_u55",
+   "run": "~/rv_final/work/live_runs/fir_2db55fc10f_u55",
+   "directives": [
+    "set_directive_array_partition -type complete fir shift",
+    "set_directive_array_partition -type complete fir c",
+    "set_directive_array_partition -type cyclic fir x -factor 8",
+    "set_directive_array_partition -type cyclic fir y -factor 8",
+    "set_directive_unroll fir/mac",
+    "set_directive_unroll fir/shift_loop",
+    "set_directive_unroll -factor 8 fir/samp",
+    "set_directive_pipeline fir/samp"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 41,
+   "pred": {
+    "hot": 0,
+    "max": 0.594,
+    "patches": [
+     [
+      0.056,
+      0.14,
+      0.398,
+      0.437,
+      0.392,
+      0.084,
+      0.275,
+      0.294
+     ],
+     [
+      0.435,
+      0.481,
+      0.512,
+      0.546,
+      0.544,
+      0.453,
+      0.503,
+      0.462
+     ],
+     [
+      0.476,
+      0.509,
+      0.515,
+      0.496,
+      0.508,
+      0.542,
+      0.532,
+      0.491
+     ],
+     [
+      0.464,
+      0.518,
+      0.544,
+      0.576,
+      0.523,
+      0.532,
+      0.549,
+      0.504
+     ],
+     [
+      0.464,
+      0.528,
+      0.54,
+      0.594,
+      0.562,
+      0.569,
+      0.585,
+      0.505
+     ],
+     [
+      0.487,
+      0.536,
+      0.569,
+      0.562,
+      0.545,
+      0.53,
+      0.56,
+      0.445
+     ],
+     [
+      0.409,
+      0.494,
+      0.551,
+      0.54,
+      0.569,
+      0.488,
+      0.496,
+      0.408
+     ],
+     [
+      0.243,
+      0.378,
+      0.403,
+      0.454,
+      0.35,
+      0.275,
+      0.294,
+      0.275
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 26,
+    "overflow": 0,
+    "max": 0.754,
+    "patches": [
+     [
+      0.04,
+      0.135,
+      0.451,
+      0.514,
+      0.402,
+      0.069,
+      0.259,
+      0.348
+     ],
+     [
+      0.524,
+      0.565,
+      0.54,
+      0.594,
+      0.59,
+      0.435,
+      0.499,
+      0.576
+     ],
+     [
+      0.577,
+      0.605,
+      0.608,
+      0.596,
+      0.62,
+      0.613,
+      0.599,
+      0.618
+     ],
+     [
+      0.546,
+      0.557,
+      0.657,
+      0.639,
+      0.687,
+      0.674,
+      0.682,
+      0.63
+     ],
+     [
+      0.548,
+      0.611,
+      0.639,
+      0.669,
+      0.663,
+      0.669,
+      0.754,
+      0.688
+     ],
+     [
+      0.568,
+      0.623,
+      0.671,
+      0.66,
+      0.656,
+      0.598,
+      0.687,
+      0.535
+     ],
+     [
+      0.473,
+      0.536,
+      0.603,
+      0.639,
+      0.705,
+      0.539,
+      0.552,
+      0.417
+     ],
+     [
+      0.288,
+      0.481,
+      0.498,
+      0.526,
+      0.351,
+      0.243,
+      0.272,
+      0.288
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d8": {
+   "key": "fir_dcd5f7dcbe_u55",
+   "run": "~/rv_final/work/live_runs/fir_dcd5f7dcbe_u55",
+   "directives": [
+    "set_directive_array_partition -type complete fir shift",
+    "set_directive_array_partition -type complete fir c",
+    "set_directive_array_partition -type cyclic fir x -factor 6",
+    "set_directive_array_partition -type cyclic fir y -factor 6",
+    "set_directive_unroll fir/mac",
+    "set_directive_unroll fir/shift_loop",
+    "set_directive_unroll -factor 6 fir/samp",
+    "set_directive_pipeline fir/samp"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 58,
+   "pred": {
+    "hot": 7,
+    "max": 0.661,
+    "patches": [
+     [
+      0.23,
+      0.195,
+      0.413,
+      0.448,
+      0.455,
+      0.379,
+      0.261,
+      0.234
+     ],
+     [
+      0.456,
+      0.48,
+      0.49,
+      0.523,
+      0.521,
+      0.398,
+      0.475,
+      0.41
+     ],
+     [
+      0.474,
+      0.564,
+      0.543,
+      0.564,
+      0.584,
+      0.515,
+      0.493,
+      0.462
+     ],
+     [
+      0.507,
+      0.599,
+      0.624,
+      0.634,
+      0.661,
+      0.622,
+      0.552,
+      0.491
+     ],
+     [
+      0.487,
+      0.615,
+      0.586,
+      0.631,
+      0.627,
+      0.577,
+      0.542,
+      0.494
+     ],
+     [
+      0.411,
+      0.495,
+      0.527,
+      0.575,
+      0.6,
+      0.535,
+      0.508,
+      0.421
+     ],
+     [
+      0.382,
+      0.43,
+      0.493,
+      0.538,
+      0.582,
+      0.521,
+      0.449,
+      0.298
+     ],
+     [
+      0.248,
+      0.321,
+      0.432,
+      0.533,
+      0.509,
+      0.447,
+      0.21,
+      0.037
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 24,
+    "overflow": 0,
+    "max": 0.753,
+    "patches": [
+     [
+      0.236,
+      0.158,
+      0.407,
+      0.513,
+      0.59,
+      0.473,
+      0.26,
+      0.232
+     ],
+     [
+      0.525,
+      0.417,
+      0.497,
+      0.569,
+      0.566,
+      0.444,
+      0.505,
+      0.421
+     ],
+     [
+      0.569,
+      0.619,
+      0.569,
+      0.635,
+      0.64,
+      0.592,
+      0.556,
+      0.548
+     ],
+     [
+      0.68,
+      0.747,
+      0.743,
+      0.726,
+      0.733,
+      0.713,
+      0.584,
+      0.643
+     ],
+     [
+      0.582,
+      0.753,
+      0.684,
+      0.75,
+      0.74,
+      0.682,
+      0.652,
+      0.665
+     ],
+     [
+      0.467,
+      0.568,
+      0.578,
+      0.659,
+      0.74,
+      0.596,
+      0.58,
+      0.448
+     ],
+     [
+      0.392,
+      0.456,
+      0.496,
+      0.615,
+      0.704,
+      0.612,
+      0.51,
+      0.318
+     ],
+     [
+      0.256,
+      0.341,
+      0.454,
+      0.669,
+      0.655,
+      0.575,
+      0.244,
+      0.005
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d9": {
+   "key": "fir_f53efec3a3_u55",
+   "run": "~/rv_final/work/live_runs/fir_f53efec3a3_u55",
+   "directives": [
+    "set_directive_array_partition -type complete fir shift",
+    "set_directive_array_partition -type complete fir c",
+    "set_directive_array_partition -type cyclic fir x -factor 5",
+    "set_directive_array_partition -type cyclic fir y -factor 5",
+    "set_directive_unroll fir/mac",
+    "set_directive_unroll fir/shift_loop",
+    "set_directive_unroll -factor 5 fir/samp",
+    "set_directive_pipeline fir/samp"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 66,
+   "pred": {
+    "hot": 0,
+    "max": 0.595,
+    "patches": [
+     [
+      0.116,
+      0.3,
+      0.369,
+      0.48,
+      0.506,
+      0.475,
+      0.388,
+      0.117
+     ],
+     [
+      0.408,
+      0.47,
+      0.339,
+      0.546,
+      0.53,
+      0.496,
+      0.501,
+      0.311
+     ],
+     [
+      0.443,
+      0.544,
+      0.461,
+      0.51,
+      0.5,
+      0.494,
+      0.494,
+      0.333
+     ],
+     [
+      0.427,
+      0.553,
+      0.489,
+      0.517,
+      0.535,
+      0.49,
+      0.504,
+      0.419
+     ],
+     [
+      0.483,
+      0.593,
+      0.566,
+      0.559,
+      0.595,
+      0.533,
+      0.557,
+      0.451
+     ],
+     [
+      0.447,
+      0.526,
+      0.54,
+      0.554,
+      0.537,
+      0.518,
+      0.521,
+      0.43
+     ],
+     [
+      0.382,
+      0.515,
+      0.546,
+      0.549,
+      0.508,
+      0.527,
+      0.48,
+      0.354
+     ],
+     [
+      0.142,
+      0.392,
+      0.456,
+      0.43,
+      0.338,
+      0.383,
+      0.292,
+      0.079
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 6,
+    "overflow": 0,
+    "max": 0.678,
+    "patches": [
+     [
+      0.083,
+      0.294,
+      0.419,
+      0.565,
+      0.589,
+      0.513,
+      0.39,
+      0.093
+     ],
+     [
+      0.423,
+      0.508,
+      0.319,
+      0.592,
+      0.531,
+      0.503,
+      0.505,
+      0.343
+     ],
+     [
+      0.485,
+      0.564,
+      0.522,
+      0.526,
+      0.524,
+      0.56,
+      0.509,
+      0.362
+     ],
+     [
+      0.498,
+      0.579,
+      0.52,
+      0.538,
+      0.6,
+      0.502,
+      0.54,
+      0.489
+     ],
+     [
+      0.568,
+      0.648,
+      0.56,
+      0.648,
+      0.628,
+      0.552,
+      0.564,
+      0.593
+     ],
+     [
+      0.506,
+      0.585,
+      0.596,
+      0.678,
+      0.642,
+      0.599,
+      0.588,
+      0.522
+     ],
+     [
+      0.399,
+      0.577,
+      0.55,
+      0.638,
+      0.547,
+      0.548,
+      0.498,
+      0.374
+     ],
+     [
+      0.102,
+      0.366,
+      0.456,
+      0.446,
+      0.325,
+      0.344,
+      0.258,
+      0.046
+     ]
+    ],
+    "routable": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "time": "19:14:58",
+   "tool": "evaluate",
+   "args": {
+    "directives": [],
+    "util": 0.7
+   },
+   "rationale": "先跑空 directive 的基準線，了解預設延遲、每個迴圈 II 與資源，以及 RouteVision 的初始熱點。",
+   "result": {
+    "design": "d1",
+    "directives": [
+     "（無：Vitis 預設）"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 57890,
+     "interval": 57891,
+     "DSP": 2,
+     "FF": 343,
+     "LUT": 359,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "init",
+      "trip": 32,
+      "latency": 32
+     },
+     {
+      "loop": "samp",
+      "trip": 256,
+      "latency": 57856
+     },
+     {
+      "loop": "shift_loop",
+      "trip": 31,
+      "latency": 62
+     },
+     {
+      "loop": "mac",
+      "trip": 32,
+      "latency": 160
+     }
+    ],
+    "cells": 6103,
+    "area_um2": 11973.0,
+    "evaluations_left": 11,
+    "routevision": {
+     "predicted_hot_patches": 2,
+     "patches_near_threshold_0.5_0.6": 4,
+     "max_patch_util": 0.649,
+     "util_map_8x8": "0.23 0.39 0.40 0.35 0.07 0.02 0.02 0.02\n0.34 0.48 0.49 0.50 0.26 0.20 0.21 0.09\n0.44 0.49 0.55 0.56 0.38 0.37 0.36 0.21\n0.65 0.48 0.52 0.56 0.42 0.39 0.35 0.21\n0.63 0.45 0.42 0.46 0.43 0.40 0.35 0.22\n0.38 0.39 0.39 0.41 0.42 0.40 0.36 0.21\n0.28 0.39 0.39 0.41 0.40 0.39 0.37 0.19\n0.19 0.31 0.29 0.30 0.29 0.24 0.24 0.09",
+     "models_disagree_patches": 2,
+     "max_patch_std_across_models": 0.04,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.231,
+       0.388,
+       0.403,
+       0.349,
+       0.068,
+       0.019,
+       0.021,
+       0.024
+      ],
+      [
+       0.342,
+       0.483,
+       0.491,
+       0.5,
+       0.259,
+       0.202,
+       0.206,
+       0.088
+      ],
+      [
+       0.435,
+       0.489,
+       0.551,
+       0.559,
+       0.382,
+       0.371,
+       0.356,
+       0.206
+      ],
+      [
+       0.649,
+       0.478,
+       0.525,
+       0.564,
+       0.424,
+       0.393,
+       0.347,
+       0.214
+      ],
+      [
+       0.626,
+       0.45,
+       0.419,
+       0.457,
+       0.432,
+       0.403,
+       0.354,
+       0.218
+      ],
+      [
+       0.377,
+       0.392,
+       0.39,
+       0.411,
+       0.416,
+       0.404,
+       0.36,
+       0.209
+      ],
+      [
+       0.28,
+       0.386,
+       0.386,
+       0.408,
+       0.402,
+       0.391,
+       0.366,
+       0.186
+      ],
+      [
+       0.186,
+       0.31,
+       0.288,
+       0.297,
+       0.29,
+       0.24,
+       0.239,
+       0.095
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 2,
+     "worst_patches_used": false,
+     "traced_share": 0.287,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.085
+      },
+      {
+       "kind": "array",
+       "name": "y",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.083
+      },
+      {
+       "kind": "array",
+       "name": "c",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.067
+      },
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.03
+      },
+      {
+       "kind": "line",
+       "name": "19",
+       "line": 19,
+       "code": "for (int i = 0; i < T; i++)",
+       "share": 0.02
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 1.0
+  },
+  {
+   "step": 2,
+   "time": "19:15:01",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete shift",
+     "set_directive_array_partition -type complete c",
+     "set_directive_unroll mac",
+     "set_directive_unroll shift_loop",
+     "set_directive_pipeline samp"
+    ],
+    "util": 0.7
+   },
+   "rationale": "基準線 57890 cycles 幾乎全在 samp 迴圈（每筆 ~226 cycles 串列）。下一步激進：完全分割延遲線 shift 與係數 c，展開 mac 與 shift_loop，並 pipeline samp，目標 samp II=1，把 256 筆壓到約 256+ 延遲 cycles。",
+   "result": {
+    "error": "「set_directive_array_partition -type complete shift」：格式為 set_directive_array_partition -type ... fir <陣列>",
+    "cost": "未計次"
+   },
+   "cost": 0,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 1.1
+  },
+  {
+   "step": 3,
+   "time": "19:21:21",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.7
+   },
+   "rationale": "基準線 57890 cycles 幾乎全在 samp 迴圈（每筆約 226 cycles 串列）。激進方向：完全分割延遲線 shift 與係數 c，展開 mac 與 shift_loop，pipeline samp 目標 II=1。（上一次格式錯誤未計次，已改為含頂層函式名 fir 的語法。）",
+   "result": {
+    "design": "d2",
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 265,
+     "interval": 256,
+     "DSP": 64,
+     "FF": 11140,
+     "LUT": 4076,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "samp",
+      "trip": 256,
+      "latency": 263,
+      "II": 1
+     }
+    ],
+    "cells": 82516,
+    "area_um2": 108830.0,
+    "evaluations_left": 10,
+    "routevision": {
+     "predicted_hot_patches": 2,
+     "patches_near_threshold_0.5_0.6": 18,
+     "max_patch_util": 0.622,
+     "util_map_8x8": "0.15 0.21 0.07 0.11 0.17 0.18 0.27 0.20\n0.42 0.45 0.43 0.47 0.50 0.49 0.50 0.44\n0.49 0.49 0.50 0.51 0.50 0.51 0.42 0.48\n0.61 0.56 0.56 0.51 0.44 0.47 0.53 0.54\n0.54 0.56 0.50 0.51 0.49 0.51 0.62 0.52\n0.40 0.46 0.49 0.51 0.52 0.42 0.48 0.37\n0.30 0.41 0.49 0.48 0.48 0.47 0.49 0.28\n0.02 0.20 0.46 0.52 0.53 0.48 0.39 0.11",
+     "models_disagree_patches": 2,
+     "max_patch_std_across_models": 0.036,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.15,
+       0.215,
+       0.071,
+       0.107,
+       0.167,
+       0.183,
+       0.268,
+       0.204
+      ],
+      [
+       0.416,
+       0.449,
+       0.433,
+       0.466,
+       0.498,
+       0.495,
+       0.498,
+       0.437
+      ],
+      [
+       0.494,
+       0.489,
+       0.504,
+       0.51,
+       0.496,
+       0.506,
+       0.422,
+       0.483
+      ],
+      [
+       0.608,
+       0.558,
+       0.562,
+       0.507,
+       0.443,
+       0.468,
+       0.533,
+       0.544
+      ],
+      [
+       0.544,
+       0.558,
+       0.501,
+       0.509,
+       0.489,
+       0.515,
+       0.622,
+       0.516
+      ],
+      [
+       0.395,
+       0.455,
+       0.487,
+       0.509,
+       0.522,
+       0.415,
+       0.485,
+       0.372
+      ],
+      [
+       0.298,
+       0.41,
+       0.492,
+       0.477,
+       0.479,
+       0.467,
+       0.489,
+       0.277
+      ],
+      [
+       0.024,
+       0.195,
+       0.457,
+       0.52,
+       0.528,
+       0.476,
+       0.386,
+       0.107
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 2,
+     "worst_patches_used": false,
+     "traced_share": 0.024,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "c",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.014
+      },
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.007
+      },
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.003
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 2,
+   "flow_seconds": 370,
+   "vtime_min": 7.3
+  },
+  {
+   "step": 4,
+   "time": "19:24:57",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 2",
+     "set_directive_array_partition -type cyclic fir y -factor 2",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 2 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d2 已到 II=1、latency 265，受限於每週期只處理一筆。激進方向：samp 展開 2 倍（每迭代處理 2 筆），同時分割 x、y 為 cyclic 2 讓兩次讀寫可並行，目標 latency 接近 ~140。若 II 退回 2 則等同 d2，否則是實質改進。",
+   "result": {
+    "design": "d3",
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 2",
+     "set_directive_array_partition -type cyclic fir y -factor 2",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 2 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 137,
+     "interval": 128,
+     "DSP": 128,
+     "FF": 18116,
+     "LUT": 6729,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "samp",
+      "trip": 128,
+      "latency": 135,
+      "II": 1
+     }
+    ],
+    "cells": 159335,
+    "area_um2": 204099.0,
+    "evaluations_left": 9,
+    "routevision": {
+     "predicted_hot_patches": 1,
+     "patches_near_threshold_0.5_0.6": 18,
+     "max_patch_util": 0.602,
+     "util_map_8x8": "0.12 0.24 0.34 0.43 0.51 0.47 0.48 0.17\n0.39 0.50 0.48 0.48 0.52 0.52 0.55 0.31\n0.45 0.53 0.47 0.44 0.46 0.48 0.49 0.21\n0.45 0.57 0.54 0.47 0.50 0.57 0.57 0.22\n0.47 0.57 0.58 0.50 0.47 0.60 0.56 0.21\n0.39 0.51 0.52 0.47 0.46 0.48 0.50 0.34\n0.16 0.48 0.53 0.51 0.51 0.47 0.50 0.34\n0.09 0.43 0.48 0.49 0.49 0.42 0.40 0.13",
+     "models_disagree_patches": 5,
+     "max_patch_std_across_models": 0.043,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.12,
+       0.237,
+       0.337,
+       0.426,
+       0.509,
+       0.471,
+       0.477,
+       0.166
+      ],
+      [
+       0.385,
+       0.503,
+       0.482,
+       0.48,
+       0.524,
+       0.524,
+       0.545,
+       0.308
+      ],
+      [
+       0.446,
+       0.526,
+       0.466,
+       0.441,
+       0.459,
+       0.481,
+       0.492,
+       0.209
+      ],
+      [
+       0.445,
+       0.571,
+       0.543,
+       0.469,
+       0.498,
+       0.575,
+       0.566,
+       0.225
+      ],
+      [
+       0.474,
+       0.573,
+       0.577,
+       0.495,
+       0.471,
+       0.602,
+       0.564,
+       0.209
+      ],
+      [
+       0.392,
+       0.509,
+       0.517,
+       0.472,
+       0.461,
+       0.48,
+       0.497,
+       0.341
+      ],
+      [
+       0.163,
+       0.479,
+       0.528,
+       0.512,
+       0.513,
+       0.465,
+       0.497,
+       0.343
+      ],
+      [
+       0.091,
+       0.43,
+       0.483,
+       0.489,
+       0.491,
+       0.422,
+       0.404,
+       0.131
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 1,
+     "worst_patches_used": false,
+     "traced_share": 0.051,
+     "locations": [
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.05
+      },
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 3,
+   "flow_seconds": 193,
+   "vtime_min": 10.7
+  },
+  {
+   "step": 5,
+   "time": "19:28:45",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 4",
+     "set_directive_array_partition -type cyclic fir y -factor 4",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 4 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d3 把 latency 從 265 壓到 137。更激進：samp 展開 4 倍，x、y 分割 factor 4，預期 latency 約 70、DSP 256。若 RouteVision 熱點暴增或流程失敗，就回到 d3 做真實繞線驗證。",
+   "result": {
+    "design": "d4",
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 4",
+     "set_directive_array_partition -type cyclic fir y -factor 4",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 4 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 73,
+     "interval": 64,
+     "DSP": 256,
+     "FF": 31748,
+     "LUT": 12067,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "samp",
+      "trip": 64,
+      "latency": 71,
+      "II": 1
+     }
+    ],
+    "cells": 313215,
+    "area_um2": 394753.0,
+    "evaluations_left": 8,
+    "routevision": {
+     "predicted_hot_patches": 6,
+     "patches_near_threshold_0.5_0.6": 31,
+     "max_patch_util": 0.656,
+     "util_map_8x8": "0.11 0.22 0.35 0.46 0.41 0.39 0.41 0.25\n0.44 0.54 0.58 0.63 0.58 0.58 0.59 0.51\n0.51 0.58 0.61 0.66 0.57 0.58 0.56 0.47\n0.52 0.59 0.58 0.61 0.58 0.55 0.53 0.45\n0.50 0.58 0.49 0.59 0.50 0.54 0.60 0.49\n0.44 0.60 0.54 0.59 0.51 0.51 0.56 0.45\n0.42 0.57 0.57 0.60 0.55 0.47 0.45 0.42\n0.14 0.42 0.50 0.53 0.48 0.38 0.28 0.24",
+     "models_disagree_patches": 21,
+     "max_patch_std_across_models": 0.04,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.11,
+       0.217,
+       0.345,
+       0.463,
+       0.411,
+       0.388,
+       0.413,
+       0.248
+      ],
+      [
+       0.436,
+       0.544,
+       0.576,
+       0.632,
+       0.582,
+       0.576,
+       0.589,
+       0.51
+      ],
+      [
+       0.514,
+       0.578,
+       0.613,
+       0.656,
+       0.568,
+       0.576,
+       0.564,
+       0.471
+      ],
+      [
+       0.523,
+       0.587,
+       0.581,
+       0.612,
+       0.578,
+       0.55,
+       0.529,
+       0.447
+      ],
+      [
+       0.497,
+       0.585,
+       0.495,
+       0.588,
+       0.501,
+       0.542,
+       0.598,
+       0.492
+      ],
+      [
+       0.438,
+       0.601,
+       0.544,
+       0.592,
+       0.506,
+       0.507,
+       0.56,
+       0.449
+      ],
+      [
+       0.424,
+       0.574,
+       0.568,
+       0.604,
+       0.546,
+       0.471,
+       0.447,
+       0.419
+      ],
+      [
+       0.141,
+       0.415,
+       0.499,
+       0.525,
+       0.479,
+       0.382,
+       0.282,
+       0.239
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 6,
+     "worst_patches_used": false,
+     "traced_share": 0.025,
+     "locations": [
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.025
+      },
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      },
+      {
+       "kind": "array",
+       "name": "y",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      },
+      {
+       "kind": "array",
+       "name": "c",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 4,
+   "flow_seconds": 204,
+   "vtime_min": 14.1
+  },
+  {
+   "step": 6,
+   "time": "19:29:18",
+   "tool": "real_route",
+   "args": {
+    "design": "d3"
+   },
+   "rationale": "d3 是目前最好的候選（latency 137、預測熱點 1、但 5 個模型分歧區塊），必須真實繞線確認可行性，才能作為保底設計。",
+   "result": {
+    "design": "d3",
+    "routable": false,
+    "true_hot_patches": 5,
+    "overflow": 0,
+    "max_patch_util": 0.708,
+    "util_map_8x8": "0.13 0.28 0.41 0.48 0.59 0.57 0.52 0.15\n0.43 0.54 0.48 0.48 0.56 0.59 0.57 0.29\n0.51 0.50 0.40 0.42 0.44 0.58 0.56 0.20\n0.54 0.65 0.58 0.43 0.52 0.67 0.59 0.18\n0.52 0.69 0.66 0.53 0.46 0.71 0.60 0.18\n0.44 0.56 0.50 0.42 0.44 0.59 0.55 0.32\n0.13 0.47 0.48 0.50 0.51 0.55 0.51 0.30\n0.07 0.47 0.54 0.54 0.52 0.48 0.44 0.12",
+    "time_left_min": 105
+   },
+   "cost": 5,
+   "cost_total": 9,
+   "flow_seconds": 23,
+   "vtime_min": 14.6
+  },
+  {
+   "step": 7,
+   "time": "19:37:14",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 4",
+     "set_directive_array_partition -type cyclic fir y -factor 4",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 4 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d4 的 latency 73 很有吸引力，但在 util 0.7 下預測熱點 6 個（超過 4 的上限）。降低 util 到 0.55 讓面積分散，看能否把熱點壓回門檻內，同時保留 latency 優勢。",
+   "result": {
+    "design": "d5",
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 4",
+     "set_directive_array_partition -type cyclic fir y -factor 4",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 4 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 73,
+     "interval": 64,
+     "DSP": 256,
+     "FF": 31748,
+     "LUT": 12067,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "samp",
+      "trip": 64,
+      "latency": 71,
+      "II": 1
+     }
+    ],
+    "cells": 313215,
+    "area_um2": 394753.0,
+    "evaluations_left": 7,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 8,
+     "max_patch_util": 0.556,
+     "util_map_8x8": "0.09 0.18 0.26 0.32 0.34 0.26 0.32 0.23\n0.39 0.47 0.49 0.53 0.48 0.44 0.45 0.41\n0.41 0.50 0.52 0.56 0.48 0.48 0.45 0.40\n0.44 0.51 0.49 0.51 0.48 0.48 0.46 0.38\n0.42 0.44 0.43 0.47 0.43 0.50 0.54 0.45\n0.35 0.48 0.46 0.51 0.45 0.45 0.47 0.37\n0.30 0.47 0.49 0.49 0.46 0.40 0.41 0.38\n0.08 0.30 0.42 0.44 0.41 0.32 0.22 0.13",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.036,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.091,
+       0.184,
+       0.264,
+       0.317,
+       0.34,
+       0.265,
+       0.318,
+       0.226
+      ],
+      [
+       0.389,
+       0.473,
+       0.487,
+       0.53,
+       0.477,
+       0.436,
+       0.448,
+       0.414
+      ],
+      [
+       0.407,
+       0.498,
+       0.52,
+       0.556,
+       0.485,
+       0.482,
+       0.455,
+       0.404
+      ],
+      [
+       0.441,
+       0.509,
+       0.493,
+       0.506,
+       0.479,
+       0.482,
+       0.462,
+       0.385
+      ],
+      [
+       0.416,
+       0.437,
+       0.435,
+       0.468,
+       0.434,
+       0.5,
+       0.538,
+       0.454
+      ],
+      [
+       0.35,
+       0.479,
+       0.455,
+       0.511,
+       0.45,
+       0.448,
+       0.467,
+       0.372
+      ],
+      [
+       0.298,
+       0.473,
+       0.486,
+       0.494,
+       0.455,
+       0.399,
+       0.413,
+       0.381
+      ],
+      [
+       0.077,
+       0.3,
+       0.418,
+       0.44,
+       0.413,
+       0.321,
+       0.223,
+       0.134
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.011,
+     "locations": [
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.011
+      },
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      },
+      {
+       "kind": "array",
+       "name": "c",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 10,
+   "flow_seconds": 456,
+   "vtime_min": 22.2
+  },
+  {
+   "step": 8,
+   "time": "19:37:54",
+   "tool": "real_route",
+   "args": {
+    "design": "d5"
+   },
+   "rationale": "d5 是 latency 73 的候選，util 0.55 下 RouteVision 預測 0 熱點、0 分歧，需要真實繞線確認，因為 d3 的預測就曾低估（預測 1、實際 5）。",
+   "result": {
+    "design": "d5",
+    "routable": true,
+    "true_hot_patches": 2,
+    "overflow": 0,
+    "max_patch_util": 0.65,
+    "util_map_8x8": "0.05 0.14 0.21 0.26 0.31 0.24 0.33 0.23\n0.42 0.45 0.47 0.55 0.51 0.49 0.52 0.49\n0.51 0.57 0.52 0.65 0.55 0.57 0.54 0.47\n0.59 0.63 0.56 0.58 0.53 0.51 0.57 0.47\n0.51 0.51 0.45 0.55 0.49 0.47 0.60 0.54\n0.38 0.48 0.49 0.52 0.47 0.46 0.52 0.45\n0.32 0.52 0.53 0.50 0.47 0.42 0.42 0.41\n0.06 0.34 0.52 0.54 0.52 0.35 0.20 0.11",
+    "time_left_min": 97
+   },
+   "cost": 5,
+   "cost_total": 15,
+   "flow_seconds": 28,
+   "vtime_min": 22.7
+  },
+  {
+   "step": 9,
+   "time": "19:44:55",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 2",
+     "set_directive_array_partition -type cyclic fir y -factor 2",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 2 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d3 在 util 0.7 下真實不可繞（5 熱點）。把同一設計（samp 展開 2 倍）降到 util 0.55 重跑，檢查是否能真實可繞；它比 d5 面積小，若可繞會是更穩的備案。",
+   "result": {
+    "design": "d6",
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 2",
+     "set_directive_array_partition -type cyclic fir y -factor 2",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 2 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 137,
+     "interval": 128,
+     "DSP": 128,
+     "FF": 18116,
+     "LUT": 6729,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "samp",
+      "trip": 128,
+      "latency": 135,
+      "II": 1
+     }
+    ],
+    "cells": 159335,
+    "area_um2": 204099.0,
+    "evaluations_left": 6,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 1,
+     "max_patch_util": 0.532,
+     "util_map_8x8": "0.06 0.12 0.31 0.36 0.45 0.42 0.32 0.10\n0.38 0.43 0.41 0.45 0.47 0.45 0.42 0.25\n0.40 0.46 0.41 0.43 0.46 0.41 0.44 0.24\n0.42 0.48 0.43 0.39 0.40 0.42 0.48 0.37\n0.46 0.49 0.44 0.45 0.44 0.48 0.53 0.47\n0.42 0.44 0.44 0.49 0.45 0.47 0.48 0.44\n0.38 0.43 0.42 0.44 0.42 0.44 0.44 0.40\n0.12 0.24 0.18 0.12 0.08 0.21 0.26 0.13",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.031,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.06,
+       0.118,
+       0.308,
+       0.358,
+       0.449,
+       0.417,
+       0.321,
+       0.102
+      ],
+      [
+       0.38,
+       0.425,
+       0.407,
+       0.452,
+       0.474,
+       0.455,
+       0.424,
+       0.25
+      ],
+      [
+       0.397,
+       0.461,
+       0.409,
+       0.435,
+       0.455,
+       0.407,
+       0.444,
+       0.241
+      ],
+      [
+       0.42,
+       0.482,
+       0.433,
+       0.395,
+       0.396,
+       0.424,
+       0.48,
+       0.372
+      ],
+      [
+       0.463,
+       0.486,
+       0.445,
+       0.45,
+       0.444,
+       0.478,
+       0.532,
+       0.466
+      ],
+      [
+       0.416,
+       0.437,
+       0.44,
+       0.491,
+       0.452,
+       0.467,
+       0.478,
+       0.437
+      ],
+      [
+       0.379,
+       0.434,
+       0.416,
+       0.444,
+       0.424,
+       0.443,
+       0.436,
+       0.401
+      ],
+      [
+       0.121,
+       0.244,
+       0.185,
+       0.121,
+       0.079,
+       0.212,
+       0.257,
+       0.134
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.034,
+     "locations": [
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.033
+      },
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.001
+      },
+      {
+       "kind": "array",
+       "name": "c",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 16,
+   "flow_seconds": 405,
+   "vtime_min": 29.4
+  },
+  {
+   "step": 10,
+   "time": "19:59:44",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 8",
+     "set_directive_array_partition -type cyclic fir y -factor 8",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 8 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d5 已真實可繞、latency 73（保底）。繼續激進：samp 展開 8 倍、x/y 分割 8，預期 latency 約 40、DSP 512。util 維持 0.55 以降低擁塞風險；若流程失敗或不可繞，d5 仍是交付候選。",
+   "result": {
+    "design": "d7",
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 8",
+     "set_directive_array_partition -type cyclic fir y -factor 8",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 8 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 41,
+     "interval": 32,
+     "DSP": 512,
+     "FF": 58371,
+     "LUT": 22839,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "samp",
+      "trip": 32,
+      "latency": 39,
+      "II": 1
+     }
+    ],
+    "cells": 619412,
+    "area_um2": 770768.0,
+    "evaluations_left": 5,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 32,
+     "max_patch_util": 0.594,
+     "util_map_8x8": "0.06 0.14 0.40 0.44 0.39 0.08 0.27 0.29\n0.43 0.48 0.51 0.55 0.54 0.45 0.50 0.46\n0.48 0.51 0.51 0.50 0.51 0.54 0.53 0.49\n0.46 0.52 0.54 0.58 0.52 0.53 0.55 0.50\n0.46 0.53 0.54 0.59 0.56 0.57 0.59 0.50\n0.49 0.54 0.57 0.56 0.54 0.53 0.56 0.44\n0.41 0.49 0.55 0.54 0.57 0.49 0.50 0.41\n0.24 0.38 0.40 0.45 0.35 0.28 0.29 0.28",
+     "models_disagree_patches": 14,
+     "max_patch_std_across_models": 0.059,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.056,
+       0.14,
+       0.398,
+       0.437,
+       0.392,
+       0.084,
+       0.275,
+       0.294
+      ],
+      [
+       0.435,
+       0.481,
+       0.512,
+       0.546,
+       0.544,
+       0.453,
+       0.503,
+       0.462
+      ],
+      [
+       0.476,
+       0.509,
+       0.515,
+       0.496,
+       0.508,
+       0.542,
+       0.532,
+       0.491
+      ],
+      [
+       0.464,
+       0.518,
+       0.544,
+       0.576,
+       0.523,
+       0.532,
+       0.549,
+       0.504
+      ],
+      [
+       0.464,
+       0.528,
+       0.54,
+       0.594,
+       0.562,
+       0.569,
+       0.585,
+       0.505
+      ],
+      [
+       0.487,
+       0.536,
+       0.569,
+       0.562,
+       0.545,
+       0.53,
+       0.56,
+       0.445
+      ],
+      [
+       0.409,
+       0.494,
+       0.551,
+       0.54,
+       0.569,
+       0.488,
+       0.496,
+       0.408
+      ],
+      [
+       0.243,
+       0.378,
+       0.403,
+       0.454,
+       0.35,
+       0.275,
+       0.294,
+       0.275
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.028,
+     "locations": [
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.026
+      },
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.001
+      },
+      {
+       "kind": "array",
+       "name": "y",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      },
+      {
+       "kind": "line",
+       "name": "12",
+       "line": 12,
+       "code": "for (int n = 0; n < N; n++) {",
+       "share": 0.0
+      },
+      {
+       "kind": "array",
+       "name": "c",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 17,
+   "flow_seconds": 822,
+   "vtime_min": 43.2
+  },
+  {
+   "step": 11,
+   "time": "20:02:18",
+   "tool": "real_route",
+   "args": {
+    "design": "d7"
+   },
+   "rationale": "d7 latency 41（比 d5 的 73 快約一倍），但 14 個模型分歧區塊、32 個接近門檻，預測不可信，必須真實繞線確認是否可繞。",
+   "result": {
+    "design": "d7",
+    "routable": false,
+    "true_hot_patches": 26,
+    "overflow": 0,
+    "max_patch_util": 0.754,
+    "util_map_8x8": "0.04 0.14 0.45 0.51 0.40 0.07 0.26 0.35\n0.52 0.56 0.54 0.59 0.59 0.43 0.50 0.58\n0.58 0.60 0.61 0.60 0.62 0.61 0.60 0.62\n0.55 0.56 0.66 0.64 0.69 0.67 0.68 0.63\n0.55 0.61 0.64 0.67 0.66 0.67 0.75 0.69\n0.57 0.62 0.67 0.66 0.66 0.60 0.69 0.54\n0.47 0.54 0.60 0.64 0.70 0.54 0.55 0.42\n0.29 0.48 0.50 0.53 0.35 0.24 0.27 0.29",
+    "time_left_min": 75
+   },
+   "cost": 5,
+   "cost_total": 22,
+   "flow_seconds": 121,
+   "vtime_min": 45.3
+  },
+  {
+   "step": 12,
+   "time": "20:11:20",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 6",
+     "set_directive_array_partition -type cyclic fir y -factor 6",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 6 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55
+   },
+   "rationale": "factor 8（d7）真實繞線失敗（26 熱點），factor 4（d5）真實可繞且 latency 73。在 factor 4 與 8 之間取 factor 6（預期 latency ~50、DSP 384），看能否在可繞前提下再降延遲。",
+   "result": {
+    "design": "d8",
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 6",
+     "set_directive_array_partition -type cyclic fir y -factor 6",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 6 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 58,
+     "interval": 59,
+     "DSP": 384,
+     "FF": 43871,
+     "LUT": 17443,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "samp",
+      "trip": 42,
+      "latency": 49,
+      "II": 1
+     }
+    ],
+    "cells": 467084,
+    "area_um2": 583090.0,
+    "evaluations_left": 4,
+    "routevision": {
+     "predicted_hot_patches": 7,
+     "patches_near_threshold_0.5_0.6": 23,
+     "max_patch_util": 0.661,
+     "util_map_8x8": "0.23 0.19 0.41 0.45 0.46 0.38 0.26 0.23\n0.46 0.48 0.49 0.52 0.52 0.40 0.48 0.41\n0.47 0.56 0.54 0.56 0.58 0.52 0.49 0.46\n0.51 0.60 0.62 0.63 0.66 0.62 0.55 0.49\n0.49 0.61 0.59 0.63 0.63 0.58 0.54 0.49\n0.41 0.50 0.53 0.57 0.60 0.53 0.51 0.42\n0.38 0.43 0.49 0.54 0.58 0.52 0.45 0.30\n0.25 0.32 0.43 0.53 0.51 0.45 0.21 0.04",
+     "models_disagree_patches": 15,
+     "max_patch_std_across_models": 0.052,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.23,
+       0.195,
+       0.413,
+       0.448,
+       0.455,
+       0.379,
+       0.261,
+       0.234
+      ],
+      [
+       0.456,
+       0.48,
+       0.49,
+       0.523,
+       0.521,
+       0.398,
+       0.475,
+       0.41
+      ],
+      [
+       0.474,
+       0.564,
+       0.543,
+       0.564,
+       0.584,
+       0.515,
+       0.493,
+       0.462
+      ],
+      [
+       0.507,
+       0.599,
+       0.624,
+       0.634,
+       0.661,
+       0.622,
+       0.552,
+       0.491
+      ],
+      [
+       0.487,
+       0.615,
+       0.586,
+       0.631,
+       0.627,
+       0.577,
+       0.542,
+       0.494
+      ],
+      [
+       0.411,
+       0.495,
+       0.527,
+       0.575,
+       0.6,
+       0.535,
+       0.508,
+       0.421
+      ],
+      [
+       0.382,
+       0.43,
+       0.493,
+       0.538,
+       0.582,
+       0.521,
+       0.449,
+       0.298
+      ],
+      [
+       0.248,
+       0.321,
+       0.432,
+       0.533,
+       0.509,
+       0.447,
+       0.21,
+       0.037
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 7,
+     "worst_patches_used": false,
+     "traced_share": 0.171,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "samp",
+       "line": 12,
+       "code": "for (int n = 0; n < N; n++) {",
+       "share": 0.143
+      },
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.027
+      },
+      {
+       "kind": "array",
+       "name": "y",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.001
+      },
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      },
+      {
+       "kind": "array",
+       "name": "c",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 23,
+   "flow_seconds": 507,
+   "vtime_min": 53.8
+  },
+  {
+   "step": 13,
+   "time": "20:13:07",
+   "tool": "real_route",
+   "args": {
+    "design": "d8"
+   },
+   "rationale": "d8 latency 58，優於 d5 的 73。RouteVision 預測 7 熱點（超過 4），但預測曾經失準，值得用真實繞線確認是否可行。",
+   "result": {
+    "design": "d8",
+    "routable": false,
+    "true_hot_patches": 24,
+    "overflow": 0,
+    "max_patch_util": 0.753,
+    "util_map_8x8": "0.24 0.16 0.41 0.51 0.59 0.47 0.26 0.23\n0.53 0.42 0.50 0.57 0.57 0.44 0.51 0.42\n0.57 0.62 0.57 0.64 0.64 0.59 0.56 0.55\n0.68 0.75 0.74 0.73 0.73 0.71 0.58 0.64\n0.58 0.75 0.68 0.75 0.74 0.68 0.65 0.67\n0.47 0.57 0.58 0.66 0.74 0.60 0.58 0.45\n0.39 0.46 0.50 0.61 0.70 0.61 0.51 0.32\n0.26 0.34 0.45 0.67 0.66 0.57 0.24 0.01",
+    "time_left_min": 65
+   },
+   "cost": 5,
+   "cost_total": 28,
+   "flow_seconds": 82,
+   "vtime_min": 55.2
+  },
+  {
+   "step": 14,
+   "time": "20:22:03",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 5",
+     "set_directive_array_partition -type cyclic fir y -factor 5",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 5 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55
+   },
+   "rationale": "factor 6（d8）真實失敗（24 熱點），factor 4（d5）可繞但 latency 73。試 factor 5（預期 latency ~55、DSP 320）以找出 factor 4 與 6 之間的可繞上限。若真實不可繞則保留 d5。",
+   "result": {
+    "design": "d9",
+    "directives": [
+     "set_directive_array_partition -type complete fir shift",
+     "set_directive_array_partition -type complete fir c",
+     "set_directive_array_partition -type cyclic fir x -factor 5",
+     "set_directive_array_partition -type cyclic fir y -factor 5",
+     "set_directive_unroll fir/mac",
+     "set_directive_unroll fir/shift_loop",
+     "set_directive_unroll -factor 5 fir/samp",
+     "set_directive_pipeline fir/samp"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 66,
+     "interval": 67,
+     "DSP": 320,
+     "FF": 36766,
+     "LUT": 14067,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "samp",
+      "trip": 51,
+      "latency": 58,
+      "II": 1
+     }
+    ],
+    "cells": 388773,
+    "area_um2": 484774.0,
+    "evaluations_left": 3,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 27,
+     "max_patch_util": 0.595,
+     "util_map_8x8": "0.12 0.30 0.37 0.48 0.51 0.48 0.39 0.12\n0.41 0.47 0.34 0.55 0.53 0.50 0.50 0.31\n0.44 0.54 0.46 0.51 0.50 0.49 0.49 0.33\n0.43 0.55 0.49 0.52 0.53 0.49 0.50 0.42\n0.48 0.59 0.57 0.56 0.59 0.53 0.56 0.45\n0.45 0.53 0.54 0.55 0.54 0.52 0.52 0.43\n0.38 0.52 0.55 0.55 0.51 0.53 0.48 0.35\n0.14 0.39 0.46 0.43 0.34 0.38 0.29 0.08",
+     "models_disagree_patches": 4,
+     "max_patch_std_across_models": 0.044,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.116,
+       0.3,
+       0.369,
+       0.48,
+       0.506,
+       0.475,
+       0.388,
+       0.117
+      ],
+      [
+       0.408,
+       0.47,
+       0.339,
+       0.546,
+       0.53,
+       0.496,
+       0.501,
+       0.311
+      ],
+      [
+       0.443,
+       0.544,
+       0.461,
+       0.51,
+       0.5,
+       0.494,
+       0.494,
+       0.333
+      ],
+      [
+       0.427,
+       0.553,
+       0.489,
+       0.517,
+       0.535,
+       0.49,
+       0.504,
+       0.419
+      ],
+      [
+       0.483,
+       0.593,
+       0.566,
+       0.559,
+       0.595,
+       0.533,
+       0.557,
+       0.451
+      ],
+      [
+       0.447,
+       0.526,
+       0.54,
+       0.554,
+       0.537,
+       0.518,
+       0.521,
+       0.43
+      ],
+      [
+       0.382,
+       0.515,
+       0.546,
+       0.549,
+       0.508,
+       0.527,
+       0.48,
+       0.354
+      ],
+      [
+       0.142,
+       0.392,
+       0.456,
+       0.43,
+       0.338,
+       0.383,
+       0.292,
+       0.079
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.179,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "samp",
+       "line": 12,
+       "code": "for (int n = 0; n < N; n++) {",
+       "share": 0.145
+      },
+      {
+       "kind": "line",
+       "name": "20",
+       "line": 20,
+       "code": "acc += shift[i] * c[i];",
+       "share": 0.033
+      },
+      {
+       "kind": "array",
+       "name": "x",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      },
+      {
+       "kind": "array",
+       "name": "y",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      },
+      {
+       "kind": "array",
+       "name": "c",
+       "line": 6,
+       "code": "void fir(const int x[N], const short c[T], int y[N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 29,
+   "flow_seconds": 507,
+   "vtime_min": 63.8
+  },
+  {
+   "step": 15,
+   "time": "20:22:54",
+   "tool": "real_route",
+   "args": {
+    "design": "d9"
+   },
+   "rationale": "d9（factor 5）latency 66，優於 d5 的 73；RouteVision 預測 0 熱點但有 4 個分歧區塊，需真實繞線確認，若可繞則取代 d5。",
+   "result": {
+    "design": "d9",
+    "routable": false,
+    "true_hot_patches": 6,
+    "overflow": 0,
+    "max_patch_util": 0.678,
+    "util_map_8x8": "0.08 0.29 0.42 0.56 0.59 0.51 0.39 0.09\n0.42 0.51 0.32 0.59 0.53 0.50 0.51 0.34\n0.48 0.56 0.52 0.53 0.52 0.56 0.51 0.36\n0.50 0.58 0.52 0.54 0.60 0.50 0.54 0.49\n0.57 0.65 0.56 0.65 0.63 0.55 0.56 0.59\n0.51 0.58 0.60 0.68 0.64 0.60 0.59 0.52\n0.40 0.58 0.55 0.64 0.55 0.55 0.50 0.37\n0.10 0.37 0.46 0.45 0.33 0.34 0.26 0.05",
+    "time_left_min": 56
+   },
+   "cost": 5,
+   "cost_total": 34,
+   "flow_seconds": 38,
+   "vtime_min": 64.4
+  },
+  {
+   "step": 16,
+   "time": "20:23:02",
+   "tool": "finish",
+   "args": {
+    "design": "d5"
+   },
+   "rationale": "設計 d5 的 directive：完全分割 shift 與 c；x、y 以 cyclic factor 4 分割；展開 mac 與 shift_loop；samp 以 factor 4 展開並 pipeline（II=1，每迭代處理 4 筆）；util 0.55。HLS latency 73 cycles（基準 d1 為 57890，約 790 倍加速）；DSP 256。真實繞線（real_route）確認：routable=true、overflow 0、真實熱點 2 個（上限 4），最大區塊使用率 0.65。\n\n試過的更激進方向與結果：\n- factor 2（d3，util 0.7）：latency 137，真實不可繞（5 熱點）。RouteVision 預測只有 1 個，明顯低估，因此每個候選都必須真實繞線。\n- factor 2（d6，util 0.55）：latency 137，可繞性未做真實驗證，且比 d5 慢，不具優勢。\n- factor 4（d4，util 0.7）：latency 73，預測 6 熱點，未做真實繞線，因 util 0.55 的 d5 同設計已可繞而改用 d5。\n- factor 8（d7，util 0.55）：latency 41，真實不可繞（26 熱點）。\n- factor 6（d8，util 0.55）：latency 58，真實不可繞（24 熱點）。\n- factor 5（d9，util 0.55）：latency 66，真實不可繞（6 熱點，略超過門檻 4）。\n\n停止理由：factor 5 以上的所有設計在 util 0.55（已是允許的最低值，最有利於擁塞）下都真實不可繞，且 factor 5 只差一點就過門檻但 latency 優勢也僅 73→66。剩 3 次評估額度，但能想到的 directive 調整（如改用 array_reshape）都只是換一種方式增加相同的 DSP 與扇出，預期改善有限，且會犧牲可繞性的餘裕。因此交出已真實驗證可繞、延遲最低的 d5。",
+   "result": {
+    "accepted": "d5",
+    "verified_before_submit": true,
+    "auto": false
+   },
+   "cost": 0,
+   "cost_total": 34,
+   "flow_seconds": 0
+  }
+ ],
+ "evaluated": [
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "d6",
+  "d7",
+  "d8",
+  "d9"
+ ],
+ "routed": [
+  "d3",
+  "d5",
+  "d7",
+  "d8",
+  "d9"
+ ],
+ "cost": 34,
+ "flow_seconds": 3756,
+ "finished": {
+  "design": "d5",
+  "directives": [
+   "set_directive_array_partition -type complete fir shift",
+   "set_directive_array_partition -type complete fir c",
+   "set_directive_array_partition -type cyclic fir x -factor 4",
+   "set_directive_array_partition -type cyclic fir y -factor 4",
+   "set_directive_unroll fir/mac",
+   "set_directive_unroll fir/shift_loop",
+   "set_directive_unroll -factor 4 fir/samp",
+   "set_directive_pipeline fir/samp"
+  ],
+  "util": 0.55,
+  "latency": 73,
+  "cells": 313215,
+  "verified_before_submit": true,
+  "true": {
+   "hot": 2,
+   "overflow": 0,
+   "max": 0.65,
+   "patches": [
+    [
+     0.053,
+     0.136,
+     0.213,
+     0.257,
+     0.311,
+     0.236,
+     0.328,
+     0.228
+    ],
+    [
+     0.421,
+     0.451,
+     0.472,
+     0.55,
+     0.507,
+     0.493,
+     0.524,
+     0.489
+    ],
+    [
+     0.507,
+     0.567,
+     0.524,
+     0.65,
+     0.546,
+     0.573,
+     0.536,
+     0.47
+    ],
+    [
+     0.592,
+     0.63,
+     0.558,
+     0.579,
+     0.533,
+     0.506,
+     0.567,
+     0.468
+    ],
+    [
+     0.505,
+     0.51,
+     0.447,
+     0.546,
+     0.489,
+     0.472,
+     0.598,
+     0.535
+    ],
+    [
+     0.376,
+     0.484,
+     0.494,
+     0.52,
+     0.471,
+     0.46,
+     0.519,
+     0.452
+    ],
+    [
+     0.319,
+     0.52,
+     0.528,
+     0.501,
+     0.475,
+     0.419,
+     0.423,
+     0.407
+    ],
+    [
+     0.056,
+     0.342,
+     0.523,
+     0.543,
+     0.519,
+     0.347,
+     0.197,
+     0.109
+    ]
+   ],
+   "routable": true
+  },
+  "feasible": true,
+  "vs_best_of_36": -0.7245,
+  "beats_best_of_36": true,
+  "evaluations": 9,
+  "routes": 5,
+  "iter_routes": 4,
+  "auto_finished": false,
+  "vtime_min": 64.6,
+  "new_designs": 9,
+  "scoring_route_seconds": 0
+ },
+ "reference": {
+  "best_of_36": {
+   "id": "psamp_full@65",
+   "latency": 265,
+   "cells": 82516
+  },
+  "base@65": {
+   "latency": 57890,
+   "cells": 6103
+  }
+ },
+ "group": "B",
+ "assist": [],
+ "budget_min": 120,
+ "soft_min": 100,
+ "t0": 1796987692.3528807,
+ "tool_wall": 4028.143980741501,
+ "charged": 3811.0,
+ "transcript": "1211_191451_a74b.transcript.jsonl",
+ "wall_seconds": 4096
+}

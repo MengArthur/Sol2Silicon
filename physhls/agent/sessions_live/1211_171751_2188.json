@@ -1,0 +1,3923 @@
+{
+ "session": "1211_171751_2188",
+ "mode": "live",
+ "kernel": "stencil",
+ "level": "rv_trace",
+ "level_text": "HLS 報告 + RouteVision 壅塞預測 + 熱點溯源（熱點對應到哪幾行 C 程式、哪個迴圈或陣列）",
+ "objective": "min_latency",
+ "objective_text": "目標：在「真實繞線可行」（沒有 overflow，且 8×8 共 64 個區塊中熱點不超過 4 個）的前提下，延遲（cycles）越低越好。",
+ "agent": "claude-code/haiku/medium/grpB",
+ "tag": "rep0",
+ "fake": false,
+ "max_evaluations": 12,
+ "started": "2026-12-11 17:17:52",
+ "designs": {
+  "d1": {
+   "key": "stencil_da39a3ee5e_u70",
+   "run": "~/rv_final/work/live_runs/stencil_da39a3ee5e_u70",
+   "directives": [],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 49874,
+   "pred": {
+    "hot": 3,
+    "max": 0.615,
+    "patches": [
+     [
+      0.032,
+      0.331,
+      0.374,
+      0.325,
+      0.347,
+      0.407,
+      0.346,
+      0.203
+     ],
+     [
+      0.175,
+      0.463,
+      0.498,
+      0.489,
+      0.492,
+      0.509,
+      0.443,
+      0.278
+     ],
+     [
+      0.246,
+      0.474,
+      0.506,
+      0.539,
+      0.557,
+      0.555,
+      0.471,
+      0.371
+     ],
+     [
+      0.296,
+      0.509,
+      0.608,
+      0.615,
+      0.607,
+      0.595,
+      0.489,
+      0.439
+     ],
+     [
+      0.264,
+      0.548,
+      0.556,
+      0.598,
+      0.581,
+      0.576,
+      0.485,
+      0.386
+     ],
+     [
+      0.275,
+      0.5,
+      0.54,
+      0.548,
+      0.514,
+      0.509,
+      0.457,
+      0.358
+     ],
+     [
+      0.145,
+      0.457,
+      0.477,
+      0.487,
+      0.458,
+      0.506,
+      0.413,
+      0.267
+     ],
+     [
+      0.042,
+      0.232,
+      0.296,
+      0.331,
+      0.341,
+      0.324,
+      0.346,
+      0.216
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   }
+  },
+  "d2": {
+   "key": "stencil_81ad61545b_u70",
+   "run": "~/rv_final/work/live_runs/stencil_81ad61545b_u70",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 2 stencil buf"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 3035,
+   "pred": {
+    "hot": 0,
+    "max": 0.51,
+    "patches": [
+     [
+      0.04,
+      0.313,
+      0.393,
+      0.296,
+      0.377,
+      0.322,
+      0.297,
+      0.173
+     ],
+     [
+      0.055,
+      0.386,
+      0.467,
+      0.339,
+      0.46,
+      0.365,
+      0.449,
+      0.335
+     ],
+     [
+      0.245,
+      0.471,
+      0.362,
+      0.369,
+      0.375,
+      0.35,
+      0.386,
+      0.207
+     ],
+     [
+      0.294,
+      0.489,
+      0.395,
+      0.51,
+      0.445,
+      0.437,
+      0.407,
+      0.362
+     ],
+     [
+      0.279,
+      0.485,
+      0.442,
+      0.482,
+      0.487,
+      0.472,
+      0.439,
+      0.433
+     ],
+     [
+      0.239,
+      0.431,
+      0.421,
+      0.389,
+      0.4,
+      0.435,
+      0.416,
+      0.294
+     ],
+     [
+      0.191,
+      0.48,
+      0.429,
+      0.407,
+      0.44,
+      0.363,
+      0.455,
+      0.257
+     ],
+     [
+      0.072,
+      0.354,
+      0.287,
+      0.291,
+      0.337,
+      0.27,
+      0.357,
+      0.135
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   }
+  },
+  "d3": {
+   "key": "stencil_eb1a3d0711_u70",
+   "run": "~/rv_final/work/live_runs/stencil_eb1a3d0711_u70",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 2 stencil buf",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 1958,
+   "pred": {
+    "hot": 0,
+    "max": 0.519,
+    "patches": [
+     [
+      0.049,
+      0.341,
+      0.368,
+      0.204,
+      0.357,
+      0.271,
+      0.313,
+      0.11
+     ],
+     [
+      0.152,
+      0.433,
+      0.459,
+      0.357,
+      0.496,
+      0.375,
+      0.489,
+      0.297
+     ],
+     [
+      0.336,
+      0.437,
+      0.354,
+      0.41,
+      0.41,
+      0.396,
+      0.396,
+      0.277
+     ],
+     [
+      0.307,
+      0.47,
+      0.4,
+      0.519,
+      0.444,
+      0.461,
+      0.459,
+      0.424
+     ],
+     [
+      0.173,
+      0.432,
+      0.406,
+      0.464,
+      0.475,
+      0.496,
+      0.471,
+      0.477
+     ],
+     [
+      0.228,
+      0.496,
+      0.389,
+      0.43,
+      0.497,
+      0.397,
+      0.381,
+      0.337
+     ],
+     [
+      0.068,
+      0.3,
+      0.4,
+      0.418,
+      0.439,
+      0.378,
+      0.447,
+      0.325
+     ],
+     [
+      0.032,
+      0.33,
+      0.482,
+      0.412,
+      0.32,
+      0.254,
+      0.341,
+      0.165
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   }
+  },
+  "d4": {
+   "key": "stencil_853a0a5068_u70",
+   "run": "~/rv_final/work/live_runs/stencil_853a0a5068_u70",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/col -factor 2",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 1507,
+   "pred": {
+    "hot": 0,
+    "max": 0.576,
+    "patches": [
+     [
+      0.173,
+      0.328,
+      0.305,
+      0.349,
+      0.332,
+      0.263,
+      0.235,
+      0.055
+     ],
+     [
+      0.275,
+      0.41,
+      0.38,
+      0.4,
+      0.373,
+      0.408,
+      0.407,
+      0.117
+     ],
+     [
+      0.285,
+      0.405,
+      0.399,
+      0.446,
+      0.416,
+      0.422,
+      0.409,
+      0.138
+     ],
+     [
+      0.304,
+      0.426,
+      0.476,
+      0.459,
+      0.461,
+      0.458,
+      0.39,
+      0.215
+     ],
+     [
+      0.425,
+      0.502,
+      0.517,
+      0.576,
+      0.521,
+      0.464,
+      0.428,
+      0.352
+     ],
+     [
+      0.423,
+      0.499,
+      0.499,
+      0.5,
+      0.422,
+      0.465,
+      0.466,
+      0.331
+     ],
+     [
+      0.33,
+      0.446,
+      0.458,
+      0.36,
+      0.245,
+      0.408,
+      0.411,
+      0.322
+     ],
+     [
+      0.106,
+      0.287,
+      0.337,
+      0.224,
+      0.328,
+      0.248,
+      0.337,
+      0.2
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   }
+  },
+  "d5": {
+   "key": "stencil_dd9593563e_u70",
+   "run": "~/rv_final/work/live_runs/stencil_dd9593563e_u70",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/col -factor 2",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_unroll stencil/load_c -factor 2",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 995,
+   "pred": {
+    "hot": 1,
+    "max": 0.641,
+    "patches": [
+     [
+      0.03,
+      0.275,
+      0.334,
+      0.333,
+      0.357,
+      0.319,
+      0.168,
+      0.09
+     ],
+     [
+      0.224,
+      0.43,
+      0.406,
+      0.42,
+      0.431,
+      0.414,
+      0.438,
+      0.264
+     ],
+     [
+      0.25,
+      0.421,
+      0.406,
+      0.433,
+      0.478,
+      0.515,
+      0.461,
+      0.398
+     ],
+     [
+      0.284,
+      0.467,
+      0.493,
+      0.543,
+      0.641,
+      0.563,
+      0.484,
+      0.45
+     ],
+     [
+      0.285,
+      0.47,
+      0.433,
+      0.558,
+      0.589,
+      0.502,
+      0.467,
+      0.404
+     ],
+     [
+      0.152,
+      0.383,
+      0.39,
+      0.465,
+      0.443,
+      0.422,
+      0.446,
+      0.304
+     ],
+     [
+      0.129,
+      0.406,
+      0.444,
+      0.406,
+      0.428,
+      0.447,
+      0.387,
+      0.128
+     ],
+     [
+      0.103,
+      0.336,
+      0.379,
+      0.368,
+      0.337,
+      0.377,
+      0.351,
+      0.113
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   },
+   "true": {
+    "hot": 5,
+    "overflow": 0,
+    "max": 0.655,
+    "patches": [
+     [
+      0.0,
+      0.271,
+      0.359,
+      0.353,
+      0.411,
+      0.382,
+      0.174,
+      0.066
+     ],
+     [
+      0.234,
+      0.489,
+      0.478,
+      0.512,
+      0.5,
+      0.448,
+      0.529,
+      0.294
+     ],
+     [
+      0.283,
+      0.509,
+      0.475,
+      0.537,
+      0.497,
+      0.609,
+      0.549,
+      0.456
+     ],
+     [
+      0.349,
+      0.528,
+      0.529,
+      0.599,
+      0.655,
+      0.646,
+      0.514,
+      0.496
+     ],
+     [
+      0.333,
+      0.57,
+      0.516,
+      0.646,
+      0.59,
+      0.553,
+      0.602,
+      0.404
+     ],
+     [
+      0.148,
+      0.403,
+      0.388,
+      0.473,
+      0.434,
+      0.457,
+      0.562,
+      0.367
+     ],
+     [
+      0.123,
+      0.438,
+      0.54,
+      0.479,
+      0.49,
+      0.57,
+      0.528,
+      0.146
+     ],
+     [
+      0.093,
+      0.366,
+      0.426,
+      0.411,
+      0.335,
+      0.413,
+      0.405,
+      0.097
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d6": {
+   "key": "stencil_7b6e5b0837_u70",
+   "run": "~/rv_final/work/live_runs/stencil_7b6e5b0837_u70",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/col -factor 4",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 6 -dim 2 stencil buf",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 2329,
+   "pred": {
+    "hot": 3,
+    "max": 0.706,
+    "patches": [
+     [
+      0.028,
+      0.29,
+      0.312,
+      0.346,
+      0.367,
+      0.311,
+      0.357,
+      0.055
+     ],
+     [
+      0.222,
+      0.322,
+      0.357,
+      0.428,
+      0.413,
+      0.419,
+      0.365,
+      0.332
+     ],
+     [
+      0.329,
+      0.404,
+      0.494,
+      0.538,
+      0.484,
+      0.49,
+      0.435,
+      0.245
+     ],
+     [
+      0.366,
+      0.479,
+      0.617,
+      0.706,
+      0.615,
+      0.552,
+      0.475,
+      0.341
+     ],
+     [
+      0.397,
+      0.467,
+      0.519,
+      0.577,
+      0.563,
+      0.546,
+      0.497,
+      0.426
+     ],
+     [
+      0.33,
+      0.438,
+      0.476,
+      0.461,
+      0.516,
+      0.526,
+      0.495,
+      0.427
+     ],
+     [
+      0.183,
+      0.32,
+      0.382,
+      0.4,
+      0.412,
+      0.447,
+      0.425,
+      0.38
+     ],
+     [
+      0.029,
+      0.192,
+      0.303,
+      0.327,
+      0.343,
+      0.321,
+      0.217,
+      0.088
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   }
+  },
+  "d7": {
+   "key": "stencil_174112356d_u70",
+   "run": "~/rv_final/work/live_runs/stencil_174112356d_u70",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/col -factor 2",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_unroll stencil/load_c -factor 4",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 995,
+   "pred": {
+    "hot": 1,
+    "max": 0.674,
+    "patches": [
+     [
+      0.033,
+      0.305,
+      0.347,
+      0.383,
+      0.299,
+      0.265,
+      0.286,
+      0.166
+     ],
+     [
+      0.175,
+      0.385,
+      0.387,
+      0.448,
+      0.346,
+      0.381,
+      0.407,
+      0.34
+     ],
+     [
+      0.298,
+      0.441,
+      0.408,
+      0.417,
+      0.389,
+      0.393,
+      0.384,
+      0.208
+     ],
+     [
+      0.319,
+      0.408,
+      0.428,
+      0.497,
+      0.416,
+      0.411,
+      0.35,
+      0.198
+     ],
+     [
+      0.403,
+      0.426,
+      0.499,
+      0.586,
+      0.406,
+      0.408,
+      0.398,
+      0.344
+     ],
+     [
+      0.369,
+      0.499,
+      0.572,
+      0.674,
+      0.514,
+      0.423,
+      0.442,
+      0.331
+     ],
+     [
+      0.371,
+      0.441,
+      0.485,
+      0.513,
+      0.478,
+      0.426,
+      0.277,
+      0.249
+     ],
+     [
+      0.153,
+      0.344,
+      0.378,
+      0.43,
+      0.366,
+      0.333,
+      0.053,
+      0.038
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   }
+  },
+  "d8": {
+   "key": "stencil_ae7f09444e_u70",
+   "run": "~/rv_final/work/live_runs/stencil_ae7f09444e_u70",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/col -factor 2",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil out",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_unroll stencil/load_c -factor 4",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 995,
+   "pred": {
+    "hot": 2,
+    "max": 0.691,
+    "patches": [
+     [
+      0.061,
+      0.2,
+      0.309,
+      0.341,
+      0.321,
+      0.23,
+      0.238,
+      0.164
+     ],
+     [
+      0.157,
+      0.393,
+      0.37,
+      0.487,
+      0.406,
+      0.406,
+      0.448,
+      0.317
+     ],
+     [
+      0.334,
+      0.473,
+      0.391,
+      0.498,
+      0.422,
+      0.423,
+      0.408,
+      0.323
+     ],
+     [
+      0.344,
+      0.437,
+      0.46,
+      0.609,
+      0.511,
+      0.474,
+      0.431,
+      0.232
+     ],
+     [
+      0.434,
+      0.464,
+      0.523,
+      0.691,
+      0.525,
+      0.509,
+      0.452,
+      0.259
+     ],
+     [
+      0.434,
+      0.471,
+      0.549,
+      0.567,
+      0.469,
+      0.447,
+      0.414,
+      0.332
+     ],
+     [
+      0.362,
+      0.438,
+      0.491,
+      0.465,
+      0.397,
+      0.409,
+      0.431,
+      0.306
+     ],
+     [
+      0.166,
+      0.349,
+      0.364,
+      0.302,
+      0.281,
+      0.114,
+      0.132,
+      0.078
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   }
+  },
+  "d9": {
+   "key": "stencil_03a8c87fd1_u70",
+   "run": "~/rv_final/work/live_runs/stencil_03a8c87fd1_u70",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/col -factor 2",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_unroll stencil/load_c -factor 4",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 740,
+   "pred": {
+    "hot": 2,
+    "max": 0.678,
+    "patches": [
+     [
+      0.186,
+      0.348,
+      0.438,
+      0.41,
+      0.351,
+      0.375,
+      0.258,
+      0.166
+     ],
+     [
+      0.181,
+      0.368,
+      0.44,
+      0.447,
+      0.406,
+      0.476,
+      0.44,
+      0.322
+     ],
+     [
+      0.22,
+      0.399,
+      0.485,
+      0.552,
+      0.417,
+      0.438,
+      0.343,
+      0.088
+     ],
+     [
+      0.218,
+      0.395,
+      0.447,
+      0.564,
+      0.488,
+      0.542,
+      0.378,
+      0.267
+     ],
+     [
+      0.376,
+      0.45,
+      0.563,
+      0.663,
+      0.489,
+      0.439,
+      0.416,
+      0.379
+     ],
+     [
+      0.412,
+      0.454,
+      0.55,
+      0.678,
+      0.525,
+      0.451,
+      0.486,
+      0.413
+     ],
+     [
+      0.358,
+      0.437,
+      0.457,
+      0.496,
+      0.476,
+      0.425,
+      0.316,
+      0.252
+     ],
+     [
+      0.064,
+      0.224,
+      0.32,
+      0.426,
+      0.405,
+      0.36,
+      0.103,
+      0.041
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   },
+   "true": {
+    "hot": 4,
+    "overflow": 0,
+    "max": 0.722,
+    "patches": [
+     [
+      0.182,
+      0.363,
+      0.49,
+      0.45,
+      0.323,
+      0.346,
+      0.243,
+      0.153
+     ],
+     [
+      0.196,
+      0.407,
+      0.493,
+      0.491,
+      0.442,
+      0.543,
+      0.522,
+      0.376
+     ],
+     [
+      0.25,
+      0.471,
+      0.544,
+      0.537,
+      0.443,
+      0.492,
+      0.405,
+      0.088
+     ],
+     [
+      0.273,
+      0.472,
+      0.509,
+      0.542,
+      0.514,
+      0.597,
+      0.442,
+      0.325
+     ],
+     [
+      0.488,
+      0.566,
+      0.663,
+      0.708,
+      0.531,
+      0.533,
+      0.496,
+      0.519
+     ],
+     [
+      0.466,
+      0.524,
+      0.595,
+      0.722,
+      0.609,
+      0.488,
+      0.586,
+      0.501
+     ],
+     [
+      0.446,
+      0.541,
+      0.491,
+      0.543,
+      0.537,
+      0.487,
+      0.402,
+      0.314
+     ],
+     [
+      0.033,
+      0.24,
+      0.34,
+      0.464,
+      0.415,
+      0.37,
+      0.122,
+      0.04
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d10": {
+   "key": "stencil_03a8c87fd1_u60",
+   "run": "~/rv_final/work/live_runs/stencil_03a8c87fd1_u60",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/col -factor 2",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_unroll stencil/load_c -factor 4",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 740,
+   "pred": {
+    "hot": 0,
+    "max": 0.562,
+    "patches": [
+     [
+      0.044,
+      0.222,
+      0.309,
+      0.268,
+      0.335,
+      0.37,
+      0.259,
+      0.04
+     ],
+     [
+      0.165,
+      0.403,
+      0.37,
+      0.341,
+      0.362,
+      0.38,
+      0.297,
+      0.064
+     ],
+     [
+      0.165,
+      0.377,
+      0.372,
+      0.442,
+      0.385,
+      0.301,
+      0.41,
+      0.283
+     ],
+     [
+      0.291,
+      0.359,
+      0.414,
+      0.482,
+      0.466,
+      0.419,
+      0.421,
+      0.325
+     ],
+     [
+      0.334,
+      0.421,
+      0.502,
+      0.492,
+      0.562,
+      0.504,
+      0.43,
+      0.298
+     ],
+     [
+      0.3,
+      0.354,
+      0.415,
+      0.387,
+      0.493,
+      0.448,
+      0.424,
+      0.226
+     ],
+     [
+      0.263,
+      0.319,
+      0.353,
+      0.373,
+      0.461,
+      0.378,
+      0.412,
+      0.229
+     ],
+     [
+      0.049,
+      0.095,
+      0.213,
+      0.314,
+      0.405,
+      0.327,
+      0.361,
+      0.1
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   },
+   "true": {
+    "hot": 1,
+    "overflow": 0,
+    "max": 0.634,
+    "patches": [
+     [
+      0.018,
+      0.235,
+      0.358,
+      0.308,
+      0.452,
+      0.481,
+      0.323,
+      0.041
+     ],
+     [
+      0.168,
+      0.435,
+      0.42,
+      0.384,
+      0.443,
+      0.497,
+      0.371,
+      0.066
+     ],
+     [
+      0.169,
+      0.415,
+      0.401,
+      0.479,
+      0.43,
+      0.347,
+      0.444,
+      0.324
+     ],
+     [
+      0.322,
+      0.387,
+      0.448,
+      0.506,
+      0.473,
+      0.454,
+      0.46,
+      0.36
+     ],
+     [
+      0.382,
+      0.477,
+      0.552,
+      0.54,
+      0.634,
+      0.577,
+      0.502,
+      0.313
+     ],
+     [
+      0.329,
+      0.393,
+      0.439,
+      0.409,
+      0.487,
+      0.453,
+      0.45,
+      0.229
+     ],
+     [
+      0.297,
+      0.361,
+      0.381,
+      0.411,
+      0.514,
+      0.412,
+      0.493,
+      0.27
+     ],
+     [
+      0.029,
+      0.093,
+      0.246,
+      0.345,
+      0.534,
+      0.424,
+      0.461,
+      0.095
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d11": {
+   "key": "stencil_c015c3f8d8_u60",
+   "run": "~/rv_final/work/live_runs/stencil_c015c3f8d8_u60",
+   "directives": [
+    "set_directive_pipeline stencil/col",
+    "set_directive_unroll stencil/col -factor 4",
+    "set_directive_unroll stencil/kr",
+    "set_directive_unroll stencil/kc",
+    "set_directive_array_partition -type complete stencil filt",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 6 -dim 2 stencil buf",
+    "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil out",
+    "set_directive_pipeline stencil/load_c",
+    "set_directive_unroll stencil/load_c -factor 4",
+    "set_directive_loop_flatten stencil/load_r"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 1350,
+   "pred": {
+    "hot": 5,
+    "max": 0.73,
+    "patches": [
+     [
+      0.067,
+      0.158,
+      0.312,
+      0.324,
+      0.326,
+      0.312,
+      0.22,
+      0.031
+     ],
+     [
+      0.285,
+      0.302,
+      0.36,
+      0.386,
+      0.373,
+      0.386,
+      0.294,
+      0.038
+     ],
+     [
+      0.34,
+      0.385,
+      0.435,
+      0.45,
+      0.423,
+      0.442,
+      0.395,
+      0.299
+     ],
+     [
+      0.39,
+      0.538,
+      0.66,
+      0.67,
+      0.545,
+      0.485,
+      0.464,
+      0.409
+     ],
+     [
+      0.397,
+      0.605,
+      0.73,
+      0.729,
+      0.58,
+      0.482,
+      0.466,
+      0.424
+     ],
+     [
+      0.36,
+      0.409,
+      0.509,
+      0.513,
+      0.417,
+      0.411,
+      0.479,
+      0.392
+     ],
+     [
+      0.135,
+      0.358,
+      0.393,
+      0.384,
+      0.361,
+      0.252,
+      0.419,
+      0.312
+     ],
+     [
+      0.06,
+      0.197,
+      0.22,
+      0.262,
+      0.169,
+      0.135,
+      0.322,
+      0.178
+     ]
+    ],
+    "model": "leave-stencil-out ensemble of 3"
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "time": "17:18:00",
+   "tool": "evaluate",
+   "args": {
+    "directives": [],
+    "util": 0.7
+   },
+   "rationale": "先跑空 directive 當基準線，了解預設延遲、迴圈 II 與擺放壅塞狀況，之後的優化才有比較依據。",
+   "result": {
+    "design": "d1",
+    "directives": [
+     "（無：Vitis 預設）"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 49874,
+     "interval": 49875,
+     "DSP": 1,
+     "FF": 157,
+     "LUT": 384,
+     "BRAM": 1
+    },
+    "loops": [
+     {
+      "loop": "load_r",
+      "trip": 32,
+      "latency": 2112
+     },
+     {
+      "loop": "load_c",
+      "trip": 32,
+      "latency": 64
+     },
+     {
+      "loop": "row",
+      "trip": 30,
+      "latency": 47760
+     },
+     {
+      "loop": "col",
+      "trip": 30,
+      "latency": 1590
+     },
+     {
+      "loop": "kr",
+      "trip": 3,
+      "latency": 51
+     },
+     {
+      "loop": "kc",
+      "trip": 3,
+      "latency": 15
+     }
+    ],
+    "cells": 50718,
+    "area_um2": 126977.0,
+    "evaluations_left": 11,
+    "routevision": {
+     "predicted_hot_patches": 3,
+     "patches_near_threshold_0.5_0.6": 18,
+     "max_patch_util": 0.615,
+     "util_map_8x8": "0.03 0.33 0.37 0.33 0.35 0.41 0.35 0.20\n0.17 0.46 0.50 0.49 0.49 0.51 0.44 0.28\n0.25 0.47 0.51 0.54 0.56 0.56 0.47 0.37\n0.30 0.51 0.61 0.61 0.61 0.60 0.49 0.44\n0.26 0.55 0.56 0.60 0.58 0.58 0.49 0.39\n0.28 0.50 0.54 0.55 0.51 0.51 0.46 0.36\n0.14 0.46 0.48 0.49 0.46 0.51 0.41 0.27\n0.04 0.23 0.30 0.33 0.34 0.32 0.35 0.22",
+     "models_disagree_patches": 7,
+     "max_patch_std_across_models": 0.032,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.032,
+       0.331,
+       0.374,
+       0.325,
+       0.347,
+       0.407,
+       0.346,
+       0.203
+      ],
+      [
+       0.175,
+       0.463,
+       0.498,
+       0.489,
+       0.492,
+       0.509,
+       0.443,
+       0.278
+      ],
+      [
+       0.246,
+       0.474,
+       0.506,
+       0.539,
+       0.557,
+       0.555,
+       0.471,
+       0.371
+      ],
+      [
+       0.296,
+       0.509,
+       0.608,
+       0.615,
+       0.607,
+       0.595,
+       0.489,
+       0.439
+      ],
+      [
+       0.264,
+       0.548,
+       0.556,
+       0.598,
+       0.581,
+       0.576,
+       0.485,
+       0.386
+      ],
+      [
+       0.275,
+       0.5,
+       0.54,
+       0.548,
+       0.514,
+       0.509,
+       0.457,
+       0.358
+      ],
+      [
+       0.145,
+       0.457,
+       0.477,
+       0.487,
+       0.458,
+       0.506,
+       0.413,
+       0.267
+      ],
+      [
+       0.042,
+       0.232,
+       0.296,
+       0.331,
+       0.341,
+       0.324,
+       0.346,
+       0.216
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 3,
+     "worst_patches_used": false,
+     "traced_share": 0.239,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.239
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 2.2
+  },
+  {
+   "step": 2,
+   "time": "17:18:00",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline col",
+     "set_directive_unroll kr",
+     "set_directive_unroll kc",
+     "set_directive_array_partition -type complete filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 stencil buf"
+    ],
+    "util": 0.7
+   },
+   "rationale": "直接試較積極的方向：col 外層 pipeline II=1，kr/kc 全展開成 9 個乘加，filt 完全分割，buf 在兩個維度各以 factor 3 cyclic 分割，讓每拍能同時讀到 3x3 視窗的 9 個元素。",
+   "result": {
+    "error": "「set_directive_pipeline col」：迴圈要寫成 stencil/<label>，可用的 label：['col', 'kc', 'kr', 'load_c', 'load_r', 'row']",
+    "cost": "未計次"
+   },
+   "cost": 0,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 2.2
+  },
+  {
+   "step": 3,
+   "time": "17:20:26",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 stencil buf"
+    ],
+    "util": 0.7
+   },
+   "rationale": "基準線延遲 49874 cycles，最大瓶頸在 row×col 迴圈（每個 col 約 53 cycles）。改用 stencil/ 前綴的正確迴圈語法，試 col 外層 pipeline II=1、kr/kc 全展開、filt 完全分割、buf 雙維 cyclic factor 3，讓每拍可並行讀 9 個視窗元素。",
+   "result": {
+    "design": "d2",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 stencil buf"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 3035,
+     "interval": 3036,
+     "DSP": 9,
+     "FF": 1696,
+     "LUT": 2046,
+     "BRAM": 9
+    },
+    "loops": [
+     {
+      "loop": "load_r",
+      "trip": 32,
+      "latency": 2112
+     },
+     {
+      "loop": "load_c",
+      "trip": 32,
+      "latency": 64
+     },
+     {
+      "loop": "row_col",
+      "trip": 900,
+      "latency": 917,
+      "II": 1
+     }
+    ],
+    "cells": 69950,
+    "area_um2": 161113.0,
+    "evaluations_left": 10,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 1,
+     "max_patch_util": 0.51,
+     "util_map_8x8": "0.04 0.31 0.39 0.30 0.38 0.32 0.30 0.17\n0.06 0.39 0.47 0.34 0.46 0.37 0.45 0.33\n0.24 0.47 0.36 0.37 0.37 0.35 0.39 0.21\n0.29 0.49 0.40 0.51 0.44 0.44 0.41 0.36\n0.28 0.48 0.44 0.48 0.49 0.47 0.44 0.43\n0.24 0.43 0.42 0.39 0.40 0.44 0.42 0.29\n0.19 0.48 0.43 0.41 0.44 0.36 0.46 0.26\n0.07 0.35 0.29 0.29 0.34 0.27 0.36 0.14",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.034,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.04,
+       0.313,
+       0.393,
+       0.296,
+       0.377,
+       0.322,
+       0.297,
+       0.173
+      ],
+      [
+       0.055,
+       0.386,
+       0.467,
+       0.339,
+       0.46,
+       0.365,
+       0.449,
+       0.335
+      ],
+      [
+       0.245,
+       0.471,
+       0.362,
+       0.369,
+       0.375,
+       0.35,
+       0.386,
+       0.207
+      ],
+      [
+       0.294,
+       0.489,
+       0.395,
+       0.51,
+       0.445,
+       0.437,
+       0.407,
+       0.362
+      ],
+      [
+       0.279,
+       0.485,
+       0.442,
+       0.482,
+       0.487,
+       0.472,
+       0.439,
+       0.433
+      ],
+      [
+       0.239,
+       0.431,
+       0.421,
+       0.389,
+       0.4,
+       0.435,
+       0.416,
+       0.294
+      ],
+      [
+       0.191,
+       0.48,
+       0.429,
+       0.407,
+       0.44,
+       0.363,
+       0.455,
+       0.257
+      ],
+      [
+       0.072,
+       0.354,
+       0.287,
+       0.291,
+       0.337,
+       0.27,
+       0.357,
+       0.135
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.248,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.228
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.016
+      },
+      {
+       "kind": "array",
+       "name": "filt",
+       "line": 8,
+       "code": "void stencil(dt in[R][C], dt filt[3][3], acc_t out[R][C]) {",
+       "share": 0.003
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 2,
+   "flow_seconds": 137,
+   "vtime_min": 4.5
+  },
+  {
+   "step": 4,
+   "time": "17:23:09",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d2 已到 3035 cycles，但瓶頸現在變成 load_r（2112 cycles，未 pipeline）。加上 load_c pipeline II=1，並將 load_r 與 load_c flatten，讓複製階段接近每拍一筆；計算部分維持不變。",
+   "result": {
+    "design": "d3",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 1958,
+     "interval": 1959,
+     "DSP": 10,
+     "FF": 2106,
+     "LUT": 2437,
+     "BRAM": 9
+    },
+    "loops": [
+     {
+      "loop": "load_r_load_c",
+      "trip": 1024,
+      "latency": 1034,
+      "II": 1
+     },
+     {
+      "loop": "row_col",
+      "trip": 900,
+      "latency": 917,
+      "II": 1
+     }
+    ],
+    "cells": 70231,
+    "area_um2": 161896.0,
+    "evaluations_left": 9,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 1,
+     "max_patch_util": 0.519,
+     "util_map_8x8": "0.05 0.34 0.37 0.20 0.36 0.27 0.31 0.11\n0.15 0.43 0.46 0.36 0.50 0.38 0.49 0.30\n0.34 0.44 0.35 0.41 0.41 0.40 0.40 0.28\n0.31 0.47 0.40 0.52 0.44 0.46 0.46 0.42\n0.17 0.43 0.41 0.46 0.47 0.50 0.47 0.48\n0.23 0.50 0.39 0.43 0.50 0.40 0.38 0.34\n0.07 0.30 0.40 0.42 0.44 0.38 0.45 0.33\n0.03 0.33 0.48 0.41 0.32 0.25 0.34 0.16",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.026,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.049,
+       0.341,
+       0.368,
+       0.204,
+       0.357,
+       0.271,
+       0.313,
+       0.11
+      ],
+      [
+       0.152,
+       0.433,
+       0.459,
+       0.357,
+       0.496,
+       0.375,
+       0.489,
+       0.297
+      ],
+      [
+       0.336,
+       0.437,
+       0.354,
+       0.41,
+       0.41,
+       0.396,
+       0.396,
+       0.277
+      ],
+      [
+       0.307,
+       0.47,
+       0.4,
+       0.519,
+       0.444,
+       0.461,
+       0.459,
+       0.424
+      ],
+      [
+       0.173,
+       0.432,
+       0.406,
+       0.464,
+       0.475,
+       0.496,
+       0.471,
+       0.477
+      ],
+      [
+       0.228,
+       0.496,
+       0.389,
+       0.43,
+       0.497,
+       0.397,
+       0.381,
+       0.337
+      ],
+      [
+       0.068,
+       0.3,
+       0.4,
+       0.418,
+       0.439,
+       0.378,
+       0.447,
+       0.325
+      ],
+      [
+       0.032,
+       0.33,
+       0.482,
+       0.412,
+       0.32,
+       0.254,
+       0.341,
+       0.165
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.225,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.224
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.0
+      },
+      {
+       "kind": "line",
+       "name": "17",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 3,
+   "flow_seconds": 151,
+   "vtime_min": 7.1
+  },
+  {
+   "step": 5,
+   "time": "17:28:44",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d3 為 1958 cycles，計算（col，900 次，II=1 約 917）與複製（1034）各占一半。嘗試把 col 部分展開 2 倍，每拍處理兩個輸出像素；buf 第二維改為 factor 4，讓相鄰兩個視窗的 4 個欄位落在不同 bank，以維持 II=1 不衝突。若 II 上升或面積暴增會在報告中看到。",
+   "result": {
+    "design": "d4",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 1507,
+     "interval": 1508,
+     "DSP": 18,
+     "FF": 2482,
+     "LUT": 2627,
+     "BRAM": 12
+    },
+    "loops": [
+     {
+      "loop": "load_r_load_c",
+      "trip": 1024,
+      "latency": 1033,
+      "II": 1
+     },
+     {
+      "loop": "row_col",
+      "trip": 450,
+      "latency": 467,
+      "II": 1
+     }
+    ],
+    "cells": 85368,
+    "area_um2": 179581.0,
+    "evaluations_left": 8,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 4,
+     "max_patch_util": 0.576,
+     "util_map_8x8": "0.17 0.33 0.31 0.35 0.33 0.26 0.23 0.05\n0.28 0.41 0.38 0.40 0.37 0.41 0.41 0.12\n0.29 0.41 0.40 0.45 0.42 0.42 0.41 0.14\n0.30 0.43 0.48 0.46 0.46 0.46 0.39 0.21\n0.42 0.50 0.52 0.58 0.52 0.46 0.43 0.35\n0.42 0.50 0.50 0.50 0.42 0.47 0.47 0.33\n0.33 0.45 0.46 0.36 0.25 0.41 0.41 0.32\n0.11 0.29 0.34 0.22 0.33 0.25 0.34 0.20",
+     "models_disagree_patches": 1,
+     "max_patch_std_across_models": 0.035,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.173,
+       0.328,
+       0.305,
+       0.349,
+       0.332,
+       0.263,
+       0.235,
+       0.055
+      ],
+      [
+       0.275,
+       0.41,
+       0.38,
+       0.4,
+       0.373,
+       0.408,
+       0.407,
+       0.117
+      ],
+      [
+       0.285,
+       0.405,
+       0.399,
+       0.446,
+       0.416,
+       0.422,
+       0.409,
+       0.138
+      ],
+      [
+       0.304,
+       0.426,
+       0.476,
+       0.459,
+       0.461,
+       0.458,
+       0.39,
+       0.215
+      ],
+      [
+       0.425,
+       0.502,
+       0.517,
+       0.576,
+       0.521,
+       0.464,
+       0.428,
+       0.352
+      ],
+      [
+       0.423,
+       0.499,
+       0.499,
+       0.5,
+       0.422,
+       0.465,
+       0.466,
+       0.331
+      ],
+      [
+       0.33,
+       0.446,
+       0.458,
+       0.36,
+       0.245,
+       0.408,
+       0.411,
+       0.322
+      ],
+      [
+       0.106,
+       0.287,
+       0.337,
+       0.224,
+       0.328,
+       0.248,
+       0.337,
+       0.2
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.219,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.128
+      },
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.089
+      },
+      {
+       "kind": "line",
+       "name": "25",
+       "line": 25,
+       "code": "s += filt[i][j] * buf[r + i - 1][c + j - 1];",
+       "share": 0.001
+      },
+      {
+       "kind": "line",
+       "name": "17",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.0
+      },
+      {
+       "kind": "array",
+       "name": "filt",
+       "line": 8,
+       "code": "void stencil(dt in[R][C], dt filt[3][3], acc_t out[R][C]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 4,
+   "flow_seconds": 315,
+   "vtime_min": 12.6
+  },
+  {
+   "step": 6,
+   "time": "17:34:27",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 2",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d4 為 1507 cycles，複製階段 1033 cycles 現在占大頭。在 d4 基礎上把 load_c 再展開 2 倍（同樣 pipeline），每拍寫兩個 buf 元素；buf 第二維 factor 4 已可支援兩個 bank 同時寫入，若 II 仍為 1 則可把複製階段降到約 520。",
+   "result": {
+    "design": "d5",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 2",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 995,
+     "interval": 996,
+     "DSP": 18,
+     "FF": 2613,
+     "LUT": 2688,
+     "BRAM": 12
+    },
+    "loops": [
+     {
+      "loop": "load_r_load_c",
+      "trip": 512,
+      "latency": 521,
+      "II": 1
+     },
+     {
+      "loop": "row_col",
+      "trip": 450,
+      "latency": 467,
+      "II": 1
+     }
+    ],
+    "cells": 84710,
+    "area_um2": 178829.0,
+    "evaluations_left": 7,
+    "routevision": {
+     "predicted_hot_patches": 1,
+     "patches_near_threshold_0.5_0.6": 6,
+     "max_patch_util": 0.641,
+     "util_map_8x8": "0.03 0.27 0.33 0.33 0.36 0.32 0.17 0.09\n0.22 0.43 0.41 0.42 0.43 0.41 0.44 0.26\n0.25 0.42 0.41 0.43 0.48 0.52 0.46 0.40\n0.28 0.47 0.49 0.54 0.64 0.56 0.48 0.45\n0.28 0.47 0.43 0.56 0.59 0.50 0.47 0.40\n0.15 0.38 0.39 0.46 0.44 0.42 0.45 0.30\n0.13 0.41 0.44 0.41 0.43 0.45 0.39 0.13\n0.10 0.34 0.38 0.37 0.34 0.38 0.35 0.11",
+     "models_disagree_patches": 1,
+     "max_patch_std_across_models": 0.024,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.03,
+       0.275,
+       0.334,
+       0.333,
+       0.357,
+       0.319,
+       0.168,
+       0.09
+      ],
+      [
+       0.224,
+       0.43,
+       0.406,
+       0.42,
+       0.431,
+       0.414,
+       0.438,
+       0.264
+      ],
+      [
+       0.25,
+       0.421,
+       0.406,
+       0.433,
+       0.478,
+       0.515,
+       0.461,
+       0.398
+      ],
+      [
+       0.284,
+       0.467,
+       0.493,
+       0.543,
+       0.641,
+       0.563,
+       0.484,
+       0.45
+      ],
+      [
+       0.285,
+       0.47,
+       0.433,
+       0.558,
+       0.589,
+       0.502,
+       0.467,
+       0.404
+      ],
+      [
+       0.152,
+       0.383,
+       0.39,
+       0.465,
+       0.443,
+       0.422,
+       0.446,
+       0.304
+      ],
+      [
+       0.129,
+       0.406,
+       0.444,
+       0.406,
+       0.428,
+       0.447,
+       0.387,
+       0.128
+      ],
+      [
+       0.103,
+       0.336,
+       0.379,
+       0.368,
+       0.337,
+       0.377,
+       0.351,
+       0.113
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 1,
+     "worst_patches_used": false,
+     "traced_share": 0.278,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.145
+      },
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.127
+      },
+      {
+       "kind": "line",
+       "name": "25",
+       "line": 25,
+       "code": "s += filt[i][j] * buf[r + i - 1][c + j - 1];",
+       "share": 0.005
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 5,
+   "flow_seconds": 329,
+   "vtime_min": 18.1
+  },
+  {
+   "step": 7,
+   "time": "17:39:07",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 4",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 6 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7
+   },
+   "rationale": "更激進的方向：col 展開 4 倍（每拍 4 個輸出），buf 第二維 factor 6 使 4 個相鄰視窗所需的 6 個欄位各在不同 bank（mod 6 不衝突）。目標是把計算段從約 467 降到約 230，觀察面積與 II 的代價。",
+   "result": {
+    "design": "d6",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 4",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 6 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 2329,
+     "interval": 2330,
+     "DSP": 36,
+     "FF": 3324,
+     "LUT": 5319,
+     "BRAM": 18
+    },
+    "loops": [
+     {
+      "loop": "row",
+      "trip": 30,
+      "latency": 1290
+     },
+     {
+      "loop": "load_r_load_c",
+      "trip": 1024,
+      "latency": 1034,
+      "II": 1
+     },
+     {
+      "loop": "col",
+      "trip": 7,
+      "latency": 31,
+      "II": 2
+     }
+    ],
+    "cells": 134102,
+    "area_um2": 249175.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-960] Cannot flatten loop 'row' (../../kernels/stencil.cpp:17:5) in function 'stencil' the outer loop is not a perfect loop because there is nontrivial logic in the sub loop header.",
+     "WARNING: [HLS 200-885] The II Violation in module 'stencil_Pipeline_col' (loop 'col'): Unable to schedule 'store' operation 0 bit ('out_r_addr_1_write_ln27', ../../kernels/stencil.cpp:27) of variable 's', ../../kernels/s"
+    ],
+    "evaluations_left": 6,
+    "routevision": {
+     "predicted_hot_patches": 3,
+     "patches_near_threshold_0.5_0.6": 8,
+     "max_patch_util": 0.706,
+     "util_map_8x8": "0.03 0.29 0.31 0.35 0.37 0.31 0.36 0.06\n0.22 0.32 0.36 0.43 0.41 0.42 0.37 0.33\n0.33 0.40 0.49 0.54 0.48 0.49 0.44 0.25\n0.37 0.48 0.62 0.71 0.62 0.55 0.47 0.34\n0.40 0.47 0.52 0.58 0.56 0.55 0.50 0.43\n0.33 0.44 0.48 0.46 0.52 0.53 0.49 0.43\n0.18 0.32 0.38 0.40 0.41 0.45 0.43 0.38\n0.03 0.19 0.30 0.33 0.34 0.32 0.22 0.09",
+     "models_disagree_patches": 3,
+     "max_patch_std_across_models": 0.038,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.028,
+       0.29,
+       0.312,
+       0.346,
+       0.367,
+       0.311,
+       0.357,
+       0.055
+      ],
+      [
+       0.222,
+       0.322,
+       0.357,
+       0.428,
+       0.413,
+       0.419,
+       0.365,
+       0.332
+      ],
+      [
+       0.329,
+       0.404,
+       0.494,
+       0.538,
+       0.484,
+       0.49,
+       0.435,
+       0.245
+      ],
+      [
+       0.366,
+       0.479,
+       0.617,
+       0.706,
+       0.615,
+       0.552,
+       0.475,
+       0.341
+      ],
+      [
+       0.397,
+       0.467,
+       0.519,
+       0.577,
+       0.563,
+       0.546,
+       0.497,
+       0.426
+      ],
+      [
+       0.33,
+       0.438,
+       0.476,
+       0.461,
+       0.516,
+       0.526,
+       0.495,
+       0.427
+      ],
+      [
+       0.183,
+       0.32,
+       0.382,
+       0.4,
+       0.412,
+       0.447,
+       0.425,
+       0.38
+      ],
+      [
+       0.029,
+       0.192,
+       0.303,
+       0.327,
+       0.343,
+       0.321,
+       0.217,
+       0.088
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 3,
+     "worst_patches_used": false,
+     "traced_share": 0.159,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.08
+      },
+      {
+       "kind": "loop",
+       "name": "col",
+       "line": 19,
+       "code": "for (int c = 1; c < C - 1; c++) {",
+       "share": 0.072
+      },
+      {
+       "kind": "line",
+       "name": "25",
+       "line": 25,
+       "code": "s += filt[i][j] * buf[r + i - 1][c + j - 1];",
+       "share": 0.004
+      },
+      {
+       "kind": "loop",
+       "name": "load_r",
+       "line": 11,
+       "code": "for (int r = 0; r < R; r++) {",
+       "share": 0.002
+      },
+      {
+       "kind": "line",
+       "name": "19",
+       "line": 19,
+       "code": "for (int c = 1; c < C - 1; c++) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 6,
+   "flow_seconds": 269,
+   "vtime_min": 22.6
+  },
+  {
+   "step": 8,
+   "time": "17:43:06",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d5 為 995 cycles（RouteVision 1 熱點、模型分歧 1），現在複製段 521 cycles 仍占一半。把 load_c 展開到 4 倍，與 buf 第二維 factor 4 的 bank 數相配（4 個連續欄位落在不同 bank），預期複製段降到約 260，整體約 730。",
+   "result": {
+    "design": "d7",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 995,
+     "interval": 996,
+     "DSP": 18,
+     "FF": 2645,
+     "LUT": 2722,
+     "BRAM": 12
+    },
+    "loops": [
+     {
+      "loop": "load_r_load_c",
+      "trip": 256,
+      "latency": 521,
+      "II": 2
+     },
+     {
+      "loop": "row_col",
+      "trip": 450,
+      "latency": 467,
+      "II": 1
+     }
+    ],
+    "cells": 85125,
+    "area_um2": 179068.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'stencil_Pipeline_load_r_load_c' (loop 'load_r_load_c'): Unable to schedule 'load' operation 16 bit ('in_r_load_1', ../../kernels/stencil.cpp:14) on array 'in_r' due to l"
+    ],
+    "evaluations_left": 5,
+    "routevision": {
+     "predicted_hot_patches": 1,
+     "patches_near_threshold_0.5_0.6": 4,
+     "max_patch_util": 0.674,
+     "util_map_8x8": "0.03 0.31 0.35 0.38 0.30 0.27 0.29 0.17\n0.18 0.38 0.39 0.45 0.35 0.38 0.41 0.34\n0.30 0.44 0.41 0.42 0.39 0.39 0.38 0.21\n0.32 0.41 0.43 0.50 0.42 0.41 0.35 0.20\n0.40 0.43 0.50 0.59 0.41 0.41 0.40 0.34\n0.37 0.50 0.57 0.67 0.51 0.42 0.44 0.33\n0.37 0.44 0.49 0.51 0.48 0.43 0.28 0.25\n0.15 0.34 0.38 0.43 0.37 0.33 0.05 0.04",
+     "models_disagree_patches": 2,
+     "max_patch_std_across_models": 0.033,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.033,
+       0.305,
+       0.347,
+       0.383,
+       0.299,
+       0.265,
+       0.286,
+       0.166
+      ],
+      [
+       0.175,
+       0.385,
+       0.387,
+       0.448,
+       0.346,
+       0.381,
+       0.407,
+       0.34
+      ],
+      [
+       0.298,
+       0.441,
+       0.408,
+       0.417,
+       0.389,
+       0.393,
+       0.384,
+       0.208
+      ],
+      [
+       0.319,
+       0.408,
+       0.428,
+       0.497,
+       0.416,
+       0.411,
+       0.35,
+       0.198
+      ],
+      [
+       0.403,
+       0.426,
+       0.499,
+       0.586,
+       0.406,
+       0.408,
+       0.398,
+       0.344
+      ],
+      [
+       0.369,
+       0.499,
+       0.572,
+       0.674,
+       0.514,
+       0.423,
+       0.442,
+       0.331
+      ],
+      [
+       0.371,
+       0.441,
+       0.485,
+       0.513,
+       0.478,
+       0.426,
+       0.277,
+       0.249
+      ],
+      [
+       0.153,
+       0.344,
+       0.378,
+       0.43,
+       0.366,
+       0.333,
+       0.053,
+       0.038
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 1,
+     "worst_patches_used": false,
+     "traced_share": 0.248,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.143
+      },
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.099
+      },
+      {
+       "kind": "array",
+       "name": "filt",
+       "line": 8,
+       "code": "void stencil(dt in[R][C], dt filt[3][3], acc_t out[R][C]) {",
+       "share": 0.004
+      },
+      {
+       "kind": "line",
+       "name": "25",
+       "line": 25,
+       "code": "s += filt[i][j] * buf[r + i - 1][c + j - 1];",
+       "share": 0.003
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 7,
+   "flow_seconds": 226,
+   "vtime_min": 26.5
+  },
+  {
+   "step": 9,
+   "time": "17:46:42",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil out",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7
+   },
+   "rationale": "同時測試：load_c 展開 4 倍，並把 out 第二維以 cyclic factor 2 分割，讓 col 展開 2 倍時兩個輸出寫入落在不同 bank，避免寫埠成為 II 瓶頸（d6 的 II=2 即來自 out 寫入衝突）。若 out 分割使介面面積過大或報告變差，就捨棄此項。",
+   "result": {
+    "design": "d8",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil out",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 995,
+     "interval": 996,
+     "DSP": 18,
+     "FF": 2712,
+     "LUT": 2754,
+     "BRAM": 12
+    },
+    "loops": [
+     {
+      "loop": "load_r_load_c",
+      "trip": 256,
+      "latency": 521,
+      "II": 2
+     },
+     {
+      "loop": "row_col",
+      "trip": 450,
+      "latency": 467,
+      "II": 1
+     }
+    ],
+    "cells": 84712,
+    "area_um2": 178858.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'stencil_Pipeline_load_r_load_c' (loop 'load_r_load_c'): Unable to schedule 'load' operation 16 bit ('in_r_load_1', ../../kernels/stencil.cpp:14) on array 'in_r' due to l"
+    ],
+    "evaluations_left": 4,
+    "routevision": {
+     "predicted_hot_patches": 2,
+     "patches_near_threshold_0.5_0.6": 6,
+     "max_patch_util": 0.691,
+     "util_map_8x8": "0.06 0.20 0.31 0.34 0.32 0.23 0.24 0.16\n0.16 0.39 0.37 0.49 0.41 0.41 0.45 0.32\n0.33 0.47 0.39 0.50 0.42 0.42 0.41 0.32\n0.34 0.44 0.46 0.61 0.51 0.47 0.43 0.23\n0.43 0.46 0.52 0.69 0.53 0.51 0.45 0.26\n0.43 0.47 0.55 0.57 0.47 0.45 0.41 0.33\n0.36 0.44 0.49 0.46 0.40 0.41 0.43 0.31\n0.17 0.35 0.36 0.30 0.28 0.11 0.13 0.08",
+     "models_disagree_patches": 2,
+     "max_patch_std_across_models": 0.038,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.061,
+       0.2,
+       0.309,
+       0.341,
+       0.321,
+       0.23,
+       0.238,
+       0.164
+      ],
+      [
+       0.157,
+       0.393,
+       0.37,
+       0.487,
+       0.406,
+       0.406,
+       0.448,
+       0.317
+      ],
+      [
+       0.334,
+       0.473,
+       0.391,
+       0.498,
+       0.422,
+       0.423,
+       0.408,
+       0.323
+      ],
+      [
+       0.344,
+       0.437,
+       0.46,
+       0.609,
+       0.511,
+       0.474,
+       0.431,
+       0.232
+      ],
+      [
+       0.434,
+       0.464,
+       0.523,
+       0.691,
+       0.525,
+       0.509,
+       0.452,
+       0.259
+      ],
+      [
+       0.434,
+       0.471,
+       0.549,
+       0.567,
+       0.469,
+       0.447,
+       0.414,
+       0.332
+      ],
+      [
+       0.362,
+       0.438,
+       0.491,
+       0.465,
+       0.397,
+       0.409,
+       0.431,
+       0.306
+      ],
+      [
+       0.166,
+       0.349,
+       0.364,
+       0.302,
+       0.281,
+       0.114,
+       0.132,
+       0.078
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 2,
+     "worst_patches_used": false,
+     "traced_share": 0.261,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.242
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.018
+      },
+      {
+       "kind": "line",
+       "name": "1",
+       "line": 1,
+       "code": "// 3x3 convolution over a 32x32 image. The image is first copied into a local buffer so that",
+       "share": 0.0
+      },
+      {
+       "kind": "line",
+       "name": "17",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 8,
+   "flow_seconds": 206,
+   "vtime_min": 29.9
+  },
+  {
+   "step": 10,
+   "time": "17:58:03",
+   "tool": "real_route",
+   "args": {
+    "design": "d5"
+   },
+   "rationale": "d5 是目前延遲最低（995 cycles）且 RouteVision 只預測 1 個熱點、模型分歧 1 的設計，需要用真實全域繞線確認它是否真的無 overflow 且熱點 ≤4，作為交付候選的依據。",
+   "result": {
+    "design": "d5",
+    "routable": false,
+    "true_hot_patches": 5,
+    "overflow": 0,
+    "max_patch_util": 0.655,
+    "util_map_8x8": "0.00 0.27 0.36 0.35 0.41 0.38 0.17 0.07\n0.23 0.49 0.48 0.51 0.50 0.45 0.53 0.29\n0.28 0.51 0.47 0.54 0.50 0.61 0.55 0.46\n0.35 0.53 0.53 0.60 0.66 0.65 0.51 0.50\n0.33 0.57 0.52 0.65 0.59 0.55 0.60 0.40\n0.15 0.40 0.39 0.47 0.43 0.46 0.56 0.37\n0.12 0.44 0.54 0.48 0.49 0.57 0.53 0.15\n0.09 0.37 0.43 0.41 0.34 0.41 0.41 0.10",
+    "time_left_min": 79
+   },
+   "cost": 5,
+   "cost_total": 13,
+   "flow_seconds": 671,
+   "vtime_min": 41.2
+  },
+  {
+   "step": 11,
+   "time": "18:05:16",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7
+   },
+   "rationale": "load_c 展開 4 倍時 II 被 in 陣列的讀埠限制到 2（d7/d8 都沒有進步）。這次嘗試把 in 第二維 cyclic factor 2 分割，讓展開 4 的讀取能分到不同 bank，目標把複製段從 521 降到約 260 cycles。",
+   "result": {
+    "design": "d9",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 740,
+     "interval": 741,
+     "DSP": 18,
+     "FF": 2481,
+     "LUT": 2603,
+     "BRAM": 12
+    },
+    "loops": [
+     {
+      "loop": "load_r_load_c",
+      "trip": 256,
+      "latency": 266,
+      "II": 1
+     },
+     {
+      "loop": "row_col",
+      "trip": 450,
+      "latency": 467,
+      "II": 1
+     }
+    ],
+    "cells": 84872,
+    "area_um2": 178814.0,
+    "evaluations_left": 3,
+    "routevision": {
+     "predicted_hot_patches": 2,
+     "patches_near_threshold_0.5_0.6": 6,
+     "max_patch_util": 0.678,
+     "util_map_8x8": "0.19 0.35 0.44 0.41 0.35 0.38 0.26 0.17\n0.18 0.37 0.44 0.45 0.41 0.48 0.44 0.32\n0.22 0.40 0.49 0.55 0.42 0.44 0.34 0.09\n0.22 0.39 0.45 0.56 0.49 0.54 0.38 0.27\n0.38 0.45 0.56 0.66 0.49 0.44 0.42 0.38\n0.41 0.45 0.55 0.68 0.53 0.45 0.49 0.41\n0.36 0.44 0.46 0.50 0.48 0.43 0.32 0.25\n0.06 0.22 0.32 0.43 0.40 0.36 0.10 0.04",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.033,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.186,
+       0.348,
+       0.438,
+       0.41,
+       0.351,
+       0.375,
+       0.258,
+       0.166
+      ],
+      [
+       0.181,
+       0.368,
+       0.44,
+       0.447,
+       0.406,
+       0.476,
+       0.44,
+       0.322
+      ],
+      [
+       0.22,
+       0.399,
+       0.485,
+       0.552,
+       0.417,
+       0.438,
+       0.343,
+       0.088
+      ],
+      [
+       0.218,
+       0.395,
+       0.447,
+       0.564,
+       0.488,
+       0.542,
+       0.378,
+       0.267
+      ],
+      [
+       0.376,
+       0.45,
+       0.563,
+       0.663,
+       0.489,
+       0.439,
+       0.416,
+       0.379
+      ],
+      [
+       0.412,
+       0.454,
+       0.55,
+       0.678,
+       0.525,
+       0.451,
+       0.486,
+       0.413
+      ],
+      [
+       0.358,
+       0.437,
+       0.457,
+       0.496,
+       0.476,
+       0.425,
+       0.316,
+       0.252
+      ],
+      [
+       0.064,
+       0.224,
+       0.32,
+       0.426,
+       0.405,
+       0.36,
+       0.103,
+       0.041
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 2,
+     "worst_patches_used": false,
+     "traced_share": 0.31,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.169
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.098
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 8,
+       "code": "void stencil(dt in[R][C], dt filt[3][3], acc_t out[R][C]) {",
+       "share": 0.034
+      },
+      {
+       "kind": "array",
+       "name": "filt",
+       "line": 8,
+       "code": "void stencil(dt in[R][C], dt filt[3][3], acc_t out[R][C]) {",
+       "share": 0.006
+      },
+      {
+       "kind": "line",
+       "name": "25",
+       "line": 25,
+       "code": "s += filt[i][j] * buf[r + i - 1][c + j - 1];",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 14,
+   "flow_seconds": 423,
+   "vtime_min": 48.2
+  },
+  {
+   "step": 12,
+   "time": "18:16:31",
+   "tool": "real_route",
+   "args": {
+    "design": "d9"
+   },
+   "rationale": "d9 是目前最快的設計（740 cycles，RouteVision 預測 2 熱點、模型分歧 0），需要真實繞線確認是否可繞，以判斷是否需要降低 util。",
+   "result": {
+    "design": "d9",
+    "routable": true,
+    "true_hot_patches": 4,
+    "overflow": 0,
+    "max_patch_util": 0.722,
+    "util_map_8x8": "0.18 0.36 0.49 0.45 0.32 0.35 0.24 0.15\n0.20 0.41 0.49 0.49 0.44 0.54 0.52 0.38\n0.25 0.47 0.54 0.54 0.44 0.49 0.41 0.09\n0.27 0.47 0.51 0.54 0.51 0.60 0.44 0.33\n0.49 0.57 0.66 0.71 0.53 0.53 0.50 0.52\n0.47 0.52 0.59 0.72 0.61 0.49 0.59 0.50\n0.45 0.54 0.49 0.54 0.54 0.49 0.40 0.31\n0.03 0.24 0.34 0.46 0.41 0.37 0.12 0.04",
+    "time_left_min": 61
+   },
+   "cost": 5,
+   "cost_total": 19,
+   "flow_seconds": 667,
+   "vtime_min": 59.4
+  },
+  {
+   "step": 13,
+   "time": "18:20:20",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d5（util 0.7）真實繞線失敗（5 個真實熱點），而 d9 延遲已降到 740。延遲與 util 無關，但降低 util 可減少擺放密度與壅塞；以同一組 directive 改用 util 0.6 重新擺放，看能否讓真實熱點 ≤4。",
+   "result": {
+    "design": "d10",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 2",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 740,
+     "interval": 741,
+     "DSP": 18,
+     "FF": 2481,
+     "LUT": 2603,
+     "BRAM": 12
+    },
+    "loops": [
+     {
+      "loop": "load_r_load_c",
+      "trip": 256,
+      "latency": 266,
+      "II": 1
+     },
+     {
+      "loop": "row_col",
+      "trip": 450,
+      "latency": 467,
+      "II": 1
+     }
+    ],
+    "cells": 84872,
+    "area_um2": 178814.0,
+    "evaluations_left": 2,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 3,
+     "max_patch_util": 0.562,
+     "util_map_8x8": "0.04 0.22 0.31 0.27 0.34 0.37 0.26 0.04\n0.16 0.40 0.37 0.34 0.36 0.38 0.30 0.06\n0.16 0.38 0.37 0.44 0.39 0.30 0.41 0.28\n0.29 0.36 0.41 0.48 0.47 0.42 0.42 0.33\n0.33 0.42 0.50 0.49 0.56 0.50 0.43 0.30\n0.30 0.35 0.41 0.39 0.49 0.45 0.42 0.23\n0.26 0.32 0.35 0.37 0.46 0.38 0.41 0.23\n0.05 0.10 0.21 0.31 0.40 0.33 0.36 0.10",
+     "models_disagree_patches": 0,
+     "max_patch_std_across_models": 0.034,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.044,
+       0.222,
+       0.309,
+       0.268,
+       0.335,
+       0.37,
+       0.259,
+       0.04
+      ],
+      [
+       0.165,
+       0.403,
+       0.37,
+       0.341,
+       0.362,
+       0.38,
+       0.297,
+       0.064
+      ],
+      [
+       0.165,
+       0.377,
+       0.372,
+       0.442,
+       0.385,
+       0.301,
+       0.41,
+       0.283
+      ],
+      [
+       0.291,
+       0.359,
+       0.414,
+       0.482,
+       0.466,
+       0.419,
+       0.421,
+       0.325
+      ],
+      [
+       0.334,
+       0.421,
+       0.502,
+       0.492,
+       0.562,
+       0.504,
+       0.43,
+       0.298
+      ],
+      [
+       0.3,
+       0.354,
+       0.415,
+       0.387,
+       0.493,
+       0.448,
+       0.424,
+       0.226
+      ],
+      [
+       0.263,
+       0.319,
+       0.353,
+       0.373,
+       0.461,
+       0.378,
+       0.412,
+       0.229
+      ],
+      [
+       0.049,
+       0.095,
+       0.213,
+       0.314,
+       0.405,
+       0.327,
+       0.361,
+       0.1
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.245,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.122
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.091
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 8,
+       "code": "void stencil(dt in[R][C], dt filt[3][3], acc_t out[R][C]) {",
+       "share": 0.026
+      },
+      {
+       "kind": "array",
+       "name": "filt",
+       "line": 8,
+       "code": "void stencil(dt in[R][C], dt filt[3][3], acc_t out[R][C]) {",
+       "share": 0.005
+      },
+      {
+       "kind": "line",
+       "name": "17",
+       "line": 17,
+       "code": "for (int r = 1; r < R - 1; r++) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 20,
+   "flow_seconds": 219,
+   "vtime_min": 63.0
+  },
+  {
+   "step": 14,
+   "time": "18:32:50",
+   "tool": "real_route",
+   "args": {
+    "design": "d10"
+   },
+   "rationale": "d10 與 d9 延遲相同（740 cycles），但 util 0.6 讓 RouteVision 預測 0 熱點；d9 在 util 0.7 真實繞線雖可繞但真實熱點剛好 4（門檻邊緣）。需要真實繞線確認 d10 是否有更大餘裕。",
+   "result": {
+    "design": "d10",
+    "routable": true,
+    "true_hot_patches": 1,
+    "overflow": 0,
+    "max_patch_util": 0.634,
+    "util_map_8x8": "0.02 0.23 0.36 0.31 0.45 0.48 0.32 0.04\n0.17 0.43 0.42 0.38 0.44 0.50 0.37 0.07\n0.17 0.41 0.40 0.48 0.43 0.35 0.44 0.32\n0.32 0.39 0.45 0.51 0.47 0.45 0.46 0.36\n0.38 0.48 0.55 0.54 0.63 0.58 0.50 0.31\n0.33 0.39 0.44 0.41 0.49 0.45 0.45 0.23\n0.30 0.36 0.38 0.41 0.51 0.41 0.49 0.27\n0.03 0.09 0.25 0.34 0.53 0.42 0.46 0.10",
+    "time_left_min": 44
+   },
+   "cost": 5,
+   "cost_total": 25,
+   "flow_seconds": 744,
+   "vtime_min": 75.5
+  },
+  {
+   "step": 15,
+   "time": "18:36:43",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 4",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 6 -dim 2 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil out",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d10 已可繞（1 真實熱點）延遲 740。剩 2 次評估額度，試最後一個較激進方向：col 展開 4 倍（每拍 4 個輸出），buf 第二維 factor 6 以避開 4 個視窗的 bank 衝突，out 第二維 factor 4 讓 4 個寫入分散。若 II 惡化（如 d6）就放棄，保留 d10。",
+   "result": {
+    "design": "d11",
+    "directives": [
+     "set_directive_pipeline stencil/col",
+     "set_directive_unroll stencil/col -factor 4",
+     "set_directive_unroll stencil/kr",
+     "set_directive_unroll stencil/kc",
+     "set_directive_array_partition -type complete stencil filt",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 6 -dim 2 stencil buf",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil out",
+     "set_directive_pipeline stencil/load_c",
+     "set_directive_unroll stencil/load_c -factor 4",
+     "set_directive_loop_flatten stencil/load_r"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 1350,
+     "interval": 1351,
+     "DSP": 36,
+     "FF": 3828,
+     "LUT": 6510,
+     "BRAM": 18
+    },
+    "loops": [
+     {
+      "loop": "row",
+      "trip": 30,
+      "latency": 1080
+     },
+     {
+      "loop": "load_r_load_c",
+      "trip": 256,
+      "latency": 265,
+      "II": 1
+     },
+     {
+      "loop": "col",
+      "trip": 7,
+      "latency": 24,
+      "II": 1
+     }
+    ],
+    "cells": 131735,
+    "area_um2": 246684.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-960] Cannot flatten loop 'row' (../../kernels/stencil.cpp:17:5) in function 'stencil' the outer loop is not a perfect loop because there is nontrivial logic in the sub loop header."
+    ],
+    "evaluations_left": 1,
+    "routevision": {
+     "predicted_hot_patches": 5,
+     "patches_near_threshold_0.5_0.6": 5,
+     "max_patch_util": 0.73,
+     "util_map_8x8": "0.07 0.16 0.31 0.32 0.33 0.31 0.22 0.03\n0.29 0.30 0.36 0.39 0.37 0.39 0.29 0.04\n0.34 0.39 0.44 0.45 0.42 0.44 0.40 0.30\n0.39 0.54 0.66 0.67 0.54 0.49 0.46 0.41\n0.40 0.61 0.73 0.73 0.58 0.48 0.47 0.42\n0.36 0.41 0.51 0.51 0.42 0.41 0.48 0.39\n0.13 0.36 0.39 0.38 0.36 0.25 0.42 0.31\n0.06 0.20 0.22 0.26 0.17 0.14 0.32 0.18",
+     "models_disagree_patches": 3,
+     "max_patch_std_across_models": 0.074,
+     "model": "leave-stencil-out ensemble of 3",
+     "patches": [
+      [
+       0.067,
+       0.158,
+       0.312,
+       0.324,
+       0.326,
+       0.312,
+       0.22,
+       0.031
+      ],
+      [
+       0.285,
+       0.302,
+       0.36,
+       0.386,
+       0.373,
+       0.386,
+       0.294,
+       0.038
+      ],
+      [
+       0.34,
+       0.385,
+       0.435,
+       0.45,
+       0.423,
+       0.442,
+       0.395,
+       0.299
+      ],
+      [
+       0.39,
+       0.538,
+       0.66,
+       0.67,
+       0.545,
+       0.485,
+       0.464,
+       0.409
+      ],
+      [
+       0.397,
+       0.605,
+       0.73,
+       0.729,
+       0.58,
+       0.482,
+       0.466,
+       0.424
+      ],
+      [
+       0.36,
+       0.409,
+       0.509,
+       0.513,
+       0.417,
+       0.411,
+       0.479,
+       0.392
+      ],
+      [
+       0.135,
+       0.358,
+       0.393,
+       0.384,
+       0.361,
+       0.252,
+       0.419,
+       0.312
+      ],
+      [
+       0.06,
+       0.197,
+       0.22,
+       0.262,
+       0.169,
+       0.135,
+       0.322,
+       0.178
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 5,
+     "worst_patches_used": false,
+     "traced_share": 0.204,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "buf",
+       "line": 9,
+       "code": "dt buf[R][C];",
+       "share": 0.156
+      },
+      {
+       "kind": "loop",
+       "name": "col",
+       "line": 19,
+       "code": "for (int c = 1; c < C - 1; c++) {",
+       "share": 0.026
+      },
+      {
+       "kind": "array",
+       "name": "in",
+       "line": 8,
+       "code": "void stencil(dt in[R][C], dt filt[3][3], acc_t out[R][C]) {",
+       "share": 0.008
+      },
+      {
+       "kind": "line",
+       "name": "25",
+       "line": 25,
+       "code": "s += filt[i][j] * buf[r + i - 1][c + j - 1];",
+       "share": 0.007
+      },
+      {
+       "kind": "loop",
+       "name": "load_r",
+       "line": 11,
+       "code": "for (int r = 0; r < R; r++) {",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 26,
+   "flow_seconds": 214,
+   "vtime_min": 79.1
+  },
+  {
+   "step": 16,
+   "time": "18:36:48",
+   "tool": "finish",
+   "args": {
+    "design": "d10"
+   },
+   "rationale": "d10 延遲 740 cycles（基準線 49874，約 67 倍加速），真實 global route 結果 routable=true、overflow=0、真實熱點 1 個（門檻 ≤4），通過規則。directive：col pipeline + 展開 2 倍、kr/kc 全展開、filt 完全分割、buf 雙維 cyclic（3 與 4）、in 第二維 cyclic 2、load_c pipeline 並展開 4 倍、load_r flatten，util 0.6。\n\n探索過的更激進方向：(1) d2→d3 load 複製 pipeline+flatten 把複製段從 2112 降到 1034；(2) d4 col 展開 2 倍 + buf 第二維 factor 4，降到 1507；(3) d5 load_c 展開 2 倍，降到 995，但真實繞線 5 個熱點不可繞（d5 真實 route 失敗，因此不採用）；(4) d6 col 展開 4 倍 + buf factor 6：II=2、延遲 2329、面積暴增，放棄；(5) d7/d8 load_c 展開 4 倍：in 讀埠限制 II=2，無進步；(6) d9 在 in 分割後 load_c 展開 4 倍，延遲 740，util 0.7 真實可繞但熱點剛好 4（邊緣）；(7) d10 同設定改 util 0.6，真實熱點降為 1，延遲不變，因此選它；(8) d11 col 展開 4 倍 + out 分割，II 惡化到延遲 1350，RouteVision 預測 5 熱點，放棄。\n\n停止原因：剩餘 1 次評估額度，而最後一次最激進嘗試（d11）已明確更慢且壅塞，剩下的可行改進（例如進一步減少 row 迴圈 overhead）收益很小，且時間剩 41 分鐘，不足以再完成一輪評估加真實繞線加交付。",
+   "result": {
+    "accepted": "d10",
+    "verified_before_submit": true,
+    "auto": false
+   },
+   "cost": 0,
+   "cost_total": 26,
+   "flow_seconds": 0
+  }
+ ],
+ "evaluated": [
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "d6",
+  "d7",
+  "d8",
+  "d9",
+  "d10",
+  "d11"
+ ],
+ "routed": [
+  "d5",
+  "d9",
+  "d10"
+ ],
+ "cost": 26,
+ "flow_seconds": 4571,
+ "finished": {
+  "design": "d10",
+  "directives": [
+   "set_directive_pipeline stencil/col",
+   "set_directive_unroll stencil/col -factor 2",
+   "set_directive_unroll stencil/kr",
+   "set_directive_unroll stencil/kc",
+   "set_directive_array_partition -type complete stencil filt",
+   "set_directive_array_partition -type cyclic -factor 3 -dim 1 stencil buf",
+   "set_directive_array_partition -type cyclic -factor 4 -dim 2 stencil buf",
+   "set_directive_array_partition -type cyclic -factor 2 -dim 2 stencil in",
+   "set_directive_pipeline stencil/load_c",
+   "set_directive_unroll stencil/load_c -factor 4",
+   "set_directive_loop_flatten stencil/load_r"
+  ],
+  "util": 0.6,
+  "latency": 740,
+  "cells": 84872,
+  "verified_before_submit": true,
+  "true": {
+   "hot": 1,
+   "overflow": 0,
+   "max": 0.634,
+   "patches": [
+    [
+     0.018,
+     0.235,
+     0.358,
+     0.308,
+     0.452,
+     0.481,
+     0.323,
+     0.041
+    ],
+    [
+     0.168,
+     0.435,
+     0.42,
+     0.384,
+     0.443,
+     0.497,
+     0.371,
+     0.066
+    ],
+    [
+     0.169,
+     0.415,
+     0.401,
+     0.479,
+     0.43,
+     0.347,
+     0.444,
+     0.324
+    ],
+    [
+     0.322,
+     0.387,
+     0.448,
+     0.506,
+     0.473,
+     0.454,
+     0.46,
+     0.36
+    ],
+    [
+     0.382,
+     0.477,
+     0.552,
+     0.54,
+     0.634,
+     0.577,
+     0.502,
+     0.313
+    ],
+    [
+     0.329,
+     0.393,
+     0.439,
+     0.409,
+     0.487,
+     0.453,
+     0.45,
+     0.229
+    ],
+    [
+     0.297,
+     0.361,
+     0.381,
+     0.411,
+     0.514,
+     0.412,
+     0.493,
+     0.27
+    ],
+    [
+     0.029,
+     0.093,
+     0.246,
+     0.345,
+     0.534,
+     0.424,
+     0.461,
+     0.095
+    ]
+   ],
+   "routable": true
+  },
+  "feasible": true,
+  "vs_best_of_36": -0.7135,
+  "beats_best_of_36": true,
+  "evaluations": 11,
+  "routes": 3,
+  "iter_routes": 2,
+  "auto_finished": false,
+  "vtime_min": 79.2,
+  "new_designs": 11,
+  "scoring_route_seconds": 0
+ },
+ "reference": {
+  "best_of_36": {
+   "id": "pcol_u2_cyc4@65",
+   "latency": 2583,
+   "cells": 84600
+  },
+  "base@65": {
+   "latency": 49874,
+   "cells": 50718
+  }
+ },
+ "group": "B",
+ "assist": [],
+ "budget_min": 120,
+ "soft_min": 100,
+ "t0": 1796980672.198065,
+ "tool_wall": 4678.85321855545,
+ "charged": 4694.0,
+ "transcript": "1211_171751_2188.transcript.jsonl",
+ "wall_seconds": 4742
+}

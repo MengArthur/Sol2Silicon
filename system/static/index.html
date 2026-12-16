@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太陽能板巡檢系統</title>
+<style>
+  /* same design family as the RouteVision HLS page: ink top bar, teal accent, large calm type */
+  :root { color-scheme: light; --bg:#eef1ef; --card:#ffffff; --card-2:#f6f8f7; --ink:#14211d; --ink-2:#3d4b46; --muted:#6b7a74;
+          --line:#dfe5e2; --line-strong:#c5cfca; --accent:#0b7a68; --accent-deep:#075a4d; --accent-soft:#e2f2ee;
+          --ok:#2e9e6b; --crack:#ff2e88; --hot:#00c8f0; --r:14px; --r-sm:9px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.6 "Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans TC","Segoe UI",system-ui,sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--ink); color:#eef5f2; padding:12px 32px; min-height:72px;
+           display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  header .logo { width:40px; height:40px; flex:none; }
+  header h1 { font-size:21px; margin:0; letter-spacing:.2px; } header h1 small { display:block; font-size:14px; font-weight:400; color:#a9bdb6; letter-spacing:0; }
+  nav { display:flex; gap:6px; align-items:center; margin-left:auto; background:rgba(255,255,255,.06); padding:5px; border-radius:12px; }
+  nav button, nav a { background:none; border:0; color:#c3d4ce; font:inherit; font-size:16px; font-weight:600; padding:8px 18px; cursor:pointer; border-radius:9px; text-decoration:none; }
+  nav button:hover, nav a:hover { color:#fff; background:rgba(255,255,255,.08); }
+  nav button.on { color:var(--ink); background:#eaf6f2; }
+  main { padding:28px 32px; max-width:1560px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px 24px; margin-bottom:20px;
+          box-shadow:0 1px 2px rgba(20,33,29,.04), 0 6px 20px rgba(20,33,29,.05); }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  label { color:var(--ink-2); font-size:15px; font-weight:600; }
+  select, input[type=number], input[type=file] { font:inherit; font-size:16px; font-weight:400; color:var(--ink); background:#fff; border:1px solid var(--line-strong); border-radius:var(--r-sm); padding:9px 12px; margin-left:6px; }
+  input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); vertical-align:-3px; }
+  button.go { background:var(--accent); color:#fff; border:1.5px solid var(--accent); border-radius:var(--r-sm); padding:11px 24px; font:inherit; font-size:17px; font-weight:700; cursor:pointer; transition:background .15s; }
+  button.go:hover { background:var(--accent-deep); }
+  button.go.alt { background:#fff; color:var(--accent); } button.go.alt:hover { background:var(--accent-soft); }
+  button.go:disabled { opacity:.45; cursor:wait; }
+  .views { display:grid; grid-template-columns:1fr 1fr; gap:20px; } @media (max-width:1000px){ .views{grid-template-columns:1fr;} main, header { padding-left:18px; padding-right:18px; } nav { margin-left:0; } }
+  .view h3 { margin:0 0 12px; font-size:18px; } canvas { width:100%; background:#0d1412; border-radius:var(--r-sm); display:block; }
+  .chips { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .chip { border:1px solid var(--line); background:var(--card-2); border-radius:999px; padding:4px 14px; font-size:15px; font-weight:600; }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin-top:14px; }
+  th, td { border-bottom:1px solid var(--line); padding:11px 12px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:700; font-size:14px; background:var(--card-2); }
+  tbody tr { cursor:pointer; } tbody tr:hover td { background:var(--card-2); } tr.sel td { background:var(--accent-soft); }
+  .tag { padding:3px 11px; border-radius:6px; color:#fff; font-size:14px; font-weight:600; white-space:nowrap; }
+  .bar { height:10px; border-radius:5px; background:var(--accent); min-width:2px; }
+  .bar.hot { background:var(--hot); } .best td { font-weight:700; } .muted { color:var(--muted); } .err { color:var(--crack); font-weight:600; }
+  b { font-size:18px; } code { font-family:"Cascadia Mono",ui-monospace,Consolas,monospace; font-size:14px; background:#e8eeeb; padding:2px 6px; border-radius:5px; }
+  a { color:var(--accent); font-weight:600; }
+  .num { display:inline-block; min-width:26px; height:26px; line-height:26px; border-radius:13px; text-align:center; font-weight:700; font-size:14px; color:#0d1412; }
+  #accSum table td:first-child { font-weight:700; }
+  .hide { display:none; } pre { white-space:pre-wrap; font-size:14px; color:var(--muted); margin:8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b7a68"/>
+    <path d="M9 27 13 12h14l4 15z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M10.7 21h18.6M20 12v15M15.4 12l-1.8 15M24.6 12l1.8 15" stroke="#fff" stroke-width="1.6" opacity=".7"/>
+    <rect x="21.2" y="13.4" width="4" height="6.2" fill="#ffb347"/><path d="M14 31h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <h1>太陽能板瑕疵檢測與根因分析系統<small>可見光＋紅外線影像找出異常模組，說明成因；分類器可產生硬體加速器</small></h1>
+  <nav><button id="tabA" class="on">巡檢</button><button id="tabB">硬體加速器</button><a href="/report" target="_blank">巡檢報告 ↗</a></nav>
+</header>
+<main>
+<section id="paneA">
+  <div class="card row">
+    <label>模式 <select id="mode"><option value="comp">競賽結果（AI CUP 最終提交）</option><option value="live" id="liveOpt">即時檢測（上傳照片）</option></select></label>
+    <label id="filtWrap">影格 <select id="filt"><option value="any">有異常的</option><option value="crack">有裂紋的</option><option value="hot">有熱斑的</option><option value="all">全部</option></select></label>
+    <label class="componly"><select id="example"></select></label>
+    <button class="go componly" id="runExample">檢測範例</button>
+    <label><input type="checkbox" id="onlyAnom" checked> 只標出異常模組</label>
+    <label class="liveonly">EO <input type="file" id="eo" accept="image/*"></label>
+    <label class="liveonly">IR <input type="file" id="ir" accept="image/*"></label>
+    <button class="go liveonly" id="runUpload">檢測上傳影像</button>
+    <span id="status" class="muted"></span>
+  </div>
+  <div class="views">
+    <div class="card view"><h3>可見光（EO）</h3><canvas id="cEO" width="960" height="540"></canvas><div class="chips" id="sEO"></div></div>
+    <div class="card view"><h3>紅外線（IR）</h3><canvas id="cIR" width="640" height="512"></canvas><div class="chips" id="sIR"></div></div>
+  </div>
+  <div class="card">
+    <div class="row"><b>異常模組</b>
+      <span class="chip"><span class="dot" style="background:var(--ok)"></span>正常</span>
+      <span class="chip"><span class="dot" style="background:var(--crack)"></span>裂紋</span>
+      <span class="chip"><span class="dot" style="background:var(--hot)"></span>熱斑</span>
+      </div>
+    <table><thead><tr><th>#</th><th>模組</th><th>類別</th><th>異常機率</th><th>成因</th><th>根因說明</th><th>對應模組</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</section>
+
+<section id="paneB" class="hide">
+  <div class="card">
+    <b>硬體加速器：IR 模組分類器 edgecls（8-bit CNN）</b>
+    <div style="height:14px"></div>
+    <div class="row">
+      <button class="go" id="accCached">▶ 快取結果（秒出）</button>
+      <button class="go alt" id="accLive">● 真的跑（EDA 伺服器，約 30–120 分鐘）</button>
+      <span id="accMsg" class="muted"></span>
+    </div>
+    <div id="accSum" style="margin-top:12px"></div>
+  </div>
+  <iframe id="accFrame" class="hide" style="width:100%;height:1000px;border:1px solid var(--line);border-radius:14px;background:#eef1ef"></iframe>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const COLOR = {solar_panel:'#2e9e6b', crack:'#ff2e88', hotspot:'#00c8f0'};
+const ZH = {solar_panel:'正常', crack:'裂紋', hotspot:'熱斑'};
+let result = null, imgs = {EO:null, IR:null}, selected = null;
+
+$('tabA').onclick = () => tab('A'); $('tabB').onclick = () => tab('B');
+function tab(t){ $('paneA').classList.toggle('hide', t!=='A'); $('paneB').classList.toggle('hide', t!=='B');
+  $('tabA').classList.toggle('on', t==='A'); $('tabB').classList.toggle('on', t==='B'); }
+
+function loadImage(src){ return new Promise(res => { if(!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+
+function outline(g, m){ g.beginPath(); m.polygon.forEach((p,i) => i ? g.lineTo(p[0],p[1]) : g.moveTo(p[0],p[1])); g.closePath(); }
+let NUM = {}, BUSY = false;                                   // anomaly id -> number shown on the image and in the table
+function draw(){
+  for (const mod of ['EO','IR']) {
+    const c = $('c'+mod), img = imgs[mod], g = c.getContext('2d');
+    if (!img) { g.clearRect(0,0,c.width,c.height); continue; }
+    c.width = img.naturalWidth; c.height = img.naturalHeight; g.drawImage(img, 0, 0);
+    if (!result) {
+      if (BUSY) { g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, c.width, c.height);
+        g.fillStyle = '#fff'; g.font = `700 ${Math.round(c.width / 22)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('檢測中…', c.width / 2, c.height / 2); }
+      continue;
+    }
+    const lw = Math.max(1.5, c.width/640), focus = $('onlyAnom').checked;
+    const mods = result.modules.filter(m => m.modality === mod), an = mods.filter(m => m.label !== 'solar_panel');
+    const selIds = new Set(selected ? [selected, result.modules.find(x => x.id === selected)?.linked_module] : []);
+    if (focus && an.length) {                     // darken everything except the abnormal modules
+      g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, 0, c.width, c.height);
+      for (const m of an) { g.save(); outline(g, m); g.clip(); g.drawImage(img, 0, 0); g.restore(); }
+    }
+    for (const m of mods) if (m.label === 'solar_panel') {
+      outline(g, m); g.lineWidth = lw * (selIds.has(m.id) ? 3 : 1);
+      g.strokeStyle = selIds.has(m.id) ? '#fff' : (focus ? 'rgba(120,230,180,.35)' : 'rgba(120,230,180,.9)'); g.stroke();
+    }
+    for (const m of an) {
+      const sel = selIds.has(m.id);
+      outline(g, m); g.lineJoin = 'round';
+      g.lineWidth = lw * 7; g.strokeStyle = '#000'; g.stroke();
+      g.lineWidth = lw * (sel ? 4.5 : 3.2); g.strokeStyle = sel ? '#fff' : COLOR[m.label]; g.stroke();
+    }
+    for (const m of an) {                         // numbers last, so no outline covers them
+      const top = m.polygon.reduce((a, p) => p[1] < a[1] ? p : a, m.polygon[0]);
+      const r = lw * 10, x = Math.min(Math.max(top[0], r + 2), c.width - r - 2), y = Math.max(top[1] - r - lw * 3, r + 2);
+      g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fillStyle = COLOR[m.label]; g.fill();
+      g.lineWidth = lw * 2; g.strokeStyle = '#000'; g.stroke();
+      g.fillStyle = '#0d1412'; g.font = `700 ${Math.round(r * 1.25)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(String(NUM[m.id]), x, y + r * .06);
+    }
+  }
+}
+
+function show(r){
+  result = r; selected = null;
+  for (const mod of ['EO','IR']) {
+    const s = r.summary[mod], el = $('s'+mod); el.innerHTML = '';
+    if (!s) continue;
+    const k = mod === 'EO' ? 'crack' : 'hotspot';
+    el.innerHTML = `<span class="chip">${s.panels} 片模組</span><span class="chip"><span class="dot" style="background:${COLOR[k]}"></span>${ZH[k]} ${s[k]}</span>`;
+  }
+  const an = r.modules.filter(m => m.label !== 'solar_panel'), tb = $('rows'); tb.innerHTML = '';
+  NUM = {}; an.forEach((m, i) => NUM[m.id] = i + 1);
+  if (!an.length) tb.innerHTML = '<tr><td colspan="7" class="muted">沒有偵測到異常</td></tr>';
+  for (const m of an) {
+    const tr = document.createElement('tr'); tr.dataset.id = m.id;
+    tr.innerHTML = `<td><span class="num" style="background:${COLOR[m.label]}">${NUM[m.id]}</span></td><td>${m.id}</td><td><span class="tag" style="background:${COLOR[m.label]}">${ZH[m.label]}</span></td>
+      <td>${m.p_anomaly ?? '—'}${m.edge_p_anomaly !== undefined ? ` <span class="muted">(加速器 ${m.edge_p_anomaly})</span>` : ''}</td>
+      <td>${m.cause_text || ''}</td><td>${m.reason || ''}</td><td>${m.linked_module || ''}</td>`;
+    tr.onclick = () => { selected = m.id; [...tb.children].forEach(x => x.classList.remove('sel')); tr.classList.add('sel'); draw(); };
+    tb.appendChild(tr);
+  }
+  draw();
+}
+
+async function inspect(fetcher, srcs){
+  $('status').textContent = '檢測中…'; $('status').className = 'muted';
+  for (const b of document.querySelectorAll('#paneA .go')) b.disabled = true;
+  result = null; BUSY = true; selected = null;           // never leave the previous frame's numbers on screen
+  $('sEO').innerHTML = $('sIR').innerHTML = '';
+  $('rows').innerHTML = '<tr><td colspan="7" class="muted">檢測中…</td></tr>';
+  try {
+    [imgs.EO, imgs.IR] = await Promise.all([loadImage(srcs.EO), loadImage(srcs.IR)]); draw();
+    const resp = await fetcher(); const r = await resp.json();
+    if (!resp.ok || r.error) throw new Error(r.error || resp.statusText);
+    BUSY = false; show(r); $('status').textContent = '完成';
+  } catch (err) { BUSY = false; draw(); $('rows').innerHTML = ''; $('status').textContent = '失敗：' + err.message; $('status').className = 'err'; }
+  for (const b of document.querySelectorAll('#paneA .go')) b.disabled = false;
+}
+
+$('runExample').onclick = () => runSelected();
+
+// ---- two modes: the final competition submission vs. live inference on uploaded photos
+let ALL = [], COMP = null, INFO = {mock: true};
+function fillExamples(){
+  const comp = $('mode').value === 'comp', C = (COMP && COMP.counts) || {}, f = $('filt').value, keep = $('example').value;
+  const ok = n => { const k = C[n] || [0, 0];
+    return !comp || f === 'all' || (f === 'any' ? k[0] + k[1] > 0 : f === 'crack' ? k[0] > 0 : k[1] > 0); };
+  const label = n => { if (!comp) return n; const k = C[n] || [0, 0];
+    return k[0] + k[1] ? `${n}　${k[0] ? '裂紋 ' + k[0] : ''}${k[0] && k[1] ? '・' : ''}${k[1] ? '熱斑 ' + k[1] : ''}` : `${n}　無異常`; };
+  const names = ALL.filter(ok);
+  $('example').innerHTML = names.map(n => `<option value="${n}">${label(n)}</option>`).join('') || '<option value="">（沒有影格）</option>';
+  if (names.includes(keep)) $('example').value = keep;
+}
+function setMode(){
+  const comp = $('mode').value === 'comp';
+  document.querySelectorAll('.liveonly').forEach(e => e.classList.toggle('hide', comp));
+  document.querySelectorAll('.componly').forEach(e => e.classList.toggle('hide', !comp));
+  $('filtWrap').classList.toggle('hide', !comp);
+  fillExamples();
+}
+function runSelected(){ const n = $('example').value; if (!n) return;
+  const url = $('mode').value === 'comp' ? '/competition/frame' : '/inspect_example';
+  return inspect(() => fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name:n})}),
+                 {EO:`/image/EO/${n}`, IR:`/image/IR/${n}`}); }
+$('mode').onchange = setMode; $('filt').onchange = fillExamples; $('example').onchange = runSelected;
+$('onlyAnom').onchange = draw;
+$('runUpload').onclick = () => { const eo = $('eo').files[0], ir = $('ir').files[0]; if (!eo && !ir) { $('status').textContent = '請先選擇影像'; return; }
+  const stem = f => f.name.replace(/\.[^.]+$/, '').replace(/[_-]?(EO|IR)$/i, '');
+  if (eo && ir && stem(eo) !== stem(ir) &&
+      !confirm(`EO（${eo.name}）和 IR（${ir.name}）看起來不是同一組照片。\n系統會把兩張當成同一個場景，紅外線熱斑對應到的可見光模組會是錯的。\n仍要檢測嗎？`)) return;
+  const fd = new FormData(); if (eo) fd.append('eo', eo); if (ir) fd.append('ir', ir); fd.append('frame', (eo || ir).name.replace(/\.[^.]+$/, ''));
+  inspect(() => fetch('/inspect', {method:'POST', body:fd}), {EO: eo && URL.createObjectURL(eo), IR: ir && URL.createObjectURL(ir)}); };
+
+Promise.all([fetch('/examples').then(r => r.json()), fetch('/competition/overview').then(r => r.json()).catch(e => ({error: e.message})),
+             fetch('/info').then(r => r.json()).catch(() => ({mock: true}))])
+  .then(async ([d, c, i]) => {
+    ALL = d.names; COMP = c; INFO = i;
+    if (!INFO.final) {                          // no competition file in this copy: only the live mode
+      $('mode').value = 'live'; $('mode').querySelector('[value=comp]').remove();
+      if (INFO.mock) $('liveOpt').textContent = '介面示範（簡單影像規則，不是模型結果）';
+    } else if (INFO.mock) { $('liveOpt').disabled = true; $('liveOpt').textContent = '即時檢測（這台電腦沒有模型，要在伺服器上開）'; }
+    const q = new URLSearchParams(location.search), fr = q.get('frame');
+    if (fr) $('filt').value = 'all';
+    setMode();
+    if (fr && ALL.includes(fr)) {               // opened from the report: show that frame and select that module
+      $('example').value = fr; await runSelected();
+      const id = q.get('mod') && q.get('i') !== null ? `${q.get('mod')}-${q.get('i')}` : null;
+      const tr = id && [...$('rows').children].find(x => x.dataset.id === id);
+      if (tr) { tr.click(); tr.scrollIntoView({block:'center'}); }
+    }
+  });
+
+// ---- hardware accelerator: the RouteVision HLS Agent behind the MCP tools accelerate_kernel / accelerator_status
+let ACC = null;
+async function accRun(mode){
+  $('accCached').disabled = $('accLive').disabled = true; $('accMsg').className = 'muted';
+  $('accMsg').textContent = mode === 'live' ? '啟動中…' : '讀取中…'; $('accSum').innerHTML = '';
+  try {
+    const resp = await fetch('/accel/run', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({kernel:'edgecls', mode})});
+    const txt = await resp.text(); let r;
+    try { r = JSON.parse(txt); } catch (e) { throw new Error(`伺服器回了 HTTP ${resp.status} 的網頁而不是資料：system/server.py 可能是改版前開的，請重新啟動它`); }
+    if (!resp.ok || r.error) throw new Error(r.error || resp.statusText);
+    ACC = r; $('accMsg').innerHTML = `${mode === 'live' ? '已開始真實執行' : '快取紀錄'}：<code>${r.session}</code>　<a href="${r.url}" target="_blank" style="color:var(--accent)">在新分頁開啟</a>`;
+    $('accFrame').src = r.url + '&embed=1' + (mode === 'cached' ? '&replay=1' : ''); $('accFrame').classList.remove('hide');
+    accPoll();
+  } catch (err) { $('accMsg').textContent = '失敗：' + err.message; $('accMsg').className = 'err'; }
+  $('accCached').disabled = $('accLive').disabled = false;
+}
+async function accPoll(){
+  if (!ACC) return;
+  const sid = ACC.session;
+  try {
+    const s = await (await fetch('/accel/status/' + sid)).json();
+    if (!ACC || ACC.session !== sid) return;
+    const f = s.result, fmt = v => v == null ? '–' : Number(v).toLocaleString();
+    $('accSum').innerHTML = s.error ? `<span class="err">${s.error}</span>` : f
+      ? `<table><thead><tr><th>延遲（cycles）</th><th>不加 pragma</th><th>加速</th><th>cell 數</th><th>真實繞線確認</th><th>真實繞線</th></tr></thead>
+         <tbody><tr><td><b>${fmt(f.latency)}</b></td><td>${fmt(f.base)}</td><td>${f.speedup ? f.speedup + ' 倍' : '–'}</td><td>${fmt(f.cells)}</td>
+         <td>${f.routable ? '✓ 可繞（熱點 ' + f.true_hot + ' / 上限 4）' : '✗ 不可繞'}</td><td>${f.routes} 次</td></tr></tbody></table>
+         <div class="muted" style="margin-top:4px">${s.workflow || ''}</div>`
+      : `<span class="muted">執行中：已完成 ${s.steps || 0} 步${s.last_step ? '，最新：' + s.last_step.tool : ''}（每 10 秒更新）</span>`;
+    if (!f && !s.error) setTimeout(accPoll, 10000);
+  } catch (err) { setTimeout(accPoll, 10000); }
+}
+$('accCached').onclick = () => accRun('cached');
+$('accLive').onclick = () => { if (confirm('真的跑會在 EDA 伺服器上執行完整流程（約 30–120 分鐘），確定嗎？')) accRun('live'); };
+</script>
+</body>
+</html>

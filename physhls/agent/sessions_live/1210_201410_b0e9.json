@@ -1,0 +1,3774 @@
+{
+ "session": "1210_201410_b0e9",
+ "mode": "live",
+ "kernel": "edgecls",
+ "level": "rv_trace",
+ "level_text": "HLS 報告 + RouteVision 壅塞預測 + 熱點溯源（熱點對應到哪幾行 C 程式、哪個迴圈或陣列）",
+ "objective": "min_latency",
+ "objective_text": "目標：在「真實繞線可行」（沒有 overflow，且 8×8 共 64 個區塊中熱點不超過 4 個）的前提下，延遲（cycles）越低越好。",
+ "agent": "claude-code/haiku/medium/grpB",
+ "tag": "rep1",
+ "fake": false,
+ "max_evaluations": 12,
+ "started": "2026-12-10 20:14:11",
+ "designs": {
+  "d1": {
+   "key": "edgecls_da39a3ee5e_u70",
+   "run": "~/rv_final/work/live_runs/edgecls_da39a3ee5e_u70",
+   "directives": [],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 256091,
+   "pred": {
+    "hot": 1,
+    "max": 0.604,
+    "patches": [
+     [
+      0.07,
+      0.141,
+      0.149,
+      0.117,
+      0.142,
+      0.307,
+      0.333,
+      0.245
+     ],
+     [
+      0.276,
+      0.408,
+      0.449,
+      0.439,
+      0.373,
+      0.449,
+      0.501,
+      0.367
+     ],
+     [
+      0.349,
+      0.423,
+      0.467,
+      0.432,
+      0.395,
+      0.449,
+      0.456,
+      0.294
+     ],
+     [
+      0.302,
+      0.467,
+      0.47,
+      0.421,
+      0.401,
+      0.604,
+      0.557,
+      0.417
+     ],
+     [
+      0.349,
+      0.43,
+      0.527,
+      0.492,
+      0.495,
+      0.452,
+      0.532,
+      0.434
+     ],
+     [
+      0.31,
+      0.448,
+      0.486,
+      0.502,
+      0.503,
+      0.427,
+      0.459,
+      0.383
+     ],
+     [
+      0.331,
+      0.421,
+      0.434,
+      0.431,
+      0.426,
+      0.413,
+      0.415,
+      0.188
+     ],
+     [
+      0.081,
+      0.185,
+      0.261,
+      0.287,
+      0.349,
+      0.247,
+      0.293,
+      0.023
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d2": {
+   "key": "edgecls_4a20eb3d33_u70",
+   "run": "~/rv_final/work/live_runs/edgecls_4a20eb3d33_u70",
+   "directives": [
+    "set_directive_pipeline edgecls/conv1_col",
+    "set_directive_unroll edgecls/pool1",
+    "set_directive_unroll edgecls/conv1_k",
+    "set_directive_array_partition -type complete -dim 2 edgecls W1",
+    "set_directive_array_partition -type complete edgecls B1",
+    "set_directive_pipeline edgecls/conv2_col",
+    "set_directive_unroll edgecls/pool2",
+    "set_directive_unroll edgecls/conv2_k",
+    "set_directive_array_partition -type complete -dim 3 edgecls W2",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 7827,
+   "pred": {
+    "hot": 15,
+    "max": 0.668,
+    "patches": [
+     [
+      0.199,
+      0.443,
+      0.456,
+      0.543,
+      0.406,
+      0.273,
+      0.358,
+      0.266
+     ],
+     [
+      0.117,
+      0.482,
+      0.545,
+      0.534,
+      0.419,
+      0.329,
+      0.396,
+      0.33
+     ],
+     [
+      0.388,
+      0.587,
+      0.636,
+      0.622,
+      0.524,
+      0.517,
+      0.511,
+      0.42
+     ],
+     [
+      0.47,
+      0.622,
+      0.645,
+      0.613,
+      0.612,
+      0.575,
+      0.556,
+      0.42
+     ],
+     [
+      0.52,
+      0.626,
+      0.655,
+      0.668,
+      0.653,
+      0.667,
+      0.519,
+      0.465
+     ],
+     [
+      0.399,
+      0.638,
+      0.662,
+      0.606,
+      0.597,
+      0.634,
+      0.546,
+      0.453
+     ],
+     [
+      0.231,
+      0.558,
+      0.54,
+      0.536,
+      0.582,
+      0.581,
+      0.534,
+      0.341
+     ],
+     [
+      0.027,
+      0.2,
+      0.425,
+      0.5,
+      0.414,
+      0.418,
+      0.197,
+      0.047
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d3": {
+   "key": "edgecls_4a20eb3d33_u55",
+   "run": "~/rv_final/work/live_runs/edgecls_4a20eb3d33_u55",
+   "directives": [
+    "set_directive_pipeline edgecls/conv1_col",
+    "set_directive_unroll edgecls/pool1",
+    "set_directive_unroll edgecls/conv1_k",
+    "set_directive_array_partition -type complete -dim 2 edgecls W1",
+    "set_directive_array_partition -type complete edgecls B1",
+    "set_directive_pipeline edgecls/conv2_col",
+    "set_directive_unroll edgecls/pool2",
+    "set_directive_unroll edgecls/conv2_k",
+    "set_directive_array_partition -type complete -dim 3 edgecls W2",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 7827,
+   "pred": {
+    "hot": 1,
+    "max": 0.607,
+    "patches": [
+     [
+      0.031,
+      0.285,
+      0.399,
+      0.436,
+      0.354,
+      0.326,
+      0.358,
+      0.124
+     ],
+     [
+      0.239,
+      0.483,
+      0.55,
+      0.564,
+      0.458,
+      0.463,
+      0.418,
+      0.118
+     ],
+     [
+      0.388,
+      0.554,
+      0.532,
+      0.533,
+      0.517,
+      0.493,
+      0.411,
+      0.073
+     ],
+     [
+      0.405,
+      0.563,
+      0.564,
+      0.597,
+      0.607,
+      0.508,
+      0.418,
+      0.365
+     ],
+     [
+      0.409,
+      0.594,
+      0.518,
+      0.561,
+      0.585,
+      0.516,
+      0.421,
+      0.357
+     ],
+     [
+      0.344,
+      0.547,
+      0.517,
+      0.491,
+      0.576,
+      0.502,
+      0.49,
+      0.41
+     ],
+     [
+      0.073,
+      0.343,
+      0.456,
+      0.487,
+      0.491,
+      0.494,
+      0.442,
+      0.4
+     ],
+     [
+      0.027,
+      0.277,
+      0.412,
+      0.372,
+      0.258,
+      0.199,
+      0.196,
+      0.175
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 0,
+    "overflow": 0,
+    "max": 0.586,
+    "patches": [
+     [
+      0.002,
+      0.296,
+      0.407,
+      0.451,
+      0.333,
+      0.268,
+      0.301,
+      0.09
+     ],
+     [
+      0.233,
+      0.466,
+      0.553,
+      0.577,
+      0.427,
+      0.425,
+      0.396,
+      0.084
+     ],
+     [
+      0.418,
+      0.548,
+      0.538,
+      0.503,
+      0.46,
+      0.434,
+      0.401,
+      0.045
+     ],
+     [
+      0.414,
+      0.558,
+      0.571,
+      0.516,
+      0.477,
+      0.482,
+      0.469,
+      0.323
+     ],
+     [
+      0.443,
+      0.586,
+      0.511,
+      0.548,
+      0.48,
+      0.435,
+      0.384,
+      0.343
+     ],
+     [
+      0.349,
+      0.528,
+      0.505,
+      0.477,
+      0.531,
+      0.451,
+      0.428,
+      0.328
+     ],
+     [
+      0.058,
+      0.287,
+      0.428,
+      0.484,
+      0.42,
+      0.422,
+      0.408,
+      0.345
+     ],
+     [
+      0.0,
+      0.261,
+      0.411,
+      0.358,
+      0.202,
+      0.167,
+      0.17,
+      0.147
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d4": {
+   "key": "edgecls_057bd12216_u55",
+   "run": "~/rv_final/work/live_runs/edgecls_057bd12216_u55",
+   "directives": [
+    "set_directive_pipeline edgecls/conv1_col",
+    "set_directive_unroll edgecls/pool1",
+    "set_directive_unroll edgecls/conv1_k",
+    "set_directive_array_partition -type complete -dim 2 edgecls W1",
+    "set_directive_array_partition -type complete edgecls B1",
+    "set_directive_pipeline edgecls/conv2_col",
+    "set_directive_unroll edgecls/pool2",
+    "set_directive_unroll edgecls/conv2_k",
+    "set_directive_array_partition -type complete -dim 3 edgecls W2",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+    "set_directive_pipeline edgecls/fc_row",
+    "set_directive_unroll edgecls/fc_col",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+    "set_directive_array_partition -type complete -dim 3 edgecls f2"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 4692,
+   "pred": {
+    "hot": 3,
+    "max": 0.615,
+    "patches": [
+     [
+      0.037,
+      0.332,
+      0.37,
+      0.441,
+      0.284,
+      0.229,
+      0.19,
+      0.146
+     ],
+     [
+      0.253,
+      0.509,
+      0.556,
+      0.581,
+      0.45,
+      0.42,
+      0.301,
+      0.386
+     ],
+     [
+      0.395,
+      0.582,
+      0.603,
+      0.551,
+      0.498,
+      0.508,
+      0.399,
+      0.333
+     ],
+     [
+      0.418,
+      0.577,
+      0.615,
+      0.602,
+      0.556,
+      0.528,
+      0.44,
+      0.236
+     ],
+     [
+      0.418,
+      0.597,
+      0.559,
+      0.554,
+      0.552,
+      0.487,
+      0.366,
+      0.372
+     ],
+     [
+      0.359,
+      0.542,
+      0.466,
+      0.49,
+      0.497,
+      0.449,
+      0.394,
+      0.313
+     ],
+     [
+      0.203,
+      0.372,
+      0.436,
+      0.472,
+      0.408,
+      0.404,
+      0.435,
+      0.372
+     ],
+     [
+      0.026,
+      0.127,
+      0.35,
+      0.378,
+      0.144,
+      0.218,
+      0.274,
+      0.162
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d5": {
+   "key": "edgecls_3df8d96d31_u55",
+   "run": "~/rv_final/work/live_runs/edgecls_3df8d96d31_u55",
+   "directives": [
+    "set_directive_pipeline edgecls/conv1_col",
+    "set_directive_unroll edgecls/pool1",
+    "set_directive_unroll edgecls/conv1_k",
+    "set_directive_array_partition -type complete -dim 2 edgecls W1",
+    "set_directive_array_partition -type complete edgecls B1",
+    "set_directive_pipeline edgecls/conv2_col",
+    "set_directive_unroll edgecls/pool2",
+    "set_directive_unroll edgecls/conv2_k",
+    "set_directive_array_partition -type complete -dim 3 edgecls W2",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+    "set_directive_pipeline edgecls/fc_row",
+    "set_directive_unroll edgecls/fc_col",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+    "set_directive_array_partition -type complete -dim 3 edgecls f2",
+    "set_directive_array_partition -type cyclic -factor 8 edgecls img"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 913,
+   "pred": {
+    "hot": 3,
+    "max": 0.619,
+    "patches": [
+     [
+      0.093,
+      0.356,
+      0.44,
+      0.424,
+      0.273,
+      0.32,
+      0.089,
+      0.025
+     ],
+     [
+      0.194,
+      0.489,
+      0.536,
+      0.494,
+      0.461,
+      0.421,
+      0.255,
+      0.28
+     ],
+     [
+      0.275,
+      0.461,
+      0.541,
+      0.553,
+      0.488,
+      0.434,
+      0.441,
+      0.312
+     ],
+     [
+      0.506,
+      0.446,
+      0.543,
+      0.601,
+      0.527,
+      0.512,
+      0.506,
+      0.39
+     ],
+     [
+      0.499,
+      0.523,
+      0.54,
+      0.619,
+      0.609,
+      0.59,
+      0.457,
+      0.408
+     ],
+     [
+      0.386,
+      0.467,
+      0.47,
+      0.551,
+      0.537,
+      0.564,
+      0.446,
+      0.362
+     ],
+     [
+      0.08,
+      0.423,
+      0.497,
+      0.519,
+      0.523,
+      0.484,
+      0.429,
+      0.09
+     ],
+     [
+      0.027,
+      0.226,
+      0.363,
+      0.427,
+      0.463,
+      0.363,
+      0.238,
+      0.026
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 0,
+    "overflow": 0,
+    "max": 0.579,
+    "patches": [
+     [
+      0.065,
+      0.359,
+      0.428,
+      0.483,
+      0.273,
+      0.335,
+      0.061,
+      0.0
+     ],
+     [
+      0.175,
+      0.483,
+      0.532,
+      0.504,
+      0.451,
+      0.419,
+      0.213,
+      0.255
+     ],
+     [
+      0.289,
+      0.49,
+      0.546,
+      0.561,
+      0.45,
+      0.415,
+      0.399,
+      0.317
+     ],
+     [
+      0.515,
+      0.395,
+      0.548,
+      0.548,
+      0.472,
+      0.479,
+      0.473,
+      0.366
+     ],
+     [
+      0.48,
+      0.482,
+      0.556,
+      0.579,
+      0.564,
+      0.506,
+      0.404,
+      0.38
+     ],
+     [
+      0.33,
+      0.367,
+      0.467,
+      0.509,
+      0.497,
+      0.486,
+      0.411,
+      0.426
+     ],
+     [
+      0.045,
+      0.486,
+      0.527,
+      0.469,
+      0.52,
+      0.421,
+      0.404,
+      0.057
+     ],
+     [
+      0.0,
+      0.247,
+      0.381,
+      0.395,
+      0.506,
+      0.356,
+      0.206,
+      0.0
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d6": {
+   "key": "edgecls_eca45817c8_u55",
+   "run": "~/rv_final/work/live_runs/edgecls_eca45817c8_u55",
+   "directives": [
+    "set_directive_pipeline edgecls/conv1_col",
+    "set_directive_unroll -factor 3 edgecls/conv1_col",
+    "set_directive_unroll edgecls/pool1",
+    "set_directive_unroll edgecls/conv1_k",
+    "set_directive_array_partition -type complete -dim 2 edgecls W1",
+    "set_directive_array_partition -type complete edgecls B1",
+    "set_directive_pipeline edgecls/conv2_col",
+    "set_directive_unroll edgecls/pool2",
+    "set_directive_unroll edgecls/conv2_k",
+    "set_directive_array_partition -type complete -dim 3 edgecls W2",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+    "set_directive_pipeline edgecls/fc_row",
+    "set_directive_unroll edgecls/fc_col",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+    "set_directive_array_partition -type complete -dim 3 edgecls f2",
+    "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 554,
+   "pred": {
+    "hot": 5,
+    "max": 0.683,
+    "patches": [
+     [
+      0.083,
+      0.254,
+      0.336,
+      0.454,
+      0.442,
+      0.369,
+      0.197,
+      0.026
+     ],
+     [
+      0.275,
+      0.338,
+      0.522,
+      0.636,
+      0.547,
+      0.475,
+      0.355,
+      0.101
+     ],
+     [
+      0.375,
+      0.357,
+      0.549,
+      0.68,
+      0.55,
+      0.502,
+      0.456,
+      0.341
+     ],
+     [
+      0.38,
+      0.474,
+      0.57,
+      0.683,
+      0.563,
+      0.512,
+      0.502,
+      0.408
+     ],
+     [
+      0.467,
+      0.486,
+      0.499,
+      0.631,
+      0.574,
+      0.525,
+      0.536,
+      0.365
+     ],
+     [
+      0.369,
+      0.485,
+      0.486,
+      0.62,
+      0.497,
+      0.538,
+      0.472,
+      0.075
+     ],
+     [
+      0.188,
+      0.463,
+      0.505,
+      0.587,
+      0.43,
+      0.492,
+      0.455,
+      0.07
+     ],
+     [
+      0.067,
+      0.296,
+      0.437,
+      0.529,
+      0.376,
+      0.366,
+      0.379,
+      0.112
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 6,
+    "overflow": 0,
+    "max": 0.658,
+    "patches": [
+     [
+      0.092,
+      0.262,
+      0.408,
+      0.614,
+      0.553,
+      0.393,
+      0.213,
+      0.0
+     ],
+     [
+      0.253,
+      0.299,
+      0.556,
+      0.634,
+      0.622,
+      0.47,
+      0.384,
+      0.085
+     ],
+     [
+      0.414,
+      0.35,
+      0.561,
+      0.626,
+      0.536,
+      0.422,
+      0.445,
+      0.315
+     ],
+     [
+      0.364,
+      0.42,
+      0.552,
+      0.658,
+      0.542,
+      0.483,
+      0.475,
+      0.419
+     ],
+     [
+      0.472,
+      0.455,
+      0.498,
+      0.587,
+      0.54,
+      0.479,
+      0.456,
+      0.345
+     ],
+     [
+      0.36,
+      0.543,
+      0.499,
+      0.571,
+      0.523,
+      0.516,
+      0.344,
+      0.045
+     ],
+     [
+      0.194,
+      0.483,
+      0.486,
+      0.551,
+      0.46,
+      0.5,
+      0.396,
+      0.049
+     ],
+     [
+      0.088,
+      0.342,
+      0.502,
+      0.647,
+      0.427,
+      0.384,
+      0.387,
+      0.087
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d7": {
+   "key": "edgecls_a33e797108_u55",
+   "run": "~/rv_final/work/live_runs/edgecls_a33e797108_u55",
+   "directives": [
+    "set_directive_pipeline edgecls/conv1_col",
+    "set_directive_unroll -factor 3 edgecls/conv1_col",
+    "set_directive_unroll edgecls/pool1",
+    "set_directive_unroll edgecls/conv1_k",
+    "set_directive_array_partition -type complete -dim 2 edgecls W1",
+    "set_directive_array_partition -type complete edgecls B1",
+    "set_directive_pipeline edgecls/conv2_col",
+    "set_directive_unroll edgecls/pool2",
+    "set_directive_unroll edgecls/conv2_k",
+    "set_directive_array_partition -type complete -dim 3 edgecls W2",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+    "set_directive_pipeline edgecls/fc_row",
+    "set_directive_unroll edgecls/fc_col",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+    "set_directive_array_partition -type complete -dim 3 edgecls f2",
+    "set_directive_array_partition -type cyclic -factor 8 edgecls img"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 733,
+   "pred": {
+    "hot": 0,
+    "max": 0.583,
+    "patches": [
+     [
+      0.029,
+      0.248,
+      0.343,
+      0.386,
+      0.411,
+      0.359,
+      0.215,
+      0.029
+     ],
+     [
+      0.163,
+      0.437,
+      0.496,
+      0.497,
+      0.479,
+      0.497,
+      0.269,
+      0.144
+     ],
+     [
+      0.303,
+      0.523,
+      0.57,
+      0.573,
+      0.493,
+      0.533,
+      0.448,
+      0.37
+     ],
+     [
+      0.333,
+      0.543,
+      0.583,
+      0.572,
+      0.552,
+      0.548,
+      0.465,
+      0.363
+     ],
+     [
+      0.346,
+      0.53,
+      0.551,
+      0.515,
+      0.527,
+      0.477,
+      0.46,
+      0.387
+     ],
+     [
+      0.124,
+      0.415,
+      0.504,
+      0.496,
+      0.485,
+      0.421,
+      0.408,
+      0.169
+     ],
+     [
+      0.256,
+      0.438,
+      0.47,
+      0.566,
+      0.566,
+      0.44,
+      0.41,
+      0.106
+     ],
+     [
+      0.126,
+      0.402,
+      0.401,
+      0.572,
+      0.503,
+      0.431,
+      0.36,
+      0.079
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 9,
+    "overflow": 0,
+    "max": 0.757,
+    "patches": [
+     [
+      0.0,
+      0.325,
+      0.309,
+      0.392,
+      0.459,
+      0.394,
+      0.191,
+      0.001
+     ],
+     [
+      0.136,
+      0.487,
+      0.535,
+      0.508,
+      0.524,
+      0.511,
+      0.223,
+      0.154
+     ],
+     [
+      0.315,
+      0.616,
+      0.659,
+      0.565,
+      0.544,
+      0.553,
+      0.423,
+      0.352
+     ],
+     [
+      0.337,
+      0.591,
+      0.667,
+      0.538,
+      0.564,
+      0.564,
+      0.475,
+      0.319
+     ],
+     [
+      0.345,
+      0.658,
+      0.681,
+      0.554,
+      0.543,
+      0.527,
+      0.44,
+      0.384
+     ],
+     [
+      0.09,
+      0.424,
+      0.549,
+      0.529,
+      0.57,
+      0.475,
+      0.426,
+      0.121
+     ],
+     [
+      0.223,
+      0.422,
+      0.54,
+      0.626,
+      0.657,
+      0.498,
+      0.403,
+      0.088
+     ],
+     [
+      0.112,
+      0.429,
+      0.458,
+      0.757,
+      0.658,
+      0.491,
+      0.353,
+      0.061
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d8": {
+   "key": "edgecls_86cf2e1623_u55",
+   "run": "~/rv_final/work/live_runs/edgecls_86cf2e1623_u55",
+   "directives": [
+    "set_directive_pipeline edgecls/conv1_col",
+    "set_directive_unroll -factor 2 edgecls/conv1_col",
+    "set_directive_unroll edgecls/pool1",
+    "set_directive_unroll edgecls/conv1_k",
+    "set_directive_array_partition -type complete -dim 2 edgecls W1",
+    "set_directive_array_partition -type complete edgecls B1",
+    "set_directive_pipeline edgecls/conv2_col",
+    "set_directive_unroll edgecls/pool2",
+    "set_directive_unroll edgecls/conv2_k",
+    "set_directive_array_partition -type complete -dim 3 edgecls W2",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+    "set_directive_pipeline edgecls/fc_row",
+    "set_directive_unroll edgecls/fc_col",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+    "set_directive_array_partition -type complete -dim 3 edgecls f2",
+    "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 1453,
+   "pred": {
+    "hot": 6,
+    "max": 0.656,
+    "patches": [
+     [
+      0.025,
+      0.212,
+      0.359,
+      0.276,
+      0.246,
+      0.329,
+      0.343,
+      0.193
+     ],
+     [
+      0.11,
+      0.341,
+      0.417,
+      0.452,
+      0.447,
+      0.487,
+      0.514,
+      0.386
+     ],
+     [
+      0.366,
+      0.531,
+      0.546,
+      0.567,
+      0.494,
+      0.543,
+      0.52,
+      0.43
+     ],
+     [
+      0.53,
+      0.648,
+      0.646,
+      0.656,
+      0.596,
+      0.549,
+      0.494,
+      0.463
+     ],
+     [
+      0.428,
+      0.603,
+      0.571,
+      0.606,
+      0.581,
+      0.548,
+      0.477,
+      0.377
+     ],
+     [
+      0.377,
+      0.562,
+      0.552,
+      0.595,
+      0.601,
+      0.545,
+      0.506,
+      0.33
+     ],
+     [
+      0.13,
+      0.474,
+      0.528,
+      0.593,
+      0.576,
+      0.569,
+      0.37,
+      0.16
+     ],
+     [
+      0.027,
+      0.293,
+      0.445,
+      0.476,
+      0.449,
+      0.437,
+      0.11,
+      0.031
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   }
+  },
+  "d9": {
+   "key": "edgecls_d84cf900fd_u55",
+   "run": "~/rv_final/work/live_runs/edgecls_d84cf900fd_u55",
+   "directives": [
+    "set_directive_pipeline edgecls/conv1_col",
+    "set_directive_unroll -factor 3 edgecls/conv1_col",
+    "set_directive_unroll edgecls/pool1",
+    "set_directive_unroll edgecls/conv1_k",
+    "set_directive_array_partition -type complete -dim 2 edgecls W1",
+    "set_directive_array_partition -type complete edgecls B1",
+    "set_directive_pipeline edgecls/conv2_col",
+    "set_directive_unroll edgecls/pool2",
+    "set_directive_unroll edgecls/conv2_k",
+    "set_directive_array_partition -type complete -dim 3 edgecls W2",
+    "set_directive_array_partition -type cyclic -factor 2 -dim 3 edgecls f1",
+    "set_directive_pipeline edgecls/fc_row",
+    "set_directive_unroll edgecls/fc_col",
+    "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+    "set_directive_array_partition -type complete -dim 3 edgecls f2",
+    "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 697,
+   "pred": {
+    "hot": 7,
+    "max": 0.679,
+    "patches": [
+     [
+      0.066,
+      0.141,
+      0.068,
+      0.4,
+      0.496,
+      0.455,
+      0.318,
+      0.098
+     ],
+     [
+      0.381,
+      0.496,
+      0.262,
+      0.463,
+      0.596,
+      0.548,
+      0.451,
+      0.349
+     ],
+     [
+      0.44,
+      0.555,
+      0.39,
+      0.539,
+      0.59,
+      0.423,
+      0.447,
+      0.35
+     ],
+     [
+      0.453,
+      0.576,
+      0.484,
+      0.621,
+      0.65,
+      0.5,
+      0.454,
+      0.449
+     ],
+     [
+      0.47,
+      0.596,
+      0.514,
+      0.656,
+      0.669,
+      0.561,
+      0.41,
+      0.412
+     ],
+     [
+      0.456,
+      0.592,
+      0.485,
+      0.665,
+      0.679,
+      0.545,
+      0.311,
+      0.267
+     ],
+     [
+      0.21,
+      0.381,
+      0.424,
+      0.597,
+      0.646,
+      0.464,
+      0.353,
+      0.194
+     ],
+     [
+      0.038,
+      0.211,
+      0.346,
+      0.522,
+      0.495,
+      0.341,
+      0.237,
+      0.043
+     ]
+    ],
+    "model": "all-kernel ensemble of 3 (kernel never seen)"
+   },
+   "true": {
+    "hot": 12,
+    "overflow": 0,
+    "max": 0.772,
+    "patches": [
+     [
+      0.046,
+      0.154,
+      0.044,
+      0.438,
+      0.64,
+      0.486,
+      0.354,
+      0.119
+     ],
+     [
+      0.493,
+      0.685,
+      0.321,
+      0.455,
+      0.638,
+      0.534,
+      0.421,
+      0.383
+     ],
+     [
+      0.547,
+      0.642,
+      0.432,
+      0.502,
+      0.576,
+      0.422,
+      0.488,
+      0.356
+     ],
+     [
+      0.543,
+      0.698,
+      0.512,
+      0.59,
+      0.512,
+      0.431,
+      0.459,
+      0.47
+     ],
+     [
+      0.601,
+      0.772,
+      0.561,
+      0.614,
+      0.547,
+      0.492,
+      0.411,
+      0.44
+     ],
+     [
+      0.565,
+      0.76,
+      0.51,
+      0.668,
+      0.584,
+      0.458,
+      0.303,
+      0.302
+     ],
+     [
+      0.238,
+      0.469,
+      0.47,
+      0.635,
+      0.586,
+      0.396,
+      0.308,
+      0.183
+     ],
+     [
+      0.011,
+      0.248,
+      0.365,
+      0.679,
+      0.595,
+      0.408,
+      0.227,
+      0.049
+     ]
+    ],
+    "routable": false
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "time": "20:14:23",
+   "tool": "evaluate",
+   "args": {
+    "directives": [],
+    "util": 0.7
+   },
+   "rationale": "先跑空 directive 基準線，取得未優化的延遲、各迴圈 II、資源與熱點溯源，作為之後比較的起點。",
+   "result": {
+    "design": "d1",
+    "directives": [
+     "（無：Vitis 預設）"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 256091,
+     "interval": 256092,
+     "DSP": 3,
+     "FF": 630,
+     "LUT": 1487,
+     "BRAM": 4
+    },
+    "loops": [
+     {
+      "loop": "conv1_oc",
+      "trip": 4,
+      "latency": 122168
+     },
+     {
+      "loop": "conv1_row",
+      "trip": 15,
+      "latency": 30540
+     },
+     {
+      "loop": "conv1_col",
+      "trip": 9,
+      "latency": 2034
+     },
+     {
+      "loop": "pool1",
+      "trip": 4,
+      "latency": 224
+     },
+     {
+      "loop": "conv1_k",
+      "trip": 9,
+      "latency": 54
+     },
+     {
+      "loop": "conv2_oc",
+      "trip": 8,
+      "latency": 130584
+     },
+     {
+      "loop": "conv2_row",
+      "trip": 6,
+      "latency": 16320
+     },
+     {
+      "loop": "conv2_col",
+      "trip": 3,
+      "latency": 2718
+     },
+     {
+      "loop": "pool2",
+      "trip": 4,
+      "latency": 904
+     },
+     {
+      "loop": "conv2_ic",
+      "trip": 4,
+      "latency": 224
+     },
+     {
+      "loop": "conv2_k",
+      "trip": 9,
+      "latency": 54
+     },
+     {
+      "loop": "fc_out",
+      "trip": 4,
+      "latency": 3336
+     }
+    ],
+    "cells": 22193,
+    "area_um2": 50359.0,
+    "evaluations_left": 11,
+    "routevision": {
+     "predicted_hot_patches": 1,
+     "patches_near_threshold_0.5_0.6": 6,
+     "max_patch_util": 0.604,
+     "util_map_8x8": "0.07 0.14 0.15 0.12 0.14 0.31 0.33 0.24\n0.28 0.41 0.45 0.44 0.37 0.45 0.50 0.37\n0.35 0.42 0.47 0.43 0.40 0.45 0.46 0.29\n0.30 0.47 0.47 0.42 0.40 0.60 0.56 0.42\n0.35 0.43 0.53 0.49 0.50 0.45 0.53 0.43\n0.31 0.45 0.49 0.50 0.50 0.43 0.46 0.38\n0.33 0.42 0.43 0.43 0.43 0.41 0.42 0.19\n0.08 0.19 0.26 0.29 0.35 0.25 0.29 0.02",
+     "models_disagree_patches": 2,
+     "max_patch_std_across_models": 0.032,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.07,
+       0.141,
+       0.149,
+       0.117,
+       0.142,
+       0.307,
+       0.333,
+       0.245
+      ],
+      [
+       0.276,
+       0.408,
+       0.449,
+       0.439,
+       0.373,
+       0.449,
+       0.501,
+       0.367
+      ],
+      [
+       0.349,
+       0.423,
+       0.467,
+       0.432,
+       0.395,
+       0.449,
+       0.456,
+       0.294
+      ],
+      [
+       0.302,
+       0.467,
+       0.47,
+       0.421,
+       0.401,
+       0.604,
+       0.557,
+       0.417
+      ],
+      [
+       0.349,
+       0.43,
+       0.527,
+       0.492,
+       0.495,
+       0.452,
+       0.532,
+       0.434
+      ],
+      [
+       0.31,
+       0.448,
+       0.486,
+       0.502,
+       0.503,
+       0.427,
+       0.459,
+       0.383
+      ],
+      [
+       0.331,
+       0.421,
+       0.434,
+       0.431,
+       0.426,
+       0.413,
+       0.415,
+       0.188
+      ],
+      [
+       0.081,
+       0.185,
+       0.261,
+       0.287,
+       0.349,
+       0.247,
+       0.293,
+       0.023
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 1,
+     "worst_patches_used": false,
+     "traced_share": 0.075,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "f1",
+       "line": 6,
+       "code": "unsigned char f1[C1][P1_H][P1_W];",
+       "share": 0.066
+      },
+      {
+       "kind": "array",
+       "name": "f2",
+       "line": 7,
+       "code": "unsigned char f2[C2][P2_H][P2_W];",
+       "share": 0.007
+      },
+      {
+       "kind": "line",
+       "name": "69",
+       "line": 69,
+       "code": "acc += WF[o][(c * P2_H + i) * P2_W + j] * (int)f2[c][i][j];",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 1.4
+  },
+  {
+   "step": 2,
+   "time": "20:19:22",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1"
+    ],
+    "util": 0.7
+   },
+   "rationale": "基準線的瓶頸是最內層迴圈未流水化（每像素要花很多週期）。先對 conv1_col / conv2_col 做 pipeline，並展開 pool 與 kernel 迴圈，權重與 f1 做陣列分割以提供並行讀取。util 保持 0.7 以便與基準比較。",
+   "result": {
+    "design": "d2",
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 7827,
+     "interval": 7828,
+     "DSP": 109,
+     "FF": 4928,
+     "LUT": 9570,
+     "BRAM": 2
+    },
+    "loops": [
+     {
+      "loop": "fc_out",
+      "trip": 4,
+      "latency": 3336
+     },
+     {
+      "loop": "fc_c",
+      "trip": 8,
+      "latency": 832
+     },
+     {
+      "loop": "fc_row",
+      "trip": 6,
+      "latency": 102
+     },
+     {
+      "loop": "fc_col",
+      "trip": 3,
+      "latency": 15
+     },
+     {
+      "loop": "conv1_oc_conv1_row_conv1_col",
+      "trip": 540,
+      "latency": 4328,
+      "II": 8
+     },
+     {
+      "loop": "conv2_oc_conv2_row_conv2_col",
+      "trip": 144,
+      "latency": 155,
+      "II": 1
+     }
+    ],
+    "cells": 121729,
+    "area_um2": 194107.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_4', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_8', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_1', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_7', ../../kernels/edgecls.cpp:"
+    ],
+    "evaluations_left": 10,
+    "routevision": {
+     "predicted_hot_patches": 15,
+     "patches_near_threshold_0.5_0.6": 19,
+     "max_patch_util": 0.668,
+     "util_map_8x8": "0.20 0.44 0.46 0.54 0.41 0.27 0.36 0.27\n0.12 0.48 0.54 0.53 0.42 0.33 0.40 0.33\n0.39 0.59 0.64 0.62 0.52 0.52 0.51 0.42\n0.47 0.62 0.65 0.61 0.61 0.58 0.56 0.42\n0.52 0.63 0.66 0.67 0.65 0.67 0.52 0.46\n0.40 0.64 0.66 0.61 0.60 0.63 0.55 0.45\n0.23 0.56 0.54 0.54 0.58 0.58 0.53 0.34\n0.03 0.20 0.43 0.50 0.41 0.42 0.20 0.05",
+     "models_disagree_patches": 11,
+     "max_patch_std_across_models": 0.041,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.199,
+       0.443,
+       0.456,
+       0.543,
+       0.406,
+       0.273,
+       0.358,
+       0.266
+      ],
+      [
+       0.117,
+       0.482,
+       0.545,
+       0.534,
+       0.419,
+       0.329,
+       0.396,
+       0.33
+      ],
+      [
+       0.388,
+       0.587,
+       0.636,
+       0.622,
+       0.524,
+       0.517,
+       0.511,
+       0.42
+      ],
+      [
+       0.47,
+       0.622,
+       0.645,
+       0.613,
+       0.612,
+       0.575,
+       0.556,
+       0.42
+      ],
+      [
+       0.52,
+       0.626,
+       0.655,
+       0.668,
+       0.653,
+       0.667,
+       0.519,
+       0.465
+      ],
+      [
+       0.399,
+       0.638,
+       0.662,
+       0.606,
+       0.597,
+       0.634,
+       0.546,
+       0.453
+      ],
+      [
+       0.231,
+       0.558,
+       0.54,
+       0.536,
+       0.582,
+       0.581,
+       0.534,
+       0.341
+      ],
+      [
+       0.027,
+       0.2,
+       0.425,
+       0.5,
+       0.414,
+       0.418,
+       0.197,
+       0.047
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 15,
+     "worst_patches_used": false,
+     "traced_share": 0.239,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "f1",
+       "line": 6,
+       "code": "unsigned char f1[C1][P1_H][P1_W];",
+       "share": 0.137
+      },
+      {
+       "kind": "loop",
+       "name": "conv2_oc",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.095
+      },
+      {
+       "kind": "line",
+       "name": "48",
+       "line": 48,
+       "code": "acc += W2[oc][ic][k] * (int)f1[ic][y + k / 3][x + k % 3];",
+       "share": 0.005
+      },
+      {
+       "kind": "line",
+       "name": "38",
+       "line": 38,
+       "code": "for (int j = 0; j < P2_W; j++) {",
+       "share": 0.002
+      },
+      {
+       "kind": "loop",
+       "name": "conv1_oc",
+       "line": 10,
+       "code": "for (int oc = 0; oc < C1; oc++) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 2,
+   "flow_seconds": 276,
+   "vtime_min": 6.1
+  },
+  {
+   "step": 3,
+   "time": "20:23:32",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d2 的延遲很好（7827 cycles），但 RouteVision 預測 15 個熱點，超過門檻 4。延遲不受 util 影響，先用同一組 directive 把 util 降到 0.55，確認壅塞對擺放密度的敏感度；若熱點明顯減少，再回頭找能保住延遲的結構。",
+   "result": {
+    "design": "d3",
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 7827,
+     "interval": 7828,
+     "DSP": 109,
+     "FF": 4928,
+     "LUT": 9570,
+     "BRAM": 2
+    },
+    "loops": [
+     {
+      "loop": "fc_out",
+      "trip": 4,
+      "latency": 3336
+     },
+     {
+      "loop": "fc_c",
+      "trip": 8,
+      "latency": 832
+     },
+     {
+      "loop": "fc_row",
+      "trip": 6,
+      "latency": 102
+     },
+     {
+      "loop": "fc_col",
+      "trip": 3,
+      "latency": 15
+     },
+     {
+      "loop": "conv1_oc_conv1_row_conv1_col",
+      "trip": 540,
+      "latency": 4328,
+      "II": 8
+     },
+     {
+      "loop": "conv2_oc_conv2_row_conv2_col",
+      "trip": 144,
+      "latency": 155,
+      "II": 1
+     }
+    ],
+    "cells": 121729,
+    "area_um2": 194107.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_4', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_8', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_1', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_7', ../../kernels/edgecls.cpp:"
+    ],
+    "evaluations_left": 9,
+    "routevision": {
+     "predicted_hot_patches": 1,
+     "patches_near_threshold_0.5_0.6": 19,
+     "max_patch_util": 0.607,
+     "util_map_8x8": "0.03 0.28 0.40 0.44 0.35 0.33 0.36 0.12\n0.24 0.48 0.55 0.56 0.46 0.46 0.42 0.12\n0.39 0.55 0.53 0.53 0.52 0.49 0.41 0.07\n0.40 0.56 0.56 0.60 0.61 0.51 0.42 0.37\n0.41 0.59 0.52 0.56 0.58 0.52 0.42 0.36\n0.34 0.55 0.52 0.49 0.58 0.50 0.49 0.41\n0.07 0.34 0.46 0.49 0.49 0.49 0.44 0.40\n0.03 0.28 0.41 0.37 0.26 0.20 0.20 0.17",
+     "models_disagree_patches": 5,
+     "max_patch_std_across_models": 0.036,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.031,
+       0.285,
+       0.399,
+       0.436,
+       0.354,
+       0.326,
+       0.358,
+       0.124
+      ],
+      [
+       0.239,
+       0.483,
+       0.55,
+       0.564,
+       0.458,
+       0.463,
+       0.418,
+       0.118
+      ],
+      [
+       0.388,
+       0.554,
+       0.532,
+       0.533,
+       0.517,
+       0.493,
+       0.411,
+       0.073
+      ],
+      [
+       0.405,
+       0.563,
+       0.564,
+       0.597,
+       0.607,
+       0.508,
+       0.418,
+       0.365
+      ],
+      [
+       0.409,
+       0.594,
+       0.518,
+       0.561,
+       0.585,
+       0.516,
+       0.421,
+       0.357
+      ],
+      [
+       0.344,
+       0.547,
+       0.517,
+       0.491,
+       0.576,
+       0.502,
+       0.49,
+       0.41
+      ],
+      [
+       0.073,
+       0.343,
+       0.456,
+       0.487,
+       0.491,
+       0.494,
+       0.442,
+       0.4
+      ],
+      [
+       0.027,
+       0.277,
+       0.412,
+       0.372,
+       0.258,
+       0.199,
+       0.196,
+       0.175
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 1,
+     "worst_patches_used": false,
+     "traced_share": 0.273,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "conv2_oc",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.244
+      },
+      {
+       "kind": "line",
+       "name": "48",
+       "line": 48,
+       "code": "acc += W2[oc][ic][k] * (int)f1[ic][y + k / 3][x + k % 3];",
+       "share": 0.029
+      },
+      {
+       "kind": "line",
+       "name": "34",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.0
+      },
+      {
+       "kind": "line",
+       "name": "52",
+       "line": 52,
+       "code": "if (acc > 255) acc = 255;",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 3,
+   "flow_seconds": 231,
+   "vtime_min": 10.0
+  },
+  {
+   "step": 4,
+   "time": "20:28:22",
+   "tool": "real_route",
+   "args": {
+    "design": "d3"
+   },
+   "rationale": "d3 是目前延遲最低（7827 cycles）且預測熱點降到 1 的候選。先真實繞線確認，作為可交付的安全基準，之後的激進方向才有比較依據。",
+   "result": {
+    "design": "d3",
+    "routable": true,
+    "true_hot_patches": 0,
+    "overflow": 0,
+    "max_patch_util": 0.586,
+    "util_map_8x8": "0.00 0.30 0.41 0.45 0.33 0.27 0.30 0.09\n0.23 0.47 0.55 0.58 0.43 0.42 0.40 0.08\n0.42 0.55 0.54 0.50 0.46 0.43 0.40 0.04\n0.41 0.56 0.57 0.52 0.48 0.48 0.47 0.32\n0.44 0.59 0.51 0.55 0.48 0.43 0.38 0.34\n0.35 0.53 0.51 0.48 0.53 0.45 0.43 0.33\n0.06 0.29 0.43 0.48 0.42 0.42 0.41 0.34\n0.00 0.26 0.41 0.36 0.20 0.17 0.17 0.15",
+    "time_left_min": 105
+   },
+   "cost": 5,
+   "cost_total": 8,
+   "flow_seconds": 284,
+   "vtime_min": 14.8
+  },
+  {
+   "step": 5,
+   "time": "20:35:58",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d3 已真實可繞（0 熱點、0 overflow），但 fc_out 仍佔約 3336 cycles，是第二大瓶頸。對 fc_row 做 pipeline、fc_col 完全展開，並分割 WF（cyclic 3）與 f2（complete dim3）以供應並行讀取。預期 fc 段降到約 200–400 cycles，util 維持 0.55。",
+   "result": {
+    "design": "d4",
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 4692,
+     "interval": 4693,
+     "DSP": 110,
+     "FF": 5610,
+     "LUT": 10175,
+     "BRAM": 3
+    },
+    "loops": [
+     {
+      "loop": "conv1_oc_conv1_row_conv1_col",
+      "trip": 540,
+      "latency": 4328,
+      "II": 8
+     },
+     {
+      "loop": "conv2_oc_conv2_row_conv2_col",
+      "trip": 144,
+      "latency": 154,
+      "II": 1
+     },
+     {
+      "loop": "fc_out_fc_c_fc_row",
+      "trip": 192,
+      "latency": 199,
+      "II": 1
+     }
+    ],
+    "cells": 122004,
+    "area_um2": 194805.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_4', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_8', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_1', ../../kernels/edgecls.cpp:",
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_load_7', ../../kernels/edgecls.cpp:"
+    ],
+    "evaluations_left": 8,
+    "routevision": {
+     "predicted_hot_patches": 3,
+     "patches_near_threshold_0.5_0.6": 14,
+     "max_patch_util": 0.615,
+     "util_map_8x8": "0.04 0.33 0.37 0.44 0.28 0.23 0.19 0.15\n0.25 0.51 0.56 0.58 0.45 0.42 0.30 0.39\n0.40 0.58 0.60 0.55 0.50 0.51 0.40 0.33\n0.42 0.58 0.62 0.60 0.56 0.53 0.44 0.24\n0.42 0.60 0.56 0.55 0.55 0.49 0.37 0.37\n0.36 0.54 0.47 0.49 0.50 0.45 0.39 0.31\n0.20 0.37 0.44 0.47 0.41 0.40 0.43 0.37\n0.03 0.13 0.35 0.38 0.14 0.22 0.27 0.16",
+     "models_disagree_patches": 7,
+     "max_patch_std_across_models": 0.029,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.037,
+       0.332,
+       0.37,
+       0.441,
+       0.284,
+       0.229,
+       0.19,
+       0.146
+      ],
+      [
+       0.253,
+       0.509,
+       0.556,
+       0.581,
+       0.45,
+       0.42,
+       0.301,
+       0.386
+      ],
+      [
+       0.395,
+       0.582,
+       0.603,
+       0.551,
+       0.498,
+       0.508,
+       0.399,
+       0.333
+      ],
+      [
+       0.418,
+       0.577,
+       0.615,
+       0.602,
+       0.556,
+       0.528,
+       0.44,
+       0.236
+      ],
+      [
+       0.418,
+       0.597,
+       0.559,
+       0.554,
+       0.552,
+       0.487,
+       0.366,
+       0.372
+      ],
+      [
+       0.359,
+       0.542,
+       0.466,
+       0.49,
+       0.497,
+       0.449,
+       0.394,
+       0.313
+      ],
+      [
+       0.203,
+       0.372,
+       0.436,
+       0.472,
+       0.408,
+       0.404,
+       0.435,
+       0.372
+      ],
+      [
+       0.026,
+       0.127,
+       0.35,
+       0.378,
+       0.144,
+       0.218,
+       0.274,
+       0.162
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 3,
+     "worst_patches_used": false,
+     "traced_share": 0.238,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "conv2_oc",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.163
+      },
+      {
+       "kind": "array",
+       "name": "f1",
+       "line": 6,
+       "code": "unsigned char f1[C1][P1_H][P1_W];",
+       "share": 0.066
+      },
+      {
+       "kind": "line",
+       "name": "48",
+       "line": 48,
+       "code": "acc += W2[oc][ic][k] * (int)f1[ic][y + k / 3][x + k % 3];",
+       "share": 0.007
+      },
+      {
+       "kind": "loop",
+       "name": "conv1_oc",
+       "line": 10,
+       "code": "for (int oc = 0; oc < C1; oc++) {",
+       "share": 0.001
+      },
+      {
+       "kind": "line",
+       "name": "38",
+       "line": 38,
+       "code": "for (int j = 0; j < P2_W; j++) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 9,
+   "flow_seconds": 432,
+   "vtime_min": 22.2
+  },
+  {
+   "step": 6,
+   "time": "20:41:20",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 8 edgecls img"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d4 延遲 4692，剩下的瓶頸幾乎都是 conv1（4328 cycles，II=8）；其中 img 的讀取（每次 pipeline 迭代 36 次）是 II 限制。對 img 做 cyclic 分割 factor 8，嘗試把 II 壓到約 5；util 不變，同時觀察 RouteVision 熱點是否仍 ≤4。",
+   "result": {
+    "design": "d5",
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 8 edgecls img"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 913,
+     "interval": 914,
+     "DSP": 110,
+     "FF": 5598,
+     "LUT": 10984,
+     "BRAM": 3
+    },
+    "loops": [
+     {
+      "loop": "conv1_oc_conv1_row_conv1_col",
+      "trip": 540,
+      "latency": 549,
+      "II": 1
+     },
+     {
+      "loop": "conv2_oc_conv2_row_conv2_col",
+      "trip": 144,
+      "latency": 154,
+      "II": 1
+     },
+     {
+      "loop": "fc_out_fc_c_fc_row",
+      "trip": 192,
+      "latency": 199,
+      "II": 1
+     }
+    ],
+    "cells": 121007,
+    "area_um2": 192176.0,
+    "evaluations_left": 7,
+    "routevision": {
+     "predicted_hot_patches": 3,
+     "patches_near_threshold_0.5_0.6": 16,
+     "max_patch_util": 0.619,
+     "util_map_8x8": "0.09 0.36 0.44 0.42 0.27 0.32 0.09 0.02\n0.19 0.49 0.54 0.49 0.46 0.42 0.26 0.28\n0.27 0.46 0.54 0.55 0.49 0.43 0.44 0.31\n0.51 0.45 0.54 0.60 0.53 0.51 0.51 0.39\n0.50 0.52 0.54 0.62 0.61 0.59 0.46 0.41\n0.39 0.47 0.47 0.55 0.54 0.56 0.45 0.36\n0.08 0.42 0.50 0.52 0.52 0.48 0.43 0.09\n0.03 0.23 0.36 0.43 0.46 0.36 0.24 0.03",
+     "models_disagree_patches": 5,
+     "max_patch_std_across_models": 0.041,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.093,
+       0.356,
+       0.44,
+       0.424,
+       0.273,
+       0.32,
+       0.089,
+       0.025
+      ],
+      [
+       0.194,
+       0.489,
+       0.536,
+       0.494,
+       0.461,
+       0.421,
+       0.255,
+       0.28
+      ],
+      [
+       0.275,
+       0.461,
+       0.541,
+       0.553,
+       0.488,
+       0.434,
+       0.441,
+       0.312
+      ],
+      [
+       0.506,
+       0.446,
+       0.543,
+       0.601,
+       0.527,
+       0.512,
+       0.506,
+       0.39
+      ],
+      [
+       0.499,
+       0.523,
+       0.54,
+       0.619,
+       0.609,
+       0.59,
+       0.457,
+       0.408
+      ],
+      [
+       0.386,
+       0.467,
+       0.47,
+       0.551,
+       0.537,
+       0.564,
+       0.446,
+       0.362
+      ],
+      [
+       0.08,
+       0.423,
+       0.497,
+       0.519,
+       0.523,
+       0.484,
+       0.429,
+       0.09
+      ],
+      [
+       0.027,
+       0.226,
+       0.363,
+       0.427,
+       0.463,
+       0.363,
+       0.238,
+       0.026
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 3,
+     "worst_patches_used": false,
+     "traced_share": 0.254,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "conv2_oc",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.154
+      },
+      {
+       "kind": "array",
+       "name": "f1",
+       "line": 6,
+       "code": "unsigned char f1[C1][P1_H][P1_W];",
+       "share": 0.098
+      },
+      {
+       "kind": "line",
+       "name": "38",
+       "line": 38,
+       "code": "for (int j = 0; j < P2_W; j++) {",
+       "share": 0.002
+      },
+      {
+       "kind": "line",
+       "name": "48",
+       "line": 48,
+       "code": "acc += W2[oc][ic][k] * (int)f1[ic][y + k / 3][x + k % 3];",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 10,
+   "flow_seconds": 302,
+   "vtime_min": 27.3
+  },
+  {
+   "step": 7,
+   "time": "20:48:19",
+   "tool": "real_route",
+   "args": {
+    "design": "d5"
+   },
+   "rationale": "d5 延遲降到 913 cycles（比 d4 快約 5 倍），RouteVision 預測熱點 3 個（≤4）但 disagree 5。需要真實繞線確認是否可繞，才能當作交付候選。",
+   "result": {
+    "design": "d5",
+    "routable": true,
+    "true_hot_patches": 0,
+    "overflow": 0,
+    "max_patch_util": 0.579,
+    "util_map_8x8": "0.07 0.36 0.43 0.48 0.27 0.34 0.06 0.00\n0.17 0.48 0.53 0.50 0.45 0.42 0.21 0.26\n0.29 0.49 0.55 0.56 0.45 0.41 0.40 0.32\n0.52 0.40 0.55 0.55 0.47 0.48 0.47 0.37\n0.48 0.48 0.56 0.58 0.56 0.51 0.40 0.38\n0.33 0.37 0.47 0.51 0.50 0.49 0.41 0.43\n0.04 0.49 0.53 0.47 0.52 0.42 0.40 0.06\n0.00 0.25 0.38 0.40 0.51 0.36 0.21 0.00",
+    "time_left_min": 86
+   },
+   "cost": 5,
+   "cost_total": 15,
+   "flow_seconds": 412,
+   "vtime_min": 34.2
+  },
+  {
+   "step": 8,
+   "time": "20:57:29",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll -factor 3 edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d5 已真實可繞且 913 cycles。剩餘瓶頸仍是 conv1（549 cycles，540 次 II=1 迭代）。嘗試把 conv1_col 展開 factor 3（9 個 j 正好三組），同時 img 分割加到 16，看能否把 conv1 段降到約 200 cycles。若 HLS 或擺放失敗，也計為一次評估，屆時回到 d5。",
+   "result": {
+    "design": "d6",
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll -factor 3 edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 554,
+     "interval": 555,
+     "DSP": 158,
+     "FF": 6713,
+     "LUT": 16737,
+     "BRAM": 3
+    },
+    "loops": [
+     {
+      "loop": "conv1_oc_conv1_row_conv1_col",
+      "trip": 180,
+      "latency": 190,
+      "II": 1
+     },
+     {
+      "loop": "conv2_oc_conv2_row_conv2_col",
+      "trip": 144,
+      "latency": 154,
+      "II": 1
+     },
+     {
+      "loop": "fc_out_fc_c_fc_row",
+      "trip": 192,
+      "latency": 199,
+      "II": 1
+     }
+    ],
+    "cells": 157196,
+    "area_um2": 240326.0,
+    "evaluations_left": 6,
+    "routevision": {
+     "predicted_hot_patches": 5,
+     "patches_near_threshold_0.5_0.6": 16,
+     "max_patch_util": 0.683,
+     "util_map_8x8": "0.08 0.25 0.34 0.45 0.44 0.37 0.20 0.03\n0.28 0.34 0.52 0.64 0.55 0.47 0.35 0.10\n0.38 0.36 0.55 0.68 0.55 0.50 0.46 0.34\n0.38 0.47 0.57 0.68 0.56 0.51 0.50 0.41\n0.47 0.49 0.50 0.63 0.57 0.52 0.54 0.36\n0.37 0.49 0.49 0.62 0.50 0.54 0.47 0.07\n0.19 0.46 0.50 0.59 0.43 0.49 0.46 0.07\n0.07 0.30 0.44 0.53 0.38 0.37 0.38 0.11",
+     "models_disagree_patches": 6,
+     "max_patch_std_across_models": 0.033,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.083,
+       0.254,
+       0.336,
+       0.454,
+       0.442,
+       0.369,
+       0.197,
+       0.026
+      ],
+      [
+       0.275,
+       0.338,
+       0.522,
+       0.636,
+       0.547,
+       0.475,
+       0.355,
+       0.101
+      ],
+      [
+       0.375,
+       0.357,
+       0.549,
+       0.68,
+       0.55,
+       0.502,
+       0.456,
+       0.341
+      ],
+      [
+       0.38,
+       0.474,
+       0.57,
+       0.683,
+       0.563,
+       0.512,
+       0.502,
+       0.408
+      ],
+      [
+       0.467,
+       0.486,
+       0.499,
+       0.631,
+       0.574,
+       0.525,
+       0.536,
+       0.365
+      ],
+      [
+       0.369,
+       0.485,
+       0.486,
+       0.62,
+       0.497,
+       0.538,
+       0.472,
+       0.075
+      ],
+      [
+       0.188,
+       0.463,
+       0.505,
+       0.587,
+       0.43,
+       0.492,
+       0.455,
+       0.07
+      ],
+      [
+       0.067,
+       0.296,
+       0.437,
+       0.529,
+       0.376,
+       0.366,
+       0.379,
+       0.112
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 5,
+     "worst_patches_used": false,
+     "traced_share": 0.236,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "f1",
+       "line": 6,
+       "code": "unsigned char f1[C1][P1_H][P1_W];",
+       "share": 0.158
+      },
+      {
+       "kind": "loop",
+       "name": "conv1_oc",
+       "line": 10,
+       "code": "for (int oc = 0; oc < C1; oc++) {",
+       "share": 0.039
+      },
+      {
+       "kind": "loop",
+       "name": "conv2_oc",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.028
+      },
+      {
+       "kind": "array",
+       "name": "img",
+       "line": 5,
+       "code": "void edgecls(const unsigned char img[IN_H * IN_W], int scores[N_OUT]) {",
+       "share": 0.004
+      },
+      {
+       "kind": "line",
+       "name": "26",
+       "line": 26,
+       "code": "if (acc > best) best = acc;",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 16,
+   "flow_seconds": 520,
+   "vtime_min": 43.1
+  },
+  {
+   "step": 9,
+   "time": "21:05:10",
+   "tool": "real_route",
+   "args": {
+    "design": "d6"
+   },
+   "rationale": "d6 延遲 554 cycles（比 d5 的 913 快約 40%），但 RouteVision 預測熱點 5（略超過門檻 4），disagree 6。RouteVision 對 d5 曾高估（預測 3、真實 0），因此值得真實繞線確認 d6 是否實際可繞，決定之後是否以它為基礎。",
+   "result": {
+    "design": "d6",
+    "routable": false,
+    "true_hot_patches": 6,
+    "overflow": 0,
+    "max_patch_util": 0.658,
+    "util_map_8x8": "0.09 0.26 0.41 0.61 0.55 0.39 0.21 0.00\n0.25 0.30 0.56 0.63 0.62 0.47 0.38 0.09\n0.41 0.35 0.56 0.63 0.54 0.42 0.45 0.32\n0.36 0.42 0.55 0.66 0.54 0.48 0.47 0.42\n0.47 0.46 0.50 0.59 0.54 0.48 0.46 0.34\n0.36 0.54 0.50 0.57 0.52 0.52 0.34 0.04\n0.19 0.48 0.49 0.55 0.46 0.50 0.40 0.05\n0.09 0.34 0.50 0.65 0.43 0.38 0.39 0.09",
+    "time_left_min": 69
+   },
+   "cost": 5,
+   "cost_total": 21,
+   "flow_seconds": 450,
+   "vtime_min": 50.6
+  },
+  {
+   "step": 10,
+   "time": "21:12:15",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll -factor 3 edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 8 edgecls img"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d6 真實有 6 個熱點、不可繞，主要熱點在中間欄，面積從 d5 的 192k 漲到 240k。先把 img 分割從 16 降到 8 減少多工器與面積，看 conv1 仍能維持較低 II 而壅塞下降；若延遲與面積都可接受，再 real_route。",
+   "result": {
+    "design": "d7",
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll -factor 3 edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 8 edgecls img"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 733,
+     "interval": 734,
+     "DSP": 158,
+     "FF": 7050,
+     "LUT": 15232,
+     "BRAM": 3
+    },
+    "loops": [
+     {
+      "loop": "conv1_oc_conv1_row_conv1_col",
+      "trip": 180,
+      "latency": 369,
+      "II": 2
+     },
+     {
+      "loop": "conv2_oc_conv2_row_conv2_col",
+      "trip": 144,
+      "latency": 154,
+      "II": 1
+     },
+     {
+      "loop": "fc_out_fc_c_fc_row",
+      "trip": 192,
+      "latency": 199,
+      "II": 1
+     }
+    ],
+    "cells": 160073,
+    "area_um2": 246256.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv1_oc_conv1_row_conv1_col' (loop 'conv1_oc_conv1_row_conv1_col'): Unable to schedule 'load' operation 8 bit ('img_0_load_4', ../../kernels/edgecls.cp"
+    ],
+    "evaluations_left": 5,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 18,
+     "max_patch_util": 0.583,
+     "util_map_8x8": "0.03 0.25 0.34 0.39 0.41 0.36 0.21 0.03\n0.16 0.44 0.50 0.50 0.48 0.50 0.27 0.14\n0.30 0.52 0.57 0.57 0.49 0.53 0.45 0.37\n0.33 0.54 0.58 0.57 0.55 0.55 0.47 0.36\n0.35 0.53 0.55 0.51 0.53 0.48 0.46 0.39\n0.12 0.42 0.50 0.50 0.49 0.42 0.41 0.17\n0.26 0.44 0.47 0.57 0.57 0.44 0.41 0.11\n0.13 0.40 0.40 0.57 0.50 0.43 0.36 0.08",
+     "models_disagree_patches": 4,
+     "max_patch_std_across_models": 0.027,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.029,
+       0.248,
+       0.343,
+       0.386,
+       0.411,
+       0.359,
+       0.215,
+       0.029
+      ],
+      [
+       0.163,
+       0.437,
+       0.496,
+       0.497,
+       0.479,
+       0.497,
+       0.269,
+       0.144
+      ],
+      [
+       0.303,
+       0.523,
+       0.57,
+       0.573,
+       0.493,
+       0.533,
+       0.448,
+       0.37
+      ],
+      [
+       0.333,
+       0.543,
+       0.583,
+       0.572,
+       0.552,
+       0.548,
+       0.465,
+       0.363
+      ],
+      [
+       0.346,
+       0.53,
+       0.551,
+       0.515,
+       0.527,
+       0.477,
+       0.46,
+       0.387
+      ],
+      [
+       0.124,
+       0.415,
+       0.504,
+       0.496,
+       0.485,
+       0.421,
+       0.408,
+       0.169
+      ],
+      [
+       0.256,
+       0.438,
+       0.47,
+       0.566,
+       0.566,
+       0.44,
+       0.41,
+       0.106
+      ],
+      [
+       0.126,
+       0.402,
+       0.401,
+       0.572,
+       0.503,
+       0.431,
+       0.36,
+       0.079
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.25,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "f1",
+       "line": 6,
+       "code": "unsigned char f1[C1][P1_H][P1_W];",
+       "share": 0.136
+      },
+      {
+       "kind": "loop",
+       "name": "conv2_oc",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.104
+      },
+      {
+       "kind": "loop",
+       "name": "conv1_oc",
+       "line": 10,
+       "code": "for (int oc = 0; oc < C1; oc++) {",
+       "share": 0.004
+      },
+      {
+       "kind": "line",
+       "name": "38",
+       "line": 38,
+       "code": "for (int j = 0; j < P2_W; j++) {",
+       "share": 0.003
+      },
+      {
+       "kind": "line",
+       "name": "48",
+       "line": 48,
+       "code": "acc += W2[oc][ic][k] * (int)f1[ic][y + k / 3][x + k % 3];",
+       "share": 0.003
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 22,
+   "flow_seconds": 402,
+   "vtime_min": 57.4
+  },
+  {
+   "step": 11,
+   "time": "21:21:47",
+   "tool": "real_route",
+   "args": {
+    "design": "d7"
+   },
+   "rationale": "d7 延遲 733 cycles，優於已驗證可繞的 d5（913）。RouteVision 預測 0 熱點，但 d6 曾出現預測低估（預測 5、真實 6）。需真實繞線確認 d7 是否可交付。",
+   "result": {
+    "design": "d7",
+    "routable": false,
+    "true_hot_patches": 9,
+    "overflow": 0,
+    "max_patch_util": 0.757,
+    "util_map_8x8": "0.00 0.33 0.31 0.39 0.46 0.39 0.19 0.00\n0.14 0.49 0.54 0.51 0.52 0.51 0.22 0.15\n0.32 0.62 0.66 0.56 0.54 0.55 0.42 0.35\n0.34 0.59 0.67 0.54 0.56 0.56 0.47 0.32\n0.34 0.66 0.68 0.55 0.54 0.53 0.44 0.38\n0.09 0.42 0.55 0.53 0.57 0.47 0.43 0.12\n0.22 0.42 0.54 0.63 0.66 0.50 0.40 0.09\n0.11 0.43 0.46 0.76 0.66 0.49 0.35 0.06",
+    "time_left_min": 53
+   },
+   "cost": 5,
+   "cost_total": 27,
+   "flow_seconds": 564,
+   "vtime_min": 66.8
+  },
+  {
+   "step": 12,
+   "time": "21:28:46",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll -factor 2 edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d6（factor 3）與 d7（img 8）真實都不可繞，d7 是預測 0、真實 9，RouteVision 對這類面積增加的設計低估壅塞。改用較保守的 conv1_col 展開 factor 2（面積介於 d5 與 d6 之間），目標是在 d5 之上減少約 1/3 的 conv1 週期、同時仍能真實可繞。",
+   "result": {
+    "design": "d8",
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll -factor 2 edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 1453,
+     "interval": 1454,
+     "DSP": 134,
+     "FF": 6082,
+     "LUT": 12704,
+     "BRAM": 3
+    },
+    "loops": [
+     {
+      "loop": "conv1_oc",
+      "trip": 4,
+      "latency": 1092
+     },
+     {
+      "loop": "conv1_row",
+      "trip": 15,
+      "latency": 270
+     },
+     {
+      "loop": "conv1_col",
+      "trip": 5,
+      "latency": 14,
+      "II": 1
+     },
+     {
+      "loop": "conv2_oc_conv2_row_conv2_col",
+      "trip": 144,
+      "latency": 154,
+      "II": 1
+     },
+     {
+      "loop": "fc_out_fc_c_fc_row",
+      "trip": 192,
+      "latency": 199,
+      "II": 1
+     }
+    ],
+    "cells": 139021,
+    "area_um2": 216038.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-960] Cannot flatten loop 'conv1_row' (../../kernels/edgecls.cpp:12:9) in function 'edgecls' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop."
+    ],
+    "evaluations_left": 4,
+    "routevision": {
+     "predicted_hot_patches": 6,
+     "patches_near_threshold_0.5_0.6": 21,
+     "max_patch_util": 0.656,
+     "util_map_8x8": "0.03 0.21 0.36 0.28 0.25 0.33 0.34 0.19\n0.11 0.34 0.42 0.45 0.45 0.49 0.51 0.39\n0.37 0.53 0.55 0.57 0.49 0.54 0.52 0.43\n0.53 0.65 0.65 0.66 0.60 0.55 0.49 0.46\n0.43 0.60 0.57 0.61 0.58 0.55 0.48 0.38\n0.38 0.56 0.55 0.59 0.60 0.54 0.51 0.33\n0.13 0.47 0.53 0.59 0.58 0.57 0.37 0.16\n0.03 0.29 0.44 0.48 0.45 0.44 0.11 0.03",
+     "models_disagree_patches": 10,
+     "max_patch_std_across_models": 0.033,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.025,
+       0.212,
+       0.359,
+       0.276,
+       0.246,
+       0.329,
+       0.343,
+       0.193
+      ],
+      [
+       0.11,
+       0.341,
+       0.417,
+       0.452,
+       0.447,
+       0.487,
+       0.514,
+       0.386
+      ],
+      [
+       0.366,
+       0.531,
+       0.546,
+       0.567,
+       0.494,
+       0.543,
+       0.52,
+       0.43
+      ],
+      [
+       0.53,
+       0.648,
+       0.646,
+       0.656,
+       0.596,
+       0.549,
+       0.494,
+       0.463
+      ],
+      [
+       0.428,
+       0.603,
+       0.571,
+       0.606,
+       0.581,
+       0.548,
+       0.477,
+       0.377
+      ],
+      [
+       0.377,
+       0.562,
+       0.552,
+       0.595,
+       0.601,
+       0.545,
+       0.506,
+       0.33
+      ],
+      [
+       0.13,
+       0.474,
+       0.528,
+       0.593,
+       0.576,
+       0.569,
+       0.37,
+       0.16
+      ],
+      [
+       0.027,
+       0.293,
+       0.445,
+       0.476,
+       0.449,
+       0.437,
+       0.11,
+       0.031
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 6,
+     "worst_patches_used": false,
+     "traced_share": 0.267,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "f1",
+       "line": 6,
+       "code": "unsigned char f1[C1][P1_H][P1_W];",
+       "share": 0.143
+      },
+      {
+       "kind": "loop",
+       "name": "conv2_oc",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.115
+      },
+      {
+       "kind": "line",
+       "name": "48",
+       "line": 48,
+       "code": "acc += W2[oc][ic][k] * (int)f1[ic][y + k / 3][x + k % 3];",
+       "share": 0.006
+      },
+      {
+       "kind": "loop",
+       "name": "conv1_col",
+       "line": 14,
+       "code": "for (int j = 0; j < P1_W; j++) {",
+       "share": 0.002
+      },
+      {
+       "kind": "line",
+       "name": "38",
+       "line": 38,
+       "code": "for (int j = 0; j < P2_W; j++) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 28,
+   "flow_seconds": 390,
+   "vtime_min": 73.5
+  },
+  {
+   "step": 13,
+   "time": "21:37:46",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll -factor 3 edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d6 真實有 6 個熱點，而 d6 的壅塞集中在 f1 與 conv 相關邏輯。把 f1 分割從 cyclic 4 降到 cyclic 2 以減少多工器面積與佈線；代價是 conv2 的 II 可能升到 2（約多 150 cycles），仍期望總延遲低於已驗證的 d5（913）。若真實可繞就是新的交付候選。",
+   "result": {
+    "design": "d9",
+    "directives": [
+     "set_directive_pipeline edgecls/conv1_col",
+     "set_directive_unroll -factor 3 edgecls/conv1_col",
+     "set_directive_unroll edgecls/pool1",
+     "set_directive_unroll edgecls/conv1_k",
+     "set_directive_array_partition -type complete -dim 2 edgecls W1",
+     "set_directive_array_partition -type complete edgecls B1",
+     "set_directive_pipeline edgecls/conv2_col",
+     "set_directive_unroll edgecls/pool2",
+     "set_directive_unroll edgecls/conv2_k",
+     "set_directive_array_partition -type complete -dim 3 edgecls W2",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 3 edgecls f1",
+     "set_directive_pipeline edgecls/fc_row",
+     "set_directive_unroll edgecls/fc_col",
+     "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+     "set_directive_array_partition -type complete -dim 3 edgecls f2",
+     "set_directive_array_partition -type cyclic -factor 16 edgecls img"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 697,
+     "interval": 698,
+     "DSP": 158,
+     "FF": 6913,
+     "LUT": 14516,
+     "BRAM": 3
+    },
+    "loops": [
+     {
+      "loop": "conv1_oc_conv1_row_conv1_col",
+      "trip": 180,
+      "latency": 190,
+      "II": 1
+     },
+     {
+      "loop": "conv2_oc_conv2_row_conv2_col",
+      "trip": 144,
+      "latency": 297,
+      "II": 2
+     },
+     {
+      "loop": "fc_out_fc_c_fc_row",
+      "trip": 192,
+      "latency": 199,
+      "II": 1
+     }
+    ],
+    "cells": 156549,
+    "area_um2": 240401.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'edgecls_Pipeline_conv2_oc_conv2_row_conv2_col' (loop 'conv2_oc_conv2_row_conv2_col'): Unable to schedule 'load' operation 8 bit ('f1_8_load_1', ../../kernels/edgecls.cpp"
+    ],
+    "evaluations_left": 3,
+    "routevision": {
+     "predicted_hot_patches": 7,
+     "patches_near_threshold_0.5_0.6": 13,
+     "max_patch_util": 0.679,
+     "util_map_8x8": "0.07 0.14 0.07 0.40 0.50 0.46 0.32 0.10\n0.38 0.50 0.26 0.46 0.60 0.55 0.45 0.35\n0.44 0.55 0.39 0.54 0.59 0.42 0.45 0.35\n0.45 0.58 0.48 0.62 0.65 0.50 0.45 0.45\n0.47 0.60 0.51 0.66 0.67 0.56 0.41 0.41\n0.46 0.59 0.48 0.66 0.68 0.55 0.31 0.27\n0.21 0.38 0.42 0.60 0.65 0.46 0.35 0.19\n0.04 0.21 0.35 0.52 0.49 0.34 0.24 0.04",
+     "models_disagree_patches": 7,
+     "max_patch_std_across_models": 0.024,
+     "model": "all-kernel ensemble of 3 (kernel never seen)",
+     "patches": [
+      [
+       0.066,
+       0.141,
+       0.068,
+       0.4,
+       0.496,
+       0.455,
+       0.318,
+       0.098
+      ],
+      [
+       0.381,
+       0.496,
+       0.262,
+       0.463,
+       0.596,
+       0.548,
+       0.451,
+       0.349
+      ],
+      [
+       0.44,
+       0.555,
+       0.39,
+       0.539,
+       0.59,
+       0.423,
+       0.447,
+       0.35
+      ],
+      [
+       0.453,
+       0.576,
+       0.484,
+       0.621,
+       0.65,
+       0.5,
+       0.454,
+       0.449
+      ],
+      [
+       0.47,
+       0.596,
+       0.514,
+       0.656,
+       0.669,
+       0.561,
+       0.41,
+       0.412
+      ],
+      [
+       0.456,
+       0.592,
+       0.485,
+       0.665,
+       0.679,
+       0.545,
+       0.311,
+       0.267
+      ],
+      [
+       0.21,
+       0.381,
+       0.424,
+       0.597,
+       0.646,
+       0.464,
+       0.353,
+       0.194
+      ],
+      [
+       0.038,
+       0.211,
+       0.346,
+       0.522,
+       0.495,
+       0.341,
+       0.237,
+       0.043
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 7,
+     "worst_patches_used": false,
+     "traced_share": 0.244,
+     "locations": [
+      {
+       "kind": "loop",
+       "name": "conv2_oc",
+       "line": 34,
+       "code": "for (int oc = 0; oc < C2; oc++) {",
+       "share": 0.21
+      },
+      {
+       "kind": "array",
+       "name": "f1",
+       "line": 6,
+       "code": "unsigned char f1[C1][P1_H][P1_W];",
+       "share": 0.019
+      },
+      {
+       "kind": "line",
+       "name": "48",
+       "line": 48,
+       "code": "acc += W2[oc][ic][k] * (int)f1[ic][y + k / 3][x + k % 3];",
+       "share": 0.014
+      },
+      {
+       "kind": "loop",
+       "name": "conv1_oc",
+       "line": 10,
+       "code": "for (int oc = 0; oc < C1; oc++) {",
+       "share": 0.001
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "for (int j = 0; j < P1_W; j++) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 29,
+   "flow_seconds": 514,
+   "vtime_min": 82.2
+  },
+  {
+   "step": 14,
+   "time": "21:45:34",
+   "tool": "real_route",
+   "args": {
+    "design": "d9"
+   },
+   "rationale": "d9 延遲 697 cycles，是目前最快的候選（比已驗證的 d5 的 913 快約 24%）。RouteVision 預測 7 個熱點，但預測與真實常有出入（d5 預測 3 真實 0，d7 預測 0 真實 9），值得真實確認。剩餘 38 分鐘，足夠做一次 real_route 而仍留有 finish 時間。",
+   "result": {
+    "design": "d9",
+    "routable": false,
+    "true_hot_patches": 12,
+    "overflow": 0,
+    "max_patch_util": 0.772,
+    "util_map_8x8": "0.05 0.15 0.04 0.44 0.64 0.49 0.35 0.12\n0.49 0.69 0.32 0.46 0.64 0.53 0.42 0.38\n0.55 0.64 0.43 0.50 0.58 0.42 0.49 0.36\n0.54 0.70 0.51 0.59 0.51 0.43 0.46 0.47\n0.60 0.77 0.56 0.61 0.55 0.49 0.41 0.44\n0.56 0.76 0.51 0.67 0.58 0.46 0.30 0.30\n0.24 0.47 0.47 0.64 0.59 0.40 0.31 0.18\n0.01 0.25 0.36 0.68 0.59 0.41 0.23 0.05",
+    "time_left_min": 30
+   },
+   "cost": 5,
+   "cost_total": 34,
+   "flow_seconds": 456,
+   "vtime_min": 89.9
+  },
+  {
+   "step": 15,
+   "time": "21:45:44",
+   "tool": "finish",
+   "args": {
+    "design": "d5"
+   },
+   "rationale": "選 d5：延遲 913 cycles（基準 256091，約 280 倍加速），真實 global route 結果 routable=true、overflow 0、真實熱點 0（最大區塊使用率 0.579），是目前唯一經真實繞線確認可交付的候選。directive：conv1_col/conv2_col pipeline、pool1/pool2/conv1_k/conv2_k 完全展開、W1 dim2 與 B1 完全分割、W2 dim3 完全分割、f1 cyclic4 dim3、fc_row pipeline + fc_col 展開、WF cyclic3 dim2、f2 完全分割 dim3、img cyclic8；util 0.55。\n試過的更激進方向與結果：(1) img 分割 16 + conv1_col 展開 3（d6）延遲 554，但真實 6 熱點、不可繞；(2) 同上但 img 8（d7）延遲 733，RouteVision 預測 0 熱點，真實 9 熱點、不可繞；(3) conv1_col 展開 2（d8）延遲 1453，flatten 失敗且預測 6 熱點，直接放棄；(4) f1 分割降為 cyclic2 加 conv1 展開 3（d9）延遲 697，真實 12 熱點、不可繞。結論：conv1_col 展開 ≥3 會讓面積從約 192k 升到約 240k，在 util 0.55 下真實壅塞超過門檻，RouteVision 對這類設計的預測不可靠（多次低估或高估）。\n停止原因：剩餘約 30 分鐘、3 次評估額度；再做一次 evaluate+real_route 約需 13 分鐘，但我試過的中間方案（展開 2、展開 3 的兩種分割）都已真實失敗或流程失敗，剩下的可行改善（例如 conv1 oc 展開）需要改變 pipeline 結構且很可能讓 conv1 迴圈變成順序執行、沒有收益，因此在安全交付的 d5 上停止。",
+   "result": {
+    "accepted": "d5",
+    "verified_before_submit": true,
+    "auto": false
+   },
+   "cost": 0,
+   "cost_total": 34,
+   "flow_seconds": 0
+  }
+ ],
+ "evaluated": [
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "d6",
+  "d7",
+  "d8",
+  "d9"
+ ],
+ "routed": [
+  "d3",
+  "d5",
+  "d6",
+  "d7",
+  "d9"
+ ],
+ "cost": 34,
+ "flow_seconds": 5233,
+ "finished": {
+  "design": "d5",
+  "directives": [
+   "set_directive_pipeline edgecls/conv1_col",
+   "set_directive_unroll edgecls/pool1",
+   "set_directive_unroll edgecls/conv1_k",
+   "set_directive_array_partition -type complete -dim 2 edgecls W1",
+   "set_directive_array_partition -type complete edgecls B1",
+   "set_directive_pipeline edgecls/conv2_col",
+   "set_directive_unroll edgecls/pool2",
+   "set_directive_unroll edgecls/conv2_k",
+   "set_directive_array_partition -type complete -dim 3 edgecls W2",
+   "set_directive_array_partition -type cyclic -factor 4 -dim 3 edgecls f1",
+   "set_directive_pipeline edgecls/fc_row",
+   "set_directive_unroll edgecls/fc_col",
+   "set_directive_array_partition -type cyclic -factor 3 -dim 2 edgecls WF",
+   "set_directive_array_partition -type complete -dim 3 edgecls f2",
+   "set_directive_array_partition -type cyclic -factor 8 edgecls img"
+  ],
+  "util": 0.55,
+  "latency": 913,
+  "cells": 121007,
+  "verified_before_submit": true,
+  "true": {
+   "hot": 0,
+   "overflow": 0,
+   "max": 0.579,
+   "patches": [
+    [
+     0.065,
+     0.359,
+     0.428,
+     0.483,
+     0.273,
+     0.335,
+     0.061,
+     0.0
+    ],
+    [
+     0.175,
+     0.483,
+     0.532,
+     0.504,
+     0.451,
+     0.419,
+     0.213,
+     0.255
+    ],
+    [
+     0.289,
+     0.49,
+     0.546,
+     0.561,
+     0.45,
+     0.415,
+     0.399,
+     0.317
+    ],
+    [
+     0.515,
+     0.395,
+     0.548,
+     0.548,
+     0.472,
+     0.479,
+     0.473,
+     0.366
+    ],
+    [
+     0.48,
+     0.482,
+     0.556,
+     0.579,
+     0.564,
+     0.506,
+     0.404,
+     0.38
+    ],
+    [
+     0.33,
+     0.367,
+     0.467,
+     0.509,
+     0.497,
+     0.486,
+     0.411,
+     0.426
+    ],
+    [
+     0.045,
+     0.486,
+     0.527,
+     0.469,
+     0.52,
+     0.421,
+     0.404,
+     0.057
+    ],
+    [
+     0.0,
+     0.247,
+     0.381,
+     0.395,
+     0.506,
+     0.356,
+     0.206,
+     0.0
+    ]
+   ],
+   "routable": true
+  },
+  "feasible": true,
+  "vs_best_of_36": -0.9214,
+  "beats_best_of_36": true,
+  "evaluations": 9,
+  "routes": 5,
+  "iter_routes": 4,
+  "auto_finished": false,
+  "vtime_min": 90.0,
+  "new_designs": 9,
+  "scoring_route_seconds": 0
+ },
+ "reference": {
+  "best_of_36": {
+   "id": "pipe_pool@65",
+   "latency": 11609,
+   "cells": 46794
+  },
+  "base@65": {
+   "latency": 256091,
+   "cells": 22193
+  }
+ },
+ "group": "B",
+ "assist": [],
+ "budget_min": 120,
+ "soft_min": 100,
+ "t0": 1796904851.3721025,
+ "tool_wall": 5398.907805681229,
+ "charged": 5308.0,
+ "transcript": "1210_201410_b0e9.transcript.jsonl",
+ "wall_seconds": 5499
+}

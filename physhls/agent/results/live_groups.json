@@ -1,0 +1,122 @@
+{
+ "groups": {
+  "A": {
+   "n": 24,
+   "own_feasible": 23,
+   "auto": 0,
+   "geo_capped": 0.319,
+   "geo_success": 0.297,
+   "iter_routes": 3.54,
+   "routes_per_eval": 0.49,
+   "evaluations": 9.33,
+   "vtime": 71.4,
+   "tok_in": 268
+  },
+  "B": {
+   "n": 24,
+   "own_feasible": 24,
+   "auto": 0,
+   "geo_capped": 0.284,
+   "geo_success": 0.284,
+   "iter_routes": 3.12,
+   "routes_per_eval": 0.43,
+   "evaluations": 9.75,
+   "vtime": 63.4,
+   "tok_in": 359
+  },
+  "C": {
+   "n": 24,
+   "own_feasible": 24,
+   "auto": 0,
+   "geo_capped": 0.472,
+   "geo_success": 0.472,
+   "iter_routes": 3.08,
+   "routes_per_eval": 0.46,
+   "evaluations": 8.71,
+   "vtime": 50.6,
+   "tok_in": 222
+  },
+  "D": {
+   "n": 24,
+   "own_feasible": 24,
+   "auto": 0,
+   "geo_capped": 0.388,
+   "geo_success": 0.388,
+   "iter_routes": 3.79,
+   "routes_per_eval": 0.5,
+   "evaluations": 9.54,
+   "vtime": 57.7,
+   "tok_in": 279
+  },
+  "E": {
+   "n": 24,
+   "own_feasible": 24,
+   "auto": 0,
+   "geo_capped": 0.359,
+   "geo_success": 0.359,
+   "iter_routes": 4.38,
+   "routes_per_eval": 0.55,
+   "evaluations": 9.46,
+   "vtime": 56.0,
+   "tok_in": 279
+  }
+ },
+ "vs_D": {
+  "A": {
+   "pairs": 24,
+   "ratio": 1.217,
+   "ci95": [
+    0.764,
+    1.805
+   ],
+   "ratio_success_only": 1.258,
+   "n_success_pairs": 23,
+   "iter_route_diff": 0.25,
+   "verdict": "無法判定 / D 可能較差"
+  },
+  "B": {
+   "pairs": 24,
+   "ratio": 1.366,
+   "ci95": [
+    1.105,
+    1.703
+   ],
+   "ratio_success_only": 1.366,
+   "n_success_pairs": 24,
+   "iter_route_diff": 0.67,
+   "verdict": "無法判定 / D 可能較差"
+  },
+  "C": {
+   "pairs": 24,
+   "ratio": 0.821,
+   "ci95": [
+    0.635,
+    1.06
+   ],
+   "ratio_success_only": 0.821,
+   "n_success_pairs": 24,
+   "iter_route_diff": 0.71,
+   "verdict": "D 不輸"
+  },
+  "E": {
+   "pairs": 24,
+   "ratio": 1.081,
+   "ci95": [
+    0.748,
+    1.5
+   ],
+   "ratio_success_only": 1.081,
+   "n_success_pairs": 24,
+   "iter_route_diff": -0.58,
+   "verdict": "無法判定 / D 可能較差"
+  }
+ },
+ "cap": {
+  "gemm": 1.0,
+  "fft": 0.5035971223021583,
+  "hist": 1.6424581005586592,
+  "stencil": 0.7580332946186604,
+  "edgecls": 22.05969506417435,
+  "fir": 8.69811320754717
+ }
+}

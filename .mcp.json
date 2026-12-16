@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "routevision-hls": {
+      "command": "python",
+      "args": ["physhls/agent/mcp_server.py"],
+      "env": {"PYTHONUTF8": "1"}
+    }
+  }
+}

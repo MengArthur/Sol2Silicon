@@ -1,0 +1,2 @@
+set_directive_unroll edgecls/conv1_k
+set_directive_unroll edgecls/conv2_k

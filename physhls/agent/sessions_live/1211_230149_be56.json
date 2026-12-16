@@ -1,0 +1,4323 @@
+{
+ "session": "1211_230149_be56",
+ "mode": "live",
+ "kernel": "gemm",
+ "level": "rv_trace",
+ "level_text": "HLS 報告 + RouteVision 壅塞預測 + 熱點溯源（熱點對應到哪幾行 C 程式、哪個迴圈或陣列）",
+ "objective": "min_latency",
+ "objective_text": "目標：在「真實繞線可行」（沒有 overflow，且 8×8 共 64 個區塊中熱點不超過 4 個）的前提下，延遲（cycles）越低越好。",
+ "agent": "claude-code/haiku/medium/grpB",
+ "tag": "rep0",
+ "fake": false,
+ "max_evaluations": 12,
+ "started": "2026-12-11 23:01:50",
+ "designs": {
+  "d1": {
+   "key": "gemm_ca0cd79d25_u70",
+   "run": "~/rv_final/work/live_runs/gemm_ca0cd79d25_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_array_partition -type complete -dim 2 gemm A",
+    "set_directive_array_partition -type complete -dim 1 gemm B"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 264,
+   "pred": {
+    "hot": 2,
+    "max": 0.711,
+    "patches": [
+     [
+      0.117,
+      0.444,
+      0.509,
+      0.596,
+      0.471,
+      0.479,
+      0.294,
+      0.231
+     ],
+     [
+      0.355,
+      0.478,
+      0.464,
+      0.55,
+      0.532,
+      0.505,
+      0.451,
+      0.261
+     ],
+     [
+      0.356,
+      0.493,
+      0.464,
+      0.554,
+      0.502,
+      0.473,
+      0.339,
+      0.112
+     ],
+     [
+      0.487,
+      0.536,
+      0.51,
+      0.477,
+      0.569,
+      0.519,
+      0.504,
+      0.209
+     ],
+     [
+      0.416,
+      0.467,
+      0.538,
+      0.572,
+      0.578,
+      0.599,
+      0.62,
+      0.711
+     ],
+     [
+      0.239,
+      0.458,
+      0.495,
+      0.56,
+      0.591,
+      0.553,
+      0.497,
+      0.495
+     ],
+     [
+      0.041,
+      0.208,
+      0.493,
+      0.49,
+      0.538,
+      0.56,
+      0.426,
+      0.429
+     ],
+     [
+      0.023,
+      0.108,
+      0.392,
+      0.469,
+      0.474,
+      0.541,
+      0.288,
+      0.212
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   },
+   "true": {
+    "hot": 4,
+    "overflow": 0,
+    "max": 0.842,
+    "patches": [
+     [
+      0.126,
+      0.39,
+      0.544,
+      0.696,
+      0.492,
+      0.531,
+      0.314,
+      0.228
+     ],
+     [
+      0.389,
+      0.466,
+      0.404,
+      0.519,
+      0.491,
+      0.51,
+      0.391,
+      0.269
+     ],
+     [
+      0.358,
+      0.447,
+      0.402,
+      0.472,
+      0.469,
+      0.426,
+      0.341,
+      0.151
+     ],
+     [
+      0.515,
+      0.508,
+      0.394,
+      0.387,
+      0.507,
+      0.42,
+      0.46,
+      0.289
+     ],
+     [
+      0.406,
+      0.386,
+      0.405,
+      0.425,
+      0.493,
+      0.533,
+      0.597,
+      0.842
+     ],
+     [
+      0.18,
+      0.448,
+      0.5,
+      0.542,
+      0.562,
+      0.475,
+      0.463,
+      0.609
+     ],
+     [
+      0.035,
+      0.174,
+      0.535,
+      0.505,
+      0.518,
+      0.546,
+      0.409,
+      0.456
+     ],
+     [
+      0.015,
+      0.098,
+      0.433,
+      0.54,
+      0.546,
+      0.613,
+      0.296,
+      0.221
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d2": {
+   "key": "gemm_fe26dd9be8_u70",
+   "run": "~/rv_final/work/live_runs/gemm_fe26dd9be8_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/row",
+    "set_directive_array_partition -type complete gemm A",
+    "set_directive_array_partition -type complete gemm B",
+    "set_directive_array_partition -type complete gemm C"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 144,
+   "pred": {
+    "hot": 18,
+    "max": 0.698,
+    "patches": [
+     [
+      0.25,
+      0.449,
+      0.478,
+      0.493,
+      0.443,
+      0.408,
+      0.297,
+      0.114
+     ],
+     [
+      0.423,
+      0.531,
+      0.635,
+      0.599,
+      0.585,
+      0.568,
+      0.514,
+      0.449
+     ],
+     [
+      0.265,
+      0.547,
+      0.698,
+      0.636,
+      0.626,
+      0.587,
+      0.577,
+      0.514
+     ],
+     [
+      0.369,
+      0.563,
+      0.68,
+      0.678,
+      0.651,
+      0.626,
+      0.652,
+      0.577
+     ],
+     [
+      0.484,
+      0.605,
+      0.673,
+      0.677,
+      0.682,
+      0.652,
+      0.684,
+      0.511
+     ],
+     [
+      0.488,
+      0.596,
+      0.558,
+      0.56,
+      0.622,
+      0.627,
+      0.69,
+      0.428
+     ],
+     [
+      0.457,
+      0.509,
+      0.467,
+      0.447,
+      0.489,
+      0.532,
+      0.586,
+      0.372
+     ],
+     [
+      0.305,
+      0.433,
+      0.295,
+      0.297,
+      0.428,
+      0.471,
+      0.427,
+      0.19
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   }
+  },
+  "d3": {
+   "key": "gemm_fe26dd9be8_u55",
+   "run": "~/rv_final/work/live_runs/gemm_fe26dd9be8_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/row",
+    "set_directive_array_partition -type complete gemm A",
+    "set_directive_array_partition -type complete gemm B",
+    "set_directive_array_partition -type complete gemm C"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 144,
+   "pred": {
+    "hot": 7,
+    "max": 0.664,
+    "patches": [
+     [
+      0.115,
+      0.374,
+      0.462,
+      0.514,
+      0.493,
+      0.305,
+      0.253,
+      0.129
+     ],
+     [
+      0.142,
+      0.375,
+      0.534,
+      0.599,
+      0.614,
+      0.435,
+      0.445,
+      0.378
+     ],
+     [
+      0.329,
+      0.424,
+      0.512,
+      0.556,
+      0.604,
+      0.503,
+      0.479,
+      0.4
+     ],
+     [
+      0.41,
+      0.492,
+      0.56,
+      0.609,
+      0.618,
+      0.605,
+      0.523,
+      0.451
+     ],
+     [
+      0.464,
+      0.559,
+      0.584,
+      0.664,
+      0.641,
+      0.557,
+      0.526,
+      0.459
+     ],
+     [
+      0.43,
+      0.532,
+      0.522,
+      0.561,
+      0.568,
+      0.484,
+      0.474,
+      0.362
+     ],
+     [
+      0.399,
+      0.372,
+      0.375,
+      0.518,
+      0.532,
+      0.486,
+      0.432,
+      0.287
+     ],
+     [
+      0.143,
+      0.197,
+      0.363,
+      0.413,
+      0.408,
+      0.374,
+      0.309,
+      0.116
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   }
+  },
+  "d4": {
+   "key": "gemm_7c993b80db_u60",
+   "run": "~/rv_final/work/live_runs/gemm_7c993b80db_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 2 gemm/row",
+    "set_directive_array_partition -type complete gemm A",
+    "set_directive_array_partition -type complete gemm B",
+    "set_directive_array_partition -type complete gemm C"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 409,
+   "pred": {
+    "hot": 9,
+    "max": 0.756,
+    "patches": [
+     [
+      0.088,
+      0.167,
+      0.408,
+      0.423,
+      0.44,
+      0.254,
+      0.132,
+      0.03
+     ],
+     [
+      0.363,
+      0.444,
+      0.471,
+      0.544,
+      0.506,
+      0.442,
+      0.305,
+      0.059
+     ],
+     [
+      0.441,
+      0.527,
+      0.536,
+      0.616,
+      0.576,
+      0.473,
+      0.416,
+      0.325
+     ],
+     [
+      0.526,
+      0.566,
+      0.648,
+      0.756,
+      0.701,
+      0.584,
+      0.571,
+      0.573
+     ],
+     [
+      0.507,
+      0.548,
+      0.679,
+      0.746,
+      0.702,
+      0.615,
+      0.508,
+      0.481
+     ],
+     [
+      0.395,
+      0.464,
+      0.551,
+      0.65,
+      0.579,
+      0.511,
+      0.451,
+      0.391
+     ],
+     [
+      0.246,
+      0.412,
+      0.479,
+      0.504,
+      0.516,
+      0.46,
+      0.438,
+      0.339
+     ],
+     [
+      0.028,
+      0.15,
+      0.41,
+      0.42,
+      0.488,
+      0.417,
+      0.224,
+      0.175
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   }
+  },
+  "d5": {
+   "key": "gemm_f352fbf846_u60",
+   "run": "~/rv_final/work/live_runs/gemm_f352fbf846_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 2 gemm/col",
+    "set_directive_array_partition -type complete gemm A",
+    "set_directive_array_partition -type complete gemm B",
+    "set_directive_array_partition -type complete -dim 2 gemm C"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 144,
+   "pred": {
+    "hot": 7,
+    "max": 0.655,
+    "patches": [
+     [
+      0.14,
+      0.122,
+      0.383,
+      0.433,
+      0.517,
+      0.514,
+      0.346,
+      0.028
+     ],
+     [
+      0.394,
+      0.477,
+      0.461,
+      0.508,
+      0.534,
+      0.494,
+      0.41,
+      0.193
+     ],
+     [
+      0.452,
+      0.499,
+      0.524,
+      0.505,
+      0.505,
+      0.475,
+      0.454,
+      0.405
+     ],
+     [
+      0.517,
+      0.586,
+      0.623,
+      0.569,
+      0.526,
+      0.532,
+      0.522,
+      0.51
+     ],
+     [
+      0.5,
+      0.655,
+      0.641,
+      0.612,
+      0.603,
+      0.632,
+      0.57,
+      0.634
+     ],
+     [
+      0.512,
+      0.562,
+      0.527,
+      0.555,
+      0.558,
+      0.515,
+      0.501,
+      0.544
+     ],
+     [
+      0.231,
+      0.296,
+      0.441,
+      0.481,
+      0.504,
+      0.422,
+      0.402,
+      0.395
+     ],
+     [
+      0.033,
+      0.083,
+      0.291,
+      0.373,
+      0.402,
+      0.293,
+      0.075,
+      0.043
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   }
+  },
+  "d6": {
+   "key": "gemm_f352fbf846_u55",
+   "run": "~/rv_final/work/live_runs/gemm_f352fbf846_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 2 gemm/col",
+    "set_directive_array_partition -type complete gemm A",
+    "set_directive_array_partition -type complete gemm B",
+    "set_directive_array_partition -type complete -dim 2 gemm C"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 144,
+   "pred": {
+    "hot": 3,
+    "max": 0.635,
+    "patches": [
+     [
+      0.026,
+      0.055,
+      0.392,
+      0.423,
+      0.461,
+      0.364,
+      0.241,
+      0.026
+     ],
+     [
+      0.146,
+      0.27,
+      0.434,
+      0.455,
+      0.443,
+      0.436,
+      0.319,
+      0.088
+     ],
+     [
+      0.419,
+      0.421,
+      0.457,
+      0.466,
+      0.458,
+      0.458,
+      0.446,
+      0.404
+     ],
+     [
+      0.556,
+      0.536,
+      0.546,
+      0.565,
+      0.536,
+      0.612,
+      0.552,
+      0.505
+     ],
+     [
+      0.539,
+      0.522,
+      0.538,
+      0.576,
+      0.635,
+      0.615,
+      0.515,
+      0.501
+     ],
+     [
+      0.364,
+      0.383,
+      0.485,
+      0.526,
+      0.55,
+      0.478,
+      0.475,
+      0.38
+     ],
+     [
+      0.065,
+      0.354,
+      0.457,
+      0.448,
+      0.454,
+      0.443,
+      0.389,
+      0.129
+     ],
+     [
+      0.038,
+      0.375,
+      0.452,
+      0.474,
+      0.422,
+      0.424,
+      0.364,
+      0.047
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   },
+   "true": {
+    "hot": 10,
+    "overflow": 0,
+    "max": 0.733,
+    "patches": [
+     [
+      0.09,
+      0.117,
+      0.473,
+      0.652,
+      0.574,
+      0.401,
+      0.203,
+      0.007
+     ],
+     [
+      0.186,
+      0.248,
+      0.442,
+      0.485,
+      0.494,
+      0.401,
+      0.287,
+      0.061
+     ],
+     [
+      0.486,
+      0.473,
+      0.517,
+      0.563,
+      0.527,
+      0.48,
+      0.529,
+      0.471
+     ],
+     [
+      0.611,
+      0.581,
+      0.587,
+      0.613,
+      0.593,
+      0.597,
+      0.674,
+      0.665
+     ],
+     [
+      0.612,
+      0.566,
+      0.565,
+      0.566,
+      0.65,
+      0.59,
+      0.605,
+      0.733
+     ],
+     [
+      0.346,
+      0.389,
+      0.481,
+      0.5,
+      0.62,
+      0.475,
+      0.537,
+      0.558
+     ],
+     [
+      0.047,
+      0.366,
+      0.459,
+      0.44,
+      0.524,
+      0.43,
+      0.436,
+      0.12
+     ],
+     [
+      0.012,
+      0.372,
+      0.54,
+      0.555,
+      0.573,
+      0.479,
+      0.417,
+      0.049
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d7": {
+   "key": "gemm_f352fbf846_u70",
+   "run": "~/rv_final/work/live_runs/gemm_f352fbf846_u70",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 2 gemm/col",
+    "set_directive_array_partition -type complete gemm A",
+    "set_directive_array_partition -type complete gemm B",
+    "set_directive_array_partition -type complete -dim 2 gemm C"
+   ],
+   "util": 0.7,
+   "source": "live",
+   "charged": true,
+   "latency": 144,
+   "pred": {
+    "hot": 13,
+    "max": 0.698,
+    "patches": [
+     [
+      0.162,
+      0.183,
+      0.363,
+      0.481,
+      0.559,
+      0.59,
+      0.469,
+      0.137
+     ],
+     [
+      0.441,
+      0.507,
+      0.508,
+      0.495,
+      0.569,
+      0.54,
+      0.492,
+      0.217
+     ],
+     [
+      0.518,
+      0.547,
+      0.537,
+      0.553,
+      0.556,
+      0.51,
+      0.489,
+      0.321
+     ],
+     [
+      0.546,
+      0.625,
+      0.662,
+      0.613,
+      0.558,
+      0.516,
+      0.528,
+      0.523
+     ],
+     [
+      0.575,
+      0.68,
+      0.694,
+      0.698,
+      0.661,
+      0.651,
+      0.601,
+      0.626
+     ],
+     [
+      0.504,
+      0.521,
+      0.602,
+      0.59,
+      0.598,
+      0.544,
+      0.608,
+      0.656
+     ],
+     [
+      0.182,
+      0.39,
+      0.468,
+      0.516,
+      0.534,
+      0.417,
+      0.512,
+      0.476
+     ],
+     [
+      0.032,
+      0.149,
+      0.353,
+      0.419,
+      0.419,
+      0.251,
+      0.169,
+      0.142
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   }
+  },
+  "d8": {
+   "key": "gemm_1764f4b0db_u60",
+   "run": "~/rv_final/work/live_runs/gemm_1764f4b0db_u60",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 2 gemm/col",
+    "set_directive_array_partition -type complete gemm A",
+    "set_directive_array_partition -type complete gemm B",
+    "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+   ],
+   "util": 0.6,
+   "source": "live",
+   "charged": true,
+   "latency": 145,
+   "pred": {
+    "hot": 2,
+    "max": 0.655,
+    "patches": [
+     [
+      0.026,
+      0.329,
+      0.428,
+      0.562,
+      0.483,
+      0.449,
+      0.41,
+      0.063
+     ],
+     [
+      0.294,
+      0.398,
+      0.459,
+      0.526,
+      0.484,
+      0.446,
+      0.466,
+      0.171
+     ],
+     [
+      0.437,
+      0.442,
+      0.476,
+      0.503,
+      0.505,
+      0.457,
+      0.41,
+      0.23
+     ],
+     [
+      0.437,
+      0.48,
+      0.542,
+      0.655,
+      0.569,
+      0.595,
+      0.521,
+      0.497
+     ],
+     [
+      0.508,
+      0.544,
+      0.55,
+      0.579,
+      0.551,
+      0.5,
+      0.605,
+      0.589
+     ],
+     [
+      0.474,
+      0.485,
+      0.469,
+      0.525,
+      0.497,
+      0.443,
+      0.458,
+      0.456
+     ],
+     [
+      0.307,
+      0.309,
+      0.406,
+      0.477,
+      0.471,
+      0.396,
+      0.441,
+      0.411
+     ],
+     [
+      0.025,
+      0.054,
+      0.148,
+      0.307,
+      0.332,
+      0.179,
+      0.218,
+      0.084
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   },
+   "true": {
+    "hot": 7,
+    "overflow": 0,
+    "max": 0.706,
+    "patches": [
+     [
+      0.015,
+      0.33,
+      0.467,
+      0.634,
+      0.546,
+      0.446,
+      0.423,
+      0.044
+     ],
+     [
+      0.299,
+      0.372,
+      0.42,
+      0.593,
+      0.519,
+      0.432,
+      0.448,
+      0.14
+     ],
+     [
+      0.468,
+      0.471,
+      0.417,
+      0.507,
+      0.508,
+      0.401,
+      0.35,
+      0.18
+     ],
+     [
+      0.578,
+      0.478,
+      0.441,
+      0.614,
+      0.555,
+      0.621,
+      0.568,
+      0.704
+     ],
+     [
+      0.685,
+      0.548,
+      0.52,
+      0.525,
+      0.511,
+      0.491,
+      0.605,
+      0.706
+     ],
+     [
+      0.506,
+      0.45,
+      0.453,
+      0.477,
+      0.468,
+      0.447,
+      0.484,
+      0.517
+     ],
+     [
+      0.322,
+      0.353,
+      0.448,
+      0.469,
+      0.47,
+      0.435,
+      0.466,
+      0.42
+     ],
+     [
+      0.021,
+      0.053,
+      0.191,
+      0.362,
+      0.389,
+      0.212,
+      0.23,
+      0.075
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d9": {
+   "key": "gemm_1764f4b0db_u55",
+   "run": "~/rv_final/work/live_runs/gemm_1764f4b0db_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 2 gemm/col",
+    "set_directive_array_partition -type complete gemm A",
+    "set_directive_array_partition -type complete gemm B",
+    "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 145,
+   "pred": {
+    "hot": 0,
+    "max": 0.579,
+    "patches": [
+     [
+      0.026,
+      0.133,
+      0.37,
+      0.434,
+      0.429,
+      0.428,
+      0.374,
+      0.067
+     ],
+     [
+      0.106,
+      0.273,
+      0.419,
+      0.44,
+      0.422,
+      0.447,
+      0.315,
+      0.047
+     ],
+     [
+      0.386,
+      0.406,
+      0.408,
+      0.413,
+      0.491,
+      0.494,
+      0.373,
+      0.188
+     ],
+     [
+      0.549,
+      0.518,
+      0.509,
+      0.512,
+      0.579,
+      0.572,
+      0.562,
+      0.512
+     ],
+     [
+      0.503,
+      0.489,
+      0.485,
+      0.498,
+      0.577,
+      0.516,
+      0.511,
+      0.49
+     ],
+     [
+      0.268,
+      0.305,
+      0.425,
+      0.467,
+      0.505,
+      0.471,
+      0.418,
+      0.293
+     ],
+     [
+      0.143,
+      0.388,
+      0.433,
+      0.461,
+      0.515,
+      0.424,
+      0.385,
+      0.095
+     ],
+     [
+      0.102,
+      0.392,
+      0.446,
+      0.462,
+      0.509,
+      0.47,
+      0.357,
+      0.032
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   },
+   "true": {
+    "hot": 5,
+    "overflow": 0,
+    "max": 0.717,
+    "patches": [
+     [
+      0.005,
+      0.141,
+      0.413,
+      0.471,
+      0.487,
+      0.476,
+      0.417,
+      0.052
+     ],
+     [
+      0.096,
+      0.278,
+      0.463,
+      0.467,
+      0.433,
+      0.45,
+      0.298,
+      0.032
+     ],
+     [
+      0.369,
+      0.45,
+      0.49,
+      0.488,
+      0.546,
+      0.519,
+      0.427,
+      0.252
+     ],
+     [
+      0.587,
+      0.551,
+      0.563,
+      0.574,
+      0.547,
+      0.64,
+      0.642,
+      0.633
+     ],
+     [
+      0.6,
+      0.56,
+      0.538,
+      0.591,
+      0.554,
+      0.599,
+      0.602,
+      0.717
+     ],
+     [
+      0.276,
+      0.319,
+      0.444,
+      0.498,
+      0.493,
+      0.476,
+      0.421,
+      0.275
+     ],
+     [
+      0.131,
+      0.419,
+      0.462,
+      0.484,
+      0.453,
+      0.477,
+      0.403,
+      0.082
+     ],
+     [
+      0.076,
+      0.407,
+      0.488,
+      0.493,
+      0.533,
+      0.5,
+      0.367,
+      0.015
+     ]
+    ],
+    "routable": false
+   }
+  },
+  "d10": {
+   "key": "gemm_b680ecd81d_u55",
+   "run": "~/rv_final/work/live_runs/gemm_b680ecd81d_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 2 gemm/col",
+    "set_directive_array_partition -type complete -dim 2 gemm A",
+    "set_directive_array_partition -type complete -dim 1 gemm B",
+    "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 136,
+   "pred": {
+    "hot": 1,
+    "max": 0.618,
+    "patches": [
+     [
+      0.037,
+      0.13,
+      0.311,
+      0.3,
+      0.482,
+      0.39,
+      0.366,
+      0.098
+     ],
+     [
+      0.332,
+      0.398,
+      0.418,
+      0.456,
+      0.443,
+      0.432,
+      0.443,
+      0.104
+     ],
+     [
+      0.362,
+      0.419,
+      0.444,
+      0.509,
+      0.466,
+      0.435,
+      0.415,
+      0.139
+     ],
+     [
+      0.618,
+      0.58,
+      0.474,
+      0.456,
+      0.517,
+      0.531,
+      0.444,
+      0.39
+     ],
+     [
+      0.597,
+      0.511,
+      0.485,
+      0.419,
+      0.516,
+      0.567,
+      0.527,
+      0.479
+     ],
+     [
+      0.453,
+      0.428,
+      0.421,
+      0.455,
+      0.459,
+      0.465,
+      0.442,
+      0.407
+     ],
+     [
+      0.327,
+      0.368,
+      0.387,
+      0.452,
+      0.46,
+      0.457,
+      0.379,
+      0.265
+     ],
+     [
+      0.025,
+      0.093,
+      0.152,
+      0.329,
+      0.442,
+      0.425,
+      0.409,
+      0.117
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   },
+   "true": {
+    "hot": 2,
+    "overflow": 0,
+    "max": 0.648,
+    "patches": [
+     [
+      0.014,
+      0.106,
+      0.33,
+      0.374,
+      0.556,
+      0.409,
+      0.4,
+      0.061
+     ],
+     [
+      0.305,
+      0.342,
+      0.4,
+      0.452,
+      0.402,
+      0.385,
+      0.398,
+      0.073
+     ],
+     [
+      0.356,
+      0.368,
+      0.423,
+      0.492,
+      0.425,
+      0.356,
+      0.384,
+      0.143
+     ],
+     [
+      0.639,
+      0.522,
+      0.52,
+      0.553,
+      0.543,
+      0.539,
+      0.479,
+      0.432
+     ],
+     [
+      0.648,
+      0.489,
+      0.439,
+      0.379,
+      0.439,
+      0.54,
+      0.5,
+      0.499
+     ],
+     [
+      0.498,
+      0.416,
+      0.326,
+      0.436,
+      0.352,
+      0.362,
+      0.452,
+      0.422
+     ],
+     [
+      0.289,
+      0.362,
+      0.36,
+      0.431,
+      0.448,
+      0.428,
+      0.345,
+      0.269
+     ],
+     [
+      0.018,
+      0.075,
+      0.135,
+      0.335,
+      0.532,
+      0.449,
+      0.405,
+      0.097
+     ]
+    ],
+    "routable": true
+   }
+  },
+  "d11": {
+   "key": "gemm_320c92ca5e_u55",
+   "run": "~/rv_final/work/live_runs/gemm_320c92ca5e_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 4 gemm/col",
+    "set_directive_array_partition -type complete -dim 2 gemm A",
+    "set_directive_array_partition -type complete -dim 1 gemm B",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm C"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 136,
+   "pred": {
+    "hot": 3,
+    "max": 0.681,
+    "patches": [
+     [
+      0.024,
+      0.115,
+      0.354,
+      0.448,
+      0.48,
+      0.4,
+      0.256,
+      0.025
+     ],
+     [
+      0.152,
+      0.368,
+      0.48,
+      0.518,
+      0.552,
+      0.441,
+      0.439,
+      0.253
+     ],
+     [
+      0.366,
+      0.501,
+      0.5,
+      0.554,
+      0.55,
+      0.453,
+      0.494,
+      0.418
+     ],
+     [
+      0.517,
+      0.585,
+      0.665,
+      0.681,
+      0.625,
+      0.546,
+      0.549,
+      0.529
+     ],
+     [
+      0.422,
+      0.468,
+      0.487,
+      0.501,
+      0.514,
+      0.49,
+      0.485,
+      0.474
+     ],
+     [
+      0.416,
+      0.461,
+      0.496,
+      0.449,
+      0.464,
+      0.477,
+      0.461,
+      0.378
+     ],
+     [
+      0.361,
+      0.459,
+      0.47,
+      0.456,
+      0.397,
+      0.42,
+      0.399,
+      0.302
+     ],
+     [
+      0.121,
+      0.283,
+      0.409,
+      0.416,
+      0.187,
+      0.078,
+      0.162,
+      0.064
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   }
+  },
+  "d12": {
+   "key": "gemm_4c4ae969cc_u55",
+   "run": "~/rv_final/work/live_runs/gemm_4c4ae969cc_u55",
+   "directives": [
+    "set_directive_pipeline -II 1 gemm/col",
+    "set_directive_unroll -factor 4 gemm/col",
+    "set_directive_array_partition -type complete -dim 2 gemm A",
+    "set_directive_array_partition -type complete -dim 1 gemm B",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm B",
+    "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm C"
+   ],
+   "util": 0.55,
+   "source": "live",
+   "charged": true,
+   "latency": 72,
+   "pred": {
+    "hot": 0,
+    "max": 0.589,
+    "patches": [
+     [
+      0.104,
+      0.171,
+      0.385,
+      0.435,
+      0.531,
+      0.452,
+      0.338,
+      0.029
+     ],
+     [
+      0.304,
+      0.402,
+      0.385,
+      0.444,
+      0.49,
+      0.441,
+      0.345,
+      0.025
+     ],
+     [
+      0.281,
+      0.402,
+      0.442,
+      0.469,
+      0.484,
+      0.407,
+      0.312,
+      0.193
+     ],
+     [
+      0.43,
+      0.448,
+      0.572,
+      0.546,
+      0.446,
+      0.426,
+      0.45,
+      0.451
+     ],
+     [
+      0.536,
+      0.555,
+      0.586,
+      0.559,
+      0.539,
+      0.514,
+      0.557,
+      0.589
+     ],
+     [
+      0.432,
+      0.484,
+      0.489,
+      0.58,
+      0.542,
+      0.48,
+      0.5,
+      0.471
+     ],
+     [
+      0.37,
+      0.407,
+      0.465,
+      0.54,
+      0.477,
+      0.355,
+      0.418,
+      0.399
+     ],
+     [
+      0.117,
+      0.13,
+      0.41,
+      0.505,
+      0.437,
+      0.111,
+      0.227,
+      0.192
+     ]
+    ],
+    "model": "leave-gemm-out ensemble of 3"
+   },
+   "true": {
+    "hot": 4,
+    "overflow": 0,
+    "max": 0.693,
+    "patches": [
+     [
+      0.081,
+      0.182,
+      0.433,
+      0.495,
+      0.604,
+      0.479,
+      0.373,
+      0.011
+     ],
+     [
+      0.314,
+      0.413,
+      0.364,
+      0.443,
+      0.477,
+      0.42,
+      0.332,
+      0.003
+     ],
+     [
+      0.31,
+      0.463,
+      0.413,
+      0.419,
+      0.457,
+      0.399,
+      0.322,
+      0.204
+     ],
+     [
+      0.587,
+      0.536,
+      0.528,
+      0.502,
+      0.383,
+      0.442,
+      0.464,
+      0.545
+     ],
+     [
+      0.677,
+      0.676,
+      0.554,
+      0.554,
+      0.52,
+      0.558,
+      0.593,
+      0.693
+     ],
+     [
+      0.45,
+      0.518,
+      0.436,
+      0.57,
+      0.589,
+      0.513,
+      0.548,
+      0.494
+     ],
+     [
+      0.376,
+      0.439,
+      0.418,
+      0.504,
+      0.495,
+      0.363,
+      0.417,
+      0.419
+     ],
+     [
+      0.111,
+      0.14,
+      0.433,
+      0.539,
+      0.54,
+      0.142,
+      0.262,
+      0.205
+     ]
+    ],
+    "routable": true
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "time": "23:01:57",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_array_partition -type complete -dim 2 gemm A",
+     "set_directive_array_partition -type complete -dim 1 gemm B"
+    ],
+    "util": 0.7
+   },
+   "rationale": "第一輪先試中等激進的設計：內層 prod 在 pipeline col 下被完全展開，為了每拍能同時讀到 A 的一列與 B 的一行，把 A 沿 dim2、B 沿 dim1 完全分割。util 取 0.7 作為折衷，先看延遲、II 與熱點溯源。",
+   "result": {
+    "design": "d1",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_array_partition -type complete -dim 2 gemm A",
+     "set_directive_array_partition -type complete -dim 1 gemm B"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 264,
+     "interval": 256,
+     "DSP": 16,
+     "FF": 790,
+     "LUT": 507,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 256,
+      "latency": 262,
+      "II": 1
+     }
+    ],
+    "cells": 32377,
+    "area_um2": 41535.0,
+    "evaluations_left": 11,
+    "routevision": {
+     "predicted_hot_patches": 2,
+     "patches_near_threshold_0.5_0.6": 22,
+     "max_patch_util": 0.711,
+     "util_map_8x8": "0.12 0.44 0.51 0.60 0.47 0.48 0.29 0.23\n0.35 0.48 0.46 0.55 0.53 0.50 0.45 0.26\n0.36 0.49 0.46 0.55 0.50 0.47 0.34 0.11\n0.49 0.54 0.51 0.48 0.57 0.52 0.50 0.21\n0.42 0.47 0.54 0.57 0.58 0.60 0.62 0.71\n0.24 0.46 0.49 0.56 0.59 0.55 0.50 0.50\n0.04 0.21 0.49 0.49 0.54 0.56 0.43 0.43\n0.02 0.11 0.39 0.47 0.47 0.54 0.29 0.21",
+     "models_disagree_patches": 6,
+     "max_patch_std_across_models": 0.022,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.117,
+       0.444,
+       0.509,
+       0.596,
+       0.471,
+       0.479,
+       0.294,
+       0.231
+      ],
+      [
+       0.355,
+       0.478,
+       0.464,
+       0.55,
+       0.532,
+       0.505,
+       0.451,
+       0.261
+      ],
+      [
+       0.356,
+       0.493,
+       0.464,
+       0.554,
+       0.502,
+       0.473,
+       0.339,
+       0.112
+      ],
+      [
+       0.487,
+       0.536,
+       0.51,
+       0.477,
+       0.569,
+       0.519,
+       0.504,
+       0.209
+      ],
+      [
+       0.416,
+       0.467,
+       0.538,
+       0.572,
+       0.578,
+       0.599,
+       0.62,
+       0.711
+      ],
+      [
+       0.239,
+       0.458,
+       0.495,
+       0.56,
+       0.591,
+       0.553,
+       0.497,
+       0.495
+      ],
+      [
+       0.041,
+       0.208,
+       0.493,
+       0.49,
+       0.538,
+       0.56,
+       0.426,
+       0.429
+      ],
+      [
+       0.023,
+       0.108,
+       0.392,
+       0.469,
+       0.474,
+       0.541,
+       0.288,
+       0.212
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 2,
+     "worst_patches_used": false,
+     "traced_share": 0.718,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.453
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.264
+      },
+      {
+       "kind": "line",
+       "name": "15",
+       "line": 15,
+       "code": "C[i][j] = sum;",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 1,
+   "flow_seconds": 0,
+   "vtime_min": 0.5
+  },
+  {
+   "step": 2,
+   "time": "23:08:29",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/row",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete gemm C"
+    ],
+    "util": 0.7
+   },
+   "rationale": "d1 延遲 264 cycles、II=1，但 col 迴圈仍是逐 j 序列。更激進方向：pipeline row（自動展開 col 與 prod，等於同時算一整列 16×16 的乘加），並把 A/B/C 完全分割以提供足夠埠數。先看 DSP 與熱點變化；util 維持 0.7。",
+   "result": {
+    "design": "d2",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/row",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete gemm C"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 144,
+     "interval": 145,
+     "DSP": 256,
+     "FF": 23397,
+     "LUT": 12061,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row",
+      "trip": 16,
+      "latency": 133,
+      "II": 8
+     }
+    ],
+    "cells": 551386,
+    "area_um2": 729313.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm_Pipeline_row' (loop 'row'): Unable to schedule 'store' operation 0 bit ('C_14_addr_14_write_ln15', ../../kernels/gemm.cpp:15) of variable 'sum', ../../kernels/gemm.",
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm_Pipeline_row' (loop 'row'): Unable to schedule 'store' operation 0 bit ('C_14_addr_12_write_ln15', ../../kernels/gemm.cpp:15) of variable 'sum', ../../kernels/gemm.",
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm_Pipeline_row' (loop 'row'): Unable to schedule 'store' operation 0 bit ('C_14_addr_10_write_ln15', ../../kernels/gemm.cpp:15) of variable 'sum', ../../kernels/gemm.",
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm_Pipeline_row' (loop 'row'): Unable to schedule 'store' operation 0 bit ('C_14_addr_8_write_ln15', ../../kernels/gemm.cpp:15) of variable 'sum', ../../kernels/gemm.c"
+    ],
+    "evaluations_left": 10,
+    "routevision": {
+     "predicted_hot_patches": 18,
+     "patches_near_threshold_0.5_0.6": 18,
+     "max_patch_util": 0.698,
+     "util_map_8x8": "0.25 0.45 0.48 0.49 0.44 0.41 0.30 0.11\n0.42 0.53 0.63 0.60 0.59 0.57 0.51 0.45\n0.27 0.55 0.70 0.64 0.63 0.59 0.58 0.51\n0.37 0.56 0.68 0.68 0.65 0.63 0.65 0.58\n0.48 0.60 0.67 0.68 0.68 0.65 0.68 0.51\n0.49 0.60 0.56 0.56 0.62 0.63 0.69 0.43\n0.46 0.51 0.47 0.45 0.49 0.53 0.59 0.37\n0.30 0.43 0.30 0.30 0.43 0.47 0.43 0.19",
+     "models_disagree_patches": 22,
+     "max_patch_std_across_models": 0.059,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.25,
+       0.449,
+       0.478,
+       0.493,
+       0.443,
+       0.408,
+       0.297,
+       0.114
+      ],
+      [
+       0.423,
+       0.531,
+       0.635,
+       0.599,
+       0.585,
+       0.568,
+       0.514,
+       0.449
+      ],
+      [
+       0.265,
+       0.547,
+       0.698,
+       0.636,
+       0.626,
+       0.587,
+       0.577,
+       0.514
+      ],
+      [
+       0.369,
+       0.563,
+       0.68,
+       0.678,
+       0.651,
+       0.626,
+       0.652,
+       0.577
+      ],
+      [
+       0.484,
+       0.605,
+       0.673,
+       0.677,
+       0.682,
+       0.652,
+       0.684,
+       0.511
+      ],
+      [
+       0.488,
+       0.596,
+       0.558,
+       0.56,
+       0.622,
+       0.627,
+       0.69,
+       0.428
+      ],
+      [
+       0.457,
+       0.509,
+       0.467,
+       0.447,
+       0.489,
+       0.532,
+       0.586,
+       0.372
+      ],
+      [
+       0.305,
+       0.433,
+       0.295,
+       0.297,
+       0.428,
+       0.471,
+       0.427,
+       0.19
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 18,
+     "worst_patches_used": false,
+     "traced_share": 0.679,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.385
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.197
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 8,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.093
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.004
+      },
+      {
+       "kind": "array",
+       "name": "C",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 2,
+   "flow_seconds": 341,
+   "vtime_min": 6.3
+  },
+  {
+   "step": 3,
+   "time": "23:15:26",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/row",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete gemm C"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d2 延遲 144 很有吸引力，但 RouteVision 預測 18 個熱點（超過 4）。設計本身不改，只把 util 從 0.7 降到 0.55，讓晶片變大、區塊使用率下降，檢驗是否能把熱點壓到門檻以下。",
+   "result": {
+    "design": "d3",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/row",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete gemm C"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 144,
+     "interval": 145,
+     "DSP": 256,
+     "FF": 23397,
+     "LUT": 12061,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row",
+      "trip": 16,
+      "latency": 133,
+      "II": 8
+     }
+    ],
+    "cells": 551386,
+    "area_um2": 729313.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm_Pipeline_row' (loop 'row'): Unable to schedule 'store' operation 0 bit ('C_14_addr_14_write_ln15', ../../kernels/gemm.cpp:15) of variable 'sum', ../../kernels/gemm.",
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm_Pipeline_row' (loop 'row'): Unable to schedule 'store' operation 0 bit ('C_14_addr_12_write_ln15', ../../kernels/gemm.cpp:15) of variable 'sum', ../../kernels/gemm.",
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm_Pipeline_row' (loop 'row'): Unable to schedule 'store' operation 0 bit ('C_14_addr_10_write_ln15', ../../kernels/gemm.cpp:15) of variable 'sum', ../../kernels/gemm.",
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm_Pipeline_row' (loop 'row'): Unable to schedule 'store' operation 0 bit ('C_14_addr_8_write_ln15', ../../kernels/gemm.cpp:15) of variable 'sum', ../../kernels/gemm.c"
+    ],
+    "evaluations_left": 9,
+    "routevision": {
+     "predicted_hot_patches": 7,
+     "patches_near_threshold_0.5_0.6": 18,
+     "max_patch_util": 0.664,
+     "util_map_8x8": "0.11 0.37 0.46 0.51 0.49 0.31 0.25 0.13\n0.14 0.37 0.53 0.60 0.61 0.43 0.45 0.38\n0.33 0.42 0.51 0.56 0.60 0.50 0.48 0.40\n0.41 0.49 0.56 0.61 0.62 0.60 0.52 0.45\n0.46 0.56 0.58 0.66 0.64 0.56 0.53 0.46\n0.43 0.53 0.52 0.56 0.57 0.48 0.47 0.36\n0.40 0.37 0.38 0.52 0.53 0.49 0.43 0.29\n0.14 0.20 0.36 0.41 0.41 0.37 0.31 0.12",
+     "models_disagree_patches": 15,
+     "max_patch_std_across_models": 0.066,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.115,
+       0.374,
+       0.462,
+       0.514,
+       0.493,
+       0.305,
+       0.253,
+       0.129
+      ],
+      [
+       0.142,
+       0.375,
+       0.534,
+       0.599,
+       0.614,
+       0.435,
+       0.445,
+       0.378
+      ],
+      [
+       0.329,
+       0.424,
+       0.512,
+       0.556,
+       0.604,
+       0.503,
+       0.479,
+       0.4
+      ],
+      [
+       0.41,
+       0.492,
+       0.56,
+       0.609,
+       0.618,
+       0.605,
+       0.523,
+       0.451
+      ],
+      [
+       0.464,
+       0.559,
+       0.584,
+       0.664,
+       0.641,
+       0.557,
+       0.526,
+       0.459
+      ],
+      [
+       0.43,
+       0.532,
+       0.522,
+       0.561,
+       0.568,
+       0.484,
+       0.474,
+       0.362
+      ],
+      [
+       0.399,
+       0.372,
+       0.375,
+       0.518,
+       0.532,
+       0.486,
+       0.432,
+       0.287
+      ],
+      [
+       0.143,
+       0.197,
+       0.363,
+       0.413,
+       0.408,
+       0.374,
+       0.309,
+       0.116
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 7,
+     "worst_patches_used": false,
+     "traced_share": 0.648,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.374
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.177
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 8,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.089
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.007
+      },
+      {
+       "kind": "array",
+       "name": "C",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 3,
+   "flow_seconds": 367,
+   "vtime_min": 12.5
+  },
+  {
+   "step": 4,
+   "time": "23:19:40",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/row",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete gemm C"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d2 的 II=8 與 256 DSP 使熱點達 7–18 個，即使降 util 仍超標。改走中間路線：保留 d1 較小的 col 流水線（每拍一個 j 的 16 路乘加），再把外層 row 展開 2 倍，理論延遲約減半，DSP 約 32，面積與熱點應介於 d1 與 d2 之間。A/B/C 全分割以避免同 bank 埠衝突。util 取 0.6。",
+   "result": {
+    "design": "d4",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/row",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete gemm C"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 409,
+     "interval": 410,
+     "DSP": 32,
+     "FF": 6855,
+     "LUT": 4496,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row",
+      "trip": 8,
+      "latency": 400
+     },
+     {
+      "loop": "col",
+      "trip": 16,
+      "latency": 21,
+      "II": 1
+     }
+    ],
+    "cells": 77056,
+    "area_um2": 115857.0,
+    "evaluations_left": 8,
+    "routevision": {
+     "predicted_hot_patches": 9,
+     "patches_near_threshold_0.5_0.6": 18,
+     "max_patch_util": 0.756,
+     "util_map_8x8": "0.09 0.17 0.41 0.42 0.44 0.25 0.13 0.03\n0.36 0.44 0.47 0.54 0.51 0.44 0.31 0.06\n0.44 0.53 0.54 0.62 0.58 0.47 0.42 0.32\n0.53 0.57 0.65 0.76 0.70 0.58 0.57 0.57\n0.51 0.55 0.68 0.75 0.70 0.61 0.51 0.48\n0.40 0.46 0.55 0.65 0.58 0.51 0.45 0.39\n0.25 0.41 0.48 0.50 0.52 0.46 0.44 0.34\n0.03 0.15 0.41 0.42 0.49 0.42 0.22 0.18",
+     "models_disagree_patches": 7,
+     "max_patch_std_across_models": 0.047,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.088,
+       0.167,
+       0.408,
+       0.423,
+       0.44,
+       0.254,
+       0.132,
+       0.03
+      ],
+      [
+       0.363,
+       0.444,
+       0.471,
+       0.544,
+       0.506,
+       0.442,
+       0.305,
+       0.059
+      ],
+      [
+       0.441,
+       0.527,
+       0.536,
+       0.616,
+       0.576,
+       0.473,
+       0.416,
+       0.325
+      ],
+      [
+       0.526,
+       0.566,
+       0.648,
+       0.756,
+       0.701,
+       0.584,
+       0.571,
+       0.573
+      ],
+      [
+       0.507,
+       0.548,
+       0.679,
+       0.746,
+       0.702,
+       0.615,
+       0.508,
+       0.481
+      ],
+      [
+       0.395,
+       0.464,
+       0.551,
+       0.65,
+       0.579,
+       0.511,
+       0.451,
+       0.391
+      ],
+      [
+       0.246,
+       0.412,
+       0.479,
+       0.504,
+       0.516,
+       0.46,
+       0.438,
+       0.339
+      ],
+      [
+       0.028,
+       0.15,
+       0.41,
+       0.42,
+       0.488,
+       0.417,
+       0.224,
+       0.175
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 9,
+     "worst_patches_used": false,
+     "traced_share": 0.613,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.397
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.173
+      },
+      {
+       "kind": "loop",
+       "name": "col",
+       "line": 10,
+       "code": "for (int j = 0; j < N; j++) {",
+       "share": 0.03
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.011
+      },
+      {
+       "kind": "array",
+       "name": "C",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 4,
+   "flow_seconds": 237,
+   "vtime_min": 16.6
+  },
+  {
+   "step": 5,
+   "time": "23:20:05",
+   "tool": "real_route",
+   "args": {
+    "design": "d1"
+   },
+   "rationale": "d1 是目前延遲最低且預測熱點僅 2 個的可行候選（延遲 264、DSP 16）。先用真實繞線確認它是否可繞、熱點是否 ≤4，作為後續探索的可靠保底設計。",
+   "result": {
+    "design": "d1",
+    "routable": true,
+    "true_hot_patches": 4,
+    "overflow": 0,
+    "max_patch_util": 0.842,
+    "util_map_8x8": "0.13 0.39 0.54 0.70 0.49 0.53 0.31 0.23\n0.39 0.47 0.40 0.52 0.49 0.51 0.39 0.27\n0.36 0.45 0.40 0.47 0.47 0.43 0.34 0.15\n0.52 0.51 0.39 0.39 0.51 0.42 0.46 0.29\n0.41 0.39 0.41 0.42 0.49 0.53 0.60 0.84\n0.18 0.45 0.50 0.54 0.56 0.47 0.46 0.61\n0.04 0.17 0.54 0.51 0.52 0.55 0.41 0.46\n0.01 0.10 0.43 0.54 0.55 0.61 0.30 0.22",
+    "time_left_min": 103
+   },
+   "cost": 5,
+   "cost_total": 9,
+   "flow_seconds": 0,
+   "vtime_min": 17.1
+  },
+  {
+   "step": 6,
+   "time": "23:23:01",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete -dim 2 gemm C"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d1 真實可繞但熱點恰為 4（門檻上限），餘裕很小。d2 的 row 流水線有 II=8 的 C 寫入衝突且 DSP 256 太密。改走中間路線：仍用 d1 的 col 流水線（它把 row×col 攤平成 256 次迭代），再將 col 展開 2 倍，使每拍同時算 2 個 j，理論延遲約減半、DSP 約 32。B 需完全分割以提供 2 個同時讀取，C 沿 dim2 分割以支援 2 次寫入；util 降到 0.6 以增加繞線餘裕。",
+   "result": {
+    "design": "d5",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete -dim 2 gemm C"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 144,
+     "interval": 145,
+     "DSP": 32,
+     "FF": 6082,
+     "LUT": 3646,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 128,
+      "latency": 133,
+      "II": 1
+     }
+    ],
+    "cells": 76038,
+    "area_um2": 113929.0,
+    "evaluations_left": 7,
+    "routevision": {
+     "predicted_hot_patches": 7,
+     "patches_near_threshold_0.5_0.6": 25,
+     "max_patch_util": 0.655,
+     "util_map_8x8": "0.14 0.12 0.38 0.43 0.52 0.51 0.35 0.03\n0.39 0.48 0.46 0.51 0.53 0.49 0.41 0.19\n0.45 0.50 0.52 0.51 0.50 0.47 0.45 0.40\n0.52 0.59 0.62 0.57 0.53 0.53 0.52 0.51\n0.50 0.66 0.64 0.61 0.60 0.63 0.57 0.63\n0.51 0.56 0.53 0.55 0.56 0.51 0.50 0.54\n0.23 0.30 0.44 0.48 0.50 0.42 0.40 0.39\n0.03 0.08 0.29 0.37 0.40 0.29 0.07 0.04",
+     "models_disagree_patches": 8,
+     "max_patch_std_across_models": 0.04,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.14,
+       0.122,
+       0.383,
+       0.433,
+       0.517,
+       0.514,
+       0.346,
+       0.028
+      ],
+      [
+       0.394,
+       0.477,
+       0.461,
+       0.508,
+       0.534,
+       0.494,
+       0.41,
+       0.193
+      ],
+      [
+       0.452,
+       0.499,
+       0.524,
+       0.505,
+       0.505,
+       0.475,
+       0.454,
+       0.405
+      ],
+      [
+       0.517,
+       0.586,
+       0.623,
+       0.569,
+       0.526,
+       0.532,
+       0.522,
+       0.51
+      ],
+      [
+       0.5,
+       0.655,
+       0.641,
+       0.612,
+       0.603,
+       0.632,
+       0.57,
+       0.634
+      ],
+      [
+       0.512,
+       0.562,
+       0.527,
+       0.555,
+       0.558,
+       0.515,
+       0.501,
+       0.544
+      ],
+      [
+       0.231,
+       0.296,
+       0.441,
+       0.481,
+       0.504,
+       0.422,
+       0.402,
+       0.395
+      ],
+      [
+       0.033,
+       0.083,
+       0.291,
+       0.373,
+       0.402,
+       0.293,
+       0.075,
+       0.043
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 7,
+     "worst_patches_used": false,
+     "traced_share": 0.676,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.388
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.187
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 8,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.1
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.001
+      },
+      {
+       "kind": "line",
+       "name": "10",
+       "line": 10,
+       "code": "for (int j = 0; j < N; j++) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 10,
+   "flow_seconds": 151,
+   "vtime_min": 19.9
+  },
+  {
+   "step": 7,
+   "time": "23:27:15",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete -dim 2 gemm C"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d5 延遲 144（比 d1 的 264 快約 45%）、DSP 32，但預測仍有 7 個熱點。設計不變，只把 util 降到下限 0.55，給區塊密度更多空間，目標是把熱點壓到 4 以下。",
+   "result": {
+    "design": "d6",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete -dim 2 gemm C"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 144,
+     "interval": 145,
+     "DSP": 32,
+     "FF": 6082,
+     "LUT": 3646,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 128,
+      "latency": 133,
+      "II": 1
+     }
+    ],
+    "cells": 76038,
+    "area_um2": 113929.0,
+    "evaluations_left": 6,
+    "routevision": {
+     "predicted_hot_patches": 3,
+     "patches_near_threshold_0.5_0.6": 15,
+     "max_patch_util": 0.635,
+     "util_map_8x8": "0.03 0.06 0.39 0.42 0.46 0.36 0.24 0.03\n0.15 0.27 0.43 0.45 0.44 0.44 0.32 0.09\n0.42 0.42 0.46 0.47 0.46 0.46 0.45 0.40\n0.56 0.54 0.55 0.56 0.54 0.61 0.55 0.50\n0.54 0.52 0.54 0.58 0.64 0.62 0.51 0.50\n0.36 0.38 0.49 0.53 0.55 0.48 0.47 0.38\n0.07 0.35 0.46 0.45 0.45 0.44 0.39 0.13\n0.04 0.37 0.45 0.47 0.42 0.42 0.36 0.05",
+     "models_disagree_patches": 4,
+     "max_patch_std_across_models": 0.03,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.026,
+       0.055,
+       0.392,
+       0.423,
+       0.461,
+       0.364,
+       0.241,
+       0.026
+      ],
+      [
+       0.146,
+       0.27,
+       0.434,
+       0.455,
+       0.443,
+       0.436,
+       0.319,
+       0.088
+      ],
+      [
+       0.419,
+       0.421,
+       0.457,
+       0.466,
+       0.458,
+       0.458,
+       0.446,
+       0.404
+      ],
+      [
+       0.556,
+       0.536,
+       0.546,
+       0.565,
+       0.536,
+       0.612,
+       0.552,
+       0.505
+      ],
+      [
+       0.539,
+       0.522,
+       0.538,
+       0.576,
+       0.635,
+       0.615,
+       0.515,
+       0.501
+      ],
+      [
+       0.364,
+       0.383,
+       0.485,
+       0.526,
+       0.55,
+       0.478,
+       0.475,
+       0.38
+      ],
+      [
+       0.065,
+       0.354,
+       0.457,
+       0.448,
+       0.454,
+       0.443,
+       0.389,
+       0.129
+      ],
+      [
+       0.038,
+       0.375,
+       0.452,
+       0.474,
+       0.422,
+       0.424,
+       0.364,
+       0.047
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 3,
+     "worst_patches_used": false,
+     "traced_share": 0.733,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.372
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.224
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 8,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.124
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.012
+      },
+      {
+       "kind": "array",
+       "name": "C",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 11,
+   "flow_seconds": 244,
+   "vtime_min": 24.0
+  },
+  {
+   "step": 8,
+   "time": "23:28:00",
+   "tool": "real_route",
+   "args": {
+    "design": "d6"
+   },
+   "rationale": "d6 延遲 144、DSP 32，RouteVision 預測熱點 3 個（低於門檻 4），是目前最好的候選。需用真實繞線確認沒有 overflow 且真實熱點 ≤ 4，才能作為交付候選。",
+   "result": {
+    "design": "d6",
+    "routable": false,
+    "true_hot_patches": 10,
+    "overflow": 0,
+    "max_patch_util": 0.733,
+    "util_map_8x8": "0.09 0.12 0.47 0.65 0.57 0.40 0.20 0.01\n0.19 0.25 0.44 0.48 0.49 0.40 0.29 0.06\n0.49 0.47 0.52 0.56 0.53 0.48 0.53 0.47\n0.61 0.58 0.59 0.61 0.59 0.60 0.67 0.67\n0.61 0.57 0.56 0.57 0.65 0.59 0.60 0.73\n0.35 0.39 0.48 0.50 0.62 0.47 0.54 0.56\n0.05 0.37 0.46 0.44 0.52 0.43 0.44 0.12\n0.01 0.37 0.54 0.56 0.57 0.48 0.42 0.05",
+    "time_left_min": 95
+   },
+   "cost": 5,
+   "cost_total": 16,
+   "flow_seconds": 40,
+   "vtime_min": 24.7
+  },
+  {
+   "step": 9,
+   "time": "23:31:27",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete -dim 2 gemm C"
+    ],
+    "util": 0.7
+   },
+   "rationale": "真實繞線顯示 d6（util 0.55）有 10 個熱點，RouteVision 只預測 3 個，預測低估嚴重。d1 在 util 0.7 反而真實可繞（4 個熱點）。因此對 d5 這組設計在 util 0.7 再評估一次，看延遲不變時熱點是否較少（util 較高時晶片較小，可能縮短連線）。",
+   "result": {
+    "design": "d7",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type complete -dim 2 gemm C"
+    ],
+    "util": 0.7,
+    "hls": {
+     "latency": 144,
+     "interval": 145,
+     "DSP": 32,
+     "FF": 6082,
+     "LUT": 3646,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 128,
+      "latency": 133,
+      "II": 1
+     }
+    ],
+    "cells": 76038,
+    "area_um2": 113929.0,
+    "evaluations_left": 5,
+    "routevision": {
+     "predicted_hot_patches": 13,
+     "patches_near_threshold_0.5_0.6": 26,
+     "max_patch_util": 0.698,
+     "util_map_8x8": "0.16 0.18 0.36 0.48 0.56 0.59 0.47 0.14\n0.44 0.51 0.51 0.49 0.57 0.54 0.49 0.22\n0.52 0.55 0.54 0.55 0.56 0.51 0.49 0.32\n0.55 0.63 0.66 0.61 0.56 0.52 0.53 0.52\n0.58 0.68 0.69 0.70 0.66 0.65 0.60 0.63\n0.50 0.52 0.60 0.59 0.60 0.54 0.61 0.66\n0.18 0.39 0.47 0.52 0.53 0.42 0.51 0.48\n0.03 0.15 0.35 0.42 0.42 0.25 0.17 0.14",
+     "models_disagree_patches": 12,
+     "max_patch_std_across_models": 0.038,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.162,
+       0.183,
+       0.363,
+       0.481,
+       0.559,
+       0.59,
+       0.469,
+       0.137
+      ],
+      [
+       0.441,
+       0.507,
+       0.508,
+       0.495,
+       0.569,
+       0.54,
+       0.492,
+       0.217
+      ],
+      [
+       0.518,
+       0.547,
+       0.537,
+       0.553,
+       0.556,
+       0.51,
+       0.489,
+       0.321
+      ],
+      [
+       0.546,
+       0.625,
+       0.662,
+       0.613,
+       0.558,
+       0.516,
+       0.528,
+       0.523
+      ],
+      [
+       0.575,
+       0.68,
+       0.694,
+       0.698,
+       0.661,
+       0.651,
+       0.601,
+       0.626
+      ],
+      [
+       0.504,
+       0.521,
+       0.602,
+       0.59,
+       0.598,
+       0.544,
+       0.608,
+       0.656
+      ],
+      [
+       0.182,
+       0.39,
+       0.468,
+       0.516,
+       0.534,
+       0.417,
+       0.512,
+       0.476
+      ],
+      [
+       0.032,
+       0.149,
+       0.353,
+       0.419,
+       0.419,
+       0.251,
+       0.169,
+       0.142
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 13,
+     "worst_patches_used": false,
+     "traced_share": 0.687,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.389
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.192
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 8,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.104
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.002
+      },
+      {
+       "kind": "array",
+       "name": "C",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 17,
+   "flow_seconds": 182,
+   "vtime_min": 28.0
+  },
+  {
+   "step": 10,
+   "time": "23:34:02",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+    ],
+    "util": 0.6
+   },
+   "rationale": "d5/d6/d7 延遲都是 144，但真實熱點 10 個，且 util 0.7 預測更多，說明面積（76k cells）是繞線壅塞主因。它的 C 完全分割（256 個暫存器＋寫入多工器）佔了不少面積。改把 C 沿 dim2 做 cyclic factor 2：仍能每拍寫入 2 個相鄰 j（分到 2 個 bank，不衝突），同時把 C 的暫存器與多工器大幅減少，目標是降低 cell 數與熱點，延遲維持 144。util 取 0.6。",
+   "result": {
+    "design": "d8",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+    ],
+    "util": 0.6,
+    "hls": {
+     "latency": 145,
+     "interval": 146,
+     "DSP": 32,
+     "FF": 6141,
+     "LUT": 3628,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 128,
+      "latency": 134,
+      "II": 1
+     }
+    ],
+    "cells": 75607,
+    "area_um2": 113831.0,
+    "evaluations_left": 4,
+    "routevision": {
+     "predicted_hot_patches": 2,
+     "patches_near_threshold_0.5_0.6": 16,
+     "max_patch_util": 0.655,
+     "util_map_8x8": "0.03 0.33 0.43 0.56 0.48 0.45 0.41 0.06\n0.29 0.40 0.46 0.53 0.48 0.45 0.47 0.17\n0.44 0.44 0.48 0.50 0.51 0.46 0.41 0.23\n0.44 0.48 0.54 0.66 0.57 0.59 0.52 0.50\n0.51 0.54 0.55 0.58 0.55 0.50 0.61 0.59\n0.47 0.49 0.47 0.52 0.50 0.44 0.46 0.46\n0.31 0.31 0.41 0.48 0.47 0.40 0.44 0.41\n0.03 0.05 0.15 0.31 0.33 0.18 0.22 0.08",
+     "models_disagree_patches": 4,
+     "max_patch_std_across_models": 0.026,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.026,
+       0.329,
+       0.428,
+       0.562,
+       0.483,
+       0.449,
+       0.41,
+       0.063
+      ],
+      [
+       0.294,
+       0.398,
+       0.459,
+       0.526,
+       0.484,
+       0.446,
+       0.466,
+       0.171
+      ],
+      [
+       0.437,
+       0.442,
+       0.476,
+       0.503,
+       0.505,
+       0.457,
+       0.41,
+       0.23
+      ],
+      [
+       0.437,
+       0.48,
+       0.542,
+       0.655,
+       0.569,
+       0.595,
+       0.521,
+       0.497
+      ],
+      [
+       0.508,
+       0.544,
+       0.55,
+       0.579,
+       0.551,
+       0.5,
+       0.605,
+       0.589
+      ],
+      [
+       0.474,
+       0.485,
+       0.469,
+       0.525,
+       0.497,
+       0.443,
+       0.458,
+       0.456
+      ],
+      [
+       0.307,
+       0.309,
+       0.406,
+       0.477,
+       0.471,
+       0.396,
+       0.441,
+       0.411
+      ],
+      [
+       0.025,
+       0.054,
+       0.148,
+       0.307,
+       0.332,
+       0.179,
+       0.218,
+       0.084
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 2,
+     "worst_patches_used": false,
+     "traced_share": 0.761,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.397
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.227
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 8,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.13
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.007
+      },
+      {
+       "kind": "array",
+       "name": "C",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.001
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 18,
+   "flow_seconds": 133,
+   "vtime_min": 30.5
+  },
+  {
+   "step": 11,
+   "time": "23:35:00",
+   "tool": "real_route",
+   "args": {
+    "design": "d8"
+   },
+   "rationale": "d8 延遲 145（比 d1 的 264 快約 45%）、DSP 32，RouteVision 預測僅 2 個熱點且模型分歧 4 個。前面 d6 的預測嚴重低估，因此必須用真實繞線確認 d8 是否可繞、真實熱點是否 ≤ 4，才能當作交付候選。",
+   "result": {
+    "design": "d8",
+    "routable": false,
+    "true_hot_patches": 7,
+    "overflow": 0,
+    "max_patch_util": 0.706,
+    "util_map_8x8": "0.01 0.33 0.47 0.63 0.55 0.45 0.42 0.04\n0.30 0.37 0.42 0.59 0.52 0.43 0.45 0.14\n0.47 0.47 0.42 0.51 0.51 0.40 0.35 0.18\n0.58 0.48 0.44 0.61 0.56 0.62 0.57 0.70\n0.69 0.55 0.52 0.53 0.51 0.49 0.60 0.71\n0.51 0.45 0.45 0.48 0.47 0.45 0.48 0.52\n0.32 0.35 0.45 0.47 0.47 0.43 0.47 0.42\n0.02 0.05 0.19 0.36 0.39 0.21 0.23 0.07",
+    "time_left_min": 89
+   },
+   "cost": 5,
+   "cost_total": 23,
+   "flow_seconds": 55,
+   "vtime_min": 31.4
+  },
+  {
+   "step": 12,
+   "time": "23:36:49",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d8（延遲 145）在 util 0.6 真實有 7 個熱點，超過門檻 4。RouteVision 對 d5 系列的趨勢顯示 util 降低時預測熱點減少（0.7→13、0.6→7、0.55→3），所以在 util 0.55 重新評估 d8 這組設計，看能否把真實熱點壓到 4 以下。延遲不受 util 影響。",
+   "result": {
+    "design": "d9",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete gemm A",
+     "set_directive_array_partition -type complete gemm B",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 145,
+     "interval": 146,
+     "DSP": 32,
+     "FF": 6141,
+     "LUT": 3628,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 128,
+      "latency": 134,
+      "II": 1
+     }
+    ],
+    "cells": 75607,
+    "area_um2": 113831.0,
+    "evaluations_left": 3,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 15,
+     "max_patch_util": 0.579,
+     "util_map_8x8": "0.03 0.13 0.37 0.43 0.43 0.43 0.37 0.07\n0.11 0.27 0.42 0.44 0.42 0.45 0.31 0.05\n0.39 0.41 0.41 0.41 0.49 0.49 0.37 0.19\n0.55 0.52 0.51 0.51 0.58 0.57 0.56 0.51\n0.50 0.49 0.48 0.50 0.58 0.52 0.51 0.49\n0.27 0.30 0.42 0.47 0.51 0.47 0.42 0.29\n0.14 0.39 0.43 0.46 0.52 0.42 0.39 0.10\n0.10 0.39 0.45 0.46 0.51 0.47 0.36 0.03",
+     "models_disagree_patches": 3,
+     "max_patch_std_across_models": 0.024,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.026,
+       0.133,
+       0.37,
+       0.434,
+       0.429,
+       0.428,
+       0.374,
+       0.067
+      ],
+      [
+       0.106,
+       0.273,
+       0.419,
+       0.44,
+       0.422,
+       0.447,
+       0.315,
+       0.047
+      ],
+      [
+       0.386,
+       0.406,
+       0.408,
+       0.413,
+       0.491,
+       0.494,
+       0.373,
+       0.188
+      ],
+      [
+       0.549,
+       0.518,
+       0.509,
+       0.512,
+       0.579,
+       0.572,
+       0.562,
+       0.512
+      ],
+      [
+       0.503,
+       0.489,
+       0.485,
+       0.498,
+       0.577,
+       0.516,
+       0.511,
+       0.49
+      ],
+      [
+       0.268,
+       0.305,
+       0.425,
+       0.467,
+       0.505,
+       0.471,
+       0.418,
+       0.293
+      ],
+      [
+       0.143,
+       0.388,
+       0.433,
+       0.461,
+       0.515,
+       0.424,
+       0.385,
+       0.095
+      ],
+      [
+       0.102,
+       0.392,
+       0.446,
+       0.462,
+       0.509,
+       0.47,
+       0.357,
+       0.032
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.691,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.352
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.178
+      },
+      {
+       "kind": "loop",
+       "name": "row",
+       "line": 8,
+       "code": "for (int i = 0; i < N; i++) {",
+       "share": 0.145
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.015
+      },
+      {
+       "kind": "array",
+       "name": "C",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.0
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 24,
+   "flow_seconds": 96,
+   "vtime_min": 33.2
+  },
+  {
+   "step": 13,
+   "time": "23:37:54",
+   "tool": "real_route",
+   "args": {
+    "design": "d9"
+   },
+   "rationale": "d9 是 d8 在 util 0.55 的版本：延遲 145，RouteVision 預測 0 個熱點、模型分歧 3 個。d8 在 util 0.6 真實 7 個熱點，因此必須真實繞線確認 util 下調是否真的把熱點壓到 4 以下；若可繞，這會是遠優於 d1（264）的交付候選。",
+   "result": {
+    "design": "d9",
+    "routable": false,
+    "true_hot_patches": 5,
+    "overflow": 0,
+    "max_patch_util": 0.717,
+    "util_map_8x8": "0.01 0.14 0.41 0.47 0.49 0.48 0.42 0.05\n0.10 0.28 0.46 0.47 0.43 0.45 0.30 0.03\n0.37 0.45 0.49 0.49 0.55 0.52 0.43 0.25\n0.59 0.55 0.56 0.57 0.55 0.64 0.64 0.63\n0.60 0.56 0.54 0.59 0.55 0.60 0.60 0.72\n0.28 0.32 0.44 0.50 0.49 0.48 0.42 0.28\n0.13 0.42 0.46 0.48 0.45 0.48 0.40 0.08\n0.08 0.41 0.49 0.49 0.53 0.50 0.37 0.01",
+    "time_left_min": 86
+   },
+   "cost": 5,
+   "cost_total": 29,
+   "flow_seconds": 60,
+   "vtime_min": 34.2
+  },
+  {
+   "step": 14,
+   "time": "23:42:51",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete -dim 2 gemm A",
+     "set_directive_array_partition -type complete -dim 1 gemm B",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d9 在 util 0.55 真實 5 個熱點，只差 1 個就過門檻。假設 A/B 的分割方式造成大量多工器面積（cells 75k 對 d1 的 32k），嘗試把 B 只沿 dim1 完全分割、A 只沿 dim2 完全分割（與 d1 相同），減少 B 的暫存器與多工器，同時保留 col 展開 2 倍與 C 的 cyclic 2。若 HLS 仍給 II=1 且面積下降，熱點有機會降到 4 以下。",
+   "result": {
+    "design": "d10",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 2 gemm/col",
+     "set_directive_array_partition -type complete -dim 2 gemm A",
+     "set_directive_array_partition -type complete -dim 1 gemm B",
+     "set_directive_array_partition -type cyclic -factor 2 -dim 2 gemm C"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 136,
+     "interval": 128,
+     "DSP": 32,
+     "FF": 1399,
+     "LUT": 803,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 128,
+      "latency": 134,
+      "II": 1
+     }
+    ],
+    "cells": 64041,
+    "area_um2": 81526.0,
+    "evaluations_left": 2,
+    "routevision": {
+     "predicted_hot_patches": 1,
+     "patches_near_threshold_0.5_0.6": 9,
+     "max_patch_util": 0.618,
+     "util_map_8x8": "0.04 0.13 0.31 0.30 0.48 0.39 0.37 0.10\n0.33 0.40 0.42 0.46 0.44 0.43 0.44 0.10\n0.36 0.42 0.44 0.51 0.47 0.44 0.42 0.14\n0.62 0.58 0.47 0.46 0.52 0.53 0.44 0.39\n0.60 0.51 0.49 0.42 0.52 0.57 0.53 0.48\n0.45 0.43 0.42 0.45 0.46 0.47 0.44 0.41\n0.33 0.37 0.39 0.45 0.46 0.46 0.38 0.27\n0.03 0.09 0.15 0.33 0.44 0.43 0.41 0.12",
+     "models_disagree_patches": 3,
+     "max_patch_std_across_models": 0.043,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.037,
+       0.13,
+       0.311,
+       0.3,
+       0.482,
+       0.39,
+       0.366,
+       0.098
+      ],
+      [
+       0.332,
+       0.398,
+       0.418,
+       0.456,
+       0.443,
+       0.432,
+       0.443,
+       0.104
+      ],
+      [
+       0.362,
+       0.419,
+       0.444,
+       0.509,
+       0.466,
+       0.435,
+       0.415,
+       0.139
+      ],
+      [
+       0.618,
+       0.58,
+       0.474,
+       0.456,
+       0.517,
+       0.531,
+       0.444,
+       0.39
+      ],
+      [
+       0.597,
+       0.511,
+       0.485,
+       0.419,
+       0.516,
+       0.567,
+       0.527,
+       0.479
+      ],
+      [
+       0.453,
+       0.428,
+       0.421,
+       0.455,
+       0.459,
+       0.465,
+       0.442,
+       0.407
+      ],
+      [
+       0.327,
+       0.368,
+       0.387,
+       0.452,
+       0.46,
+       0.457,
+       0.379,
+       0.265
+      ],
+      [
+       0.025,
+       0.093,
+       0.152,
+       0.329,
+       0.442,
+       0.425,
+       0.409,
+       0.117
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 1,
+     "worst_patches_used": false,
+     "traced_share": 0.669,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.454
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.215
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 30,
+   "flow_seconds": 280,
+   "vtime_min": 39.1
+  },
+  {
+   "step": 15,
+   "time": "23:43:01",
+   "tool": "real_route",
+   "args": {
+    "design": "d10"
+   },
+   "rationale": "d10 延遲 136（比 d1 的 264 快近一半）、DSP 32、FF 大幅下降到 1399，RouteVision 預測 1 個熱點、面積 81k µm²（d9 為 114k）。它是目前延遲最低的候選，必須用真實繞線確認是否 ≤4 個熱點且無 overflow。",
+   "result": {
+    "design": "d10",
+    "routable": true,
+    "true_hot_patches": 2,
+    "overflow": 0,
+    "max_patch_util": 0.648,
+    "util_map_8x8": "0.01 0.11 0.33 0.37 0.56 0.41 0.40 0.06\n0.30 0.34 0.40 0.45 0.40 0.39 0.40 0.07\n0.36 0.37 0.42 0.49 0.42 0.36 0.38 0.14\n0.64 0.52 0.52 0.55 0.54 0.54 0.48 0.43\n0.65 0.49 0.44 0.38 0.44 0.54 0.50 0.50\n0.50 0.42 0.33 0.44 0.35 0.36 0.45 0.42\n0.29 0.36 0.36 0.43 0.45 0.43 0.34 0.27\n0.02 0.07 0.14 0.34 0.53 0.45 0.41 0.10",
+    "time_left_min": 81
+   },
+   "cost": 5,
+   "cost_total": 35,
+   "flow_seconds": 6,
+   "vtime_min": 39.2
+  },
+  {
+   "step": 16,
+   "time": "23:46:10",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 4 gemm/col",
+     "set_directive_array_partition -type complete -dim 2 gemm A",
+     "set_directive_array_partition -type complete -dim 1 gemm B",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm C"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d10 已真實可繞（2 個熱點）且延遲 136，明顯優於 d1。依規則要逐步加大探索，因此嘗試更激進的一步：col 展開 4 倍（DSP 約 64，理論延遲約 72），同時 C 以 cyclic factor 4 分割，A/B 分割方式沿用 d10 以維持 II=1。util 保持 0.55。若 HLS 或繞線失敗，就回到 d10。",
+   "result": {
+    "design": "d11",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 4 gemm/col",
+     "set_directive_array_partition -type complete -dim 2 gemm A",
+     "set_directive_array_partition -type complete -dim 1 gemm B",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm C"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 136,
+     "interval": 128,
+     "DSP": 64,
+     "FF": 3052,
+     "LUT": 1921,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 64,
+      "latency": 134,
+      "II": 2
+     }
+    ],
+    "cells": 131953,
+    "area_um2": 166389.0,
+    "hls_warnings": [
+     "WARNING: [HLS 200-885] The II Violation in module 'gemm' (loop 'row_col'): Unable to schedule 'load' operation 16 bit ('B_12_load_1', ../../kernels/gemm.cpp:14) on array 'B_12' due to limited memory ports (II = 1). Pleas"
+    ],
+    "evaluations_left": 1,
+    "routevision": {
+     "predicted_hot_patches": 3,
+     "patches_near_threshold_0.5_0.6": 12,
+     "max_patch_util": 0.681,
+     "util_map_8x8": "0.02 0.12 0.35 0.45 0.48 0.40 0.26 0.03\n0.15 0.37 0.48 0.52 0.55 0.44 0.44 0.25\n0.37 0.50 0.50 0.55 0.55 0.45 0.49 0.42\n0.52 0.59 0.67 0.68 0.62 0.55 0.55 0.53\n0.42 0.47 0.49 0.50 0.51 0.49 0.48 0.47\n0.42 0.46 0.50 0.45 0.46 0.48 0.46 0.38\n0.36 0.46 0.47 0.46 0.40 0.42 0.40 0.30\n0.12 0.28 0.41 0.42 0.19 0.08 0.16 0.06",
+     "models_disagree_patches": 6,
+     "max_patch_std_across_models": 0.06,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.024,
+       0.115,
+       0.354,
+       0.448,
+       0.48,
+       0.4,
+       0.256,
+       0.025
+      ],
+      [
+       0.152,
+       0.368,
+       0.48,
+       0.518,
+       0.552,
+       0.441,
+       0.439,
+       0.253
+      ],
+      [
+       0.366,
+       0.501,
+       0.5,
+       0.554,
+       0.55,
+       0.453,
+       0.494,
+       0.418
+      ],
+      [
+       0.517,
+       0.585,
+       0.665,
+       0.681,
+       0.625,
+       0.546,
+       0.549,
+       0.529
+      ],
+      [
+       0.422,
+       0.468,
+       0.487,
+       0.501,
+       0.514,
+       0.49,
+       0.485,
+       0.474
+      ],
+      [
+       0.416,
+       0.461,
+       0.496,
+       0.449,
+       0.464,
+       0.477,
+       0.461,
+       0.378
+      ],
+      [
+       0.361,
+       0.459,
+       0.47,
+       0.456,
+       0.397,
+       0.42,
+       0.399,
+       0.302
+      ],
+      [
+       0.121,
+       0.283,
+       0.409,
+       0.416,
+       0.187,
+       0.078,
+       0.162,
+       0.064
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 3,
+     "worst_patches_used": false,
+     "traced_share": 0.635,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.382
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.203
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.048
+      },
+      {
+       "kind": "array",
+       "name": "C",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.002
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": false,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 36,
+   "flow_seconds": 175,
+   "vtime_min": 42.1
+  },
+  {
+   "step": 17,
+   "time": "23:46:16",
+   "tool": "evaluate",
+   "args": {
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 4 gemm/col",
+     "set_directive_array_partition -type complete -dim 2 gemm A",
+     "set_directive_array_partition -type complete -dim 1 gemm B",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm B",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm C"
+    ],
+    "util": 0.55
+   },
+   "rationale": "d11 的 col 展開 4 倍失敗：B 的埠數不足使 II 退化為 2，延遲仍 136，沒有收益。根因是 B[k][j..j+3] 落在同一個 bank。最後一次評估嘗試修正：B 再沿 dim2 做 cyclic 4，讓 4 個同時讀取分散到 4 個 bank，以維持 II=1、延遲約 72、DSP 64。若失敗或繞線不可行，就回退到已真實驗證可繞的 d10（延遲 136）。這是最後一次評估額度。",
+   "result": {
+    "design": "d12",
+    "directives": [
+     "set_directive_pipeline -II 1 gemm/col",
+     "set_directive_unroll -factor 4 gemm/col",
+     "set_directive_array_partition -type complete -dim 2 gemm A",
+     "set_directive_array_partition -type complete -dim 1 gemm B",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm B",
+     "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm C"
+    ],
+    "util": 0.55,
+    "hls": {
+     "latency": 72,
+     "interval": 64,
+     "DSP": 64,
+     "FF": 2479,
+     "LUT": 1389,
+     "BRAM": 0
+    },
+    "loops": [
+     {
+      "loop": "row_col",
+      "trip": 64,
+      "latency": 70,
+      "II": 1
+     }
+    ],
+    "cells": 126786,
+    "area_um2": 160156.0,
+    "evaluations_left": 0,
+    "routevision": {
+     "predicted_hot_patches": 0,
+     "patches_near_threshold_0.5_0.6": 16,
+     "max_patch_util": 0.589,
+     "util_map_8x8": "0.10 0.17 0.38 0.43 0.53 0.45 0.34 0.03\n0.30 0.40 0.38 0.44 0.49 0.44 0.35 0.02\n0.28 0.40 0.44 0.47 0.48 0.41 0.31 0.19\n0.43 0.45 0.57 0.55 0.45 0.43 0.45 0.45\n0.54 0.56 0.59 0.56 0.54 0.51 0.56 0.59\n0.43 0.48 0.49 0.58 0.54 0.48 0.50 0.47\n0.37 0.41 0.46 0.54 0.48 0.36 0.42 0.40\n0.12 0.13 0.41 0.50 0.44 0.11 0.23 0.19",
+     "models_disagree_patches": 4,
+     "max_patch_std_across_models": 0.037,
+     "model": "leave-gemm-out ensemble of 3",
+     "patches": [
+      [
+       0.104,
+       0.171,
+       0.385,
+       0.435,
+       0.531,
+       0.452,
+       0.338,
+       0.029
+      ],
+      [
+       0.304,
+       0.402,
+       0.385,
+       0.444,
+       0.49,
+       0.441,
+       0.345,
+       0.025
+      ],
+      [
+       0.281,
+       0.402,
+       0.442,
+       0.469,
+       0.484,
+       0.407,
+       0.312,
+       0.193
+      ],
+      [
+       0.43,
+       0.448,
+       0.572,
+       0.546,
+       0.446,
+       0.426,
+       0.45,
+       0.451
+      ],
+      [
+       0.536,
+       0.555,
+       0.586,
+       0.559,
+       0.539,
+       0.514,
+       0.557,
+       0.589
+      ],
+      [
+       0.432,
+       0.484,
+       0.489,
+       0.58,
+       0.542,
+       0.48,
+       0.5,
+       0.471
+      ],
+      [
+       0.37,
+       0.407,
+       0.465,
+       0.54,
+       0.477,
+       0.355,
+       0.418,
+       0.399
+      ],
+      [
+       0.117,
+       0.13,
+       0.41,
+       0.505,
+       0.437,
+       0.111,
+       0.227,
+       0.192
+      ]
+     ]
+    },
+    "hotspot_trace": {
+     "hot_patches": 0,
+     "worst_patches_used": true,
+     "traced_share": 0.729,
+     "locations": [
+      {
+       "kind": "array",
+       "name": "A",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.433
+      },
+      {
+       "kind": "array",
+       "name": "B",
+       "line": 6,
+       "code": "void gemm(dt A[N][N], dt B[N][N], acc_t C[N][N]) {",
+       "share": 0.268
+      },
+      {
+       "kind": "line",
+       "name": "14",
+       "line": 14,
+       "code": "sum += A[i][k] * B[k][j];",
+       "share": 0.028
+      }
+     ],
+     "modules": [
+      {
+       "module": "(top)",
+       "share": 1.0
+      }
+     ]
+    },
+    "cached": true,
+    "source": "live"
+   },
+   "cost": 1,
+   "cost_total": 37,
+   "flow_seconds": 0,
+   "vtime_min": 45.8
+  },
+  {
+   "step": 18,
+   "time": "23:46:21",
+   "tool": "real_route",
+   "args": {
+    "design": "d12"
+   },
+   "rationale": "d12 延遲 72（d10 為 136，約快一倍）、II=1、DSP 64，RouteVision 預測 0 個熱點、模型分歧 4 個。交付前必須用真實繞線確認沒有 overflow 且真實熱點 ≤4；若不可繞則回退到已驗證的 d10。",
+   "result": {
+    "design": "d12",
+    "routable": true,
+    "true_hot_patches": 4,
+    "overflow": 0,
+    "max_patch_util": 0.693,
+    "util_map_8x8": "0.08 0.18 0.43 0.49 0.60 0.48 0.37 0.01\n0.31 0.41 0.36 0.44 0.48 0.42 0.33 0.00\n0.31 0.46 0.41 0.42 0.46 0.40 0.32 0.20\n0.59 0.54 0.53 0.50 0.38 0.44 0.46 0.55\n0.68 0.68 0.55 0.55 0.52 0.56 0.59 0.69\n0.45 0.52 0.44 0.57 0.59 0.51 0.55 0.49\n0.38 0.44 0.42 0.50 0.49 0.36 0.42 0.42\n0.11 0.14 0.43 0.54 0.54 0.14 0.26 0.20",
+    "time_left_min": 74
+   },
+   "cost": 5,
+   "cost_total": 42,
+   "flow_seconds": 0,
+   "vtime_min": 45.9
+  },
+  {
+   "step": 19,
+   "time": "23:46:26",
+   "tool": "finish",
+   "args": {
+    "design": "d12"
+   },
+   "rationale": "交付 d12：directives = pipeline -II 1 gemm/col；unroll -factor 4 gemm/col；array_partition complete dim2 A；complete dim1 B；cyclic factor 4 dim2 B；cyclic factor 4 dim2 C；util 0.55。HLS 延遲 72 cycles、II=1、DSP 64。真實繞線：overflow 0，真實熱點 4 個（門檻 ≤4，剛好通過），可繞。評估額度已用完（12 次），時間剩餘約 74 分鐘，因此停止。\n\n探索過的方向與結果：\n- d1 pipeline col + A/B 分割、util 0.7：延遲 264，真實可繞（4 熱點），是早期保底。\n- d2/d3 pipeline row II=1 + A/B/C 全分割（256 DSP）：延遲 144，但 II 退化為 8（C 寫入排程衝突），預測與真實都 >4 熱點（util 0.7 預測 18，0.55 預測 7）。\n- d4 unroll row 2 且 col 流水線：延遲 409，更慢，放棄。\n- d5/d6/d7 col 展開 2 倍 + A/B 全分割 + C dim2 全分割：延遲 144，但真實 util 0.55 為 10 個熱點不可繞（RouteVision 預測 3，嚴重低估），util 0.7 預測更差。\n- d8/d9 同上但 C cyclic 2：延遲 145，真實 util 0.6 為 7、util 0.55 為 5，仍不可繞。\n- d10 col 展開 2 倍 + B 只 dim1 完全分割、A dim2、C cyclic 2：延遲 136、FF 大降，真實可繞（2 熱點）。\n- d11 col 展開 4 倍 + 同 d10 分割：II 退化為 2，延遲仍 136，無收益。\n- d12 col 展開 4 倍 + B 額外 dim2 cyclic 4 + C cyclic 4：延遲 72、II=1，真實可繞（4 熱點）。\n\n選擇 d12 的理由：在所有真實驗證可繞的設計中延遲最低（72，較 d10 的 136 快近一倍，較 d1 的 264 快 3.7 倍）。停止的理由：評估額度用完，無法再探索；延遲已接近此 kernel 的結構下限（16×16×16 的 4096 次乘加、每拍 64 次 MAC，理論約 64 拍內迭代加流水線延遲）。\n風險注意：真實熱點恰好等於門檻 4，餘裕為 0；若重新跑繞線的結果有隨機性，可能超過門檻。RouteVision 對這類設計的預測普遍低估真實熱點，因此預測值不能當作可靠依據。",
+   "result": {
+    "accepted": "d12",
+    "verified_before_submit": true,
+    "auto": false
+   },
+   "cost": 0,
+   "cost_total": 42,
+   "flow_seconds": 0
+  }
+ ],
+ "evaluated": [
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "d6",
+  "d7",
+  "d8",
+  "d9",
+  "d10",
+  "d11",
+  "d12"
+ ],
+ "routed": [
+  "d1",
+  "d6",
+  "d8",
+  "d9",
+  "d10",
+  "d12"
+ ],
+ "cost": 42,
+ "flow_seconds": 2367,
+ "finished": {
+  "design": "d12",
+  "directives": [
+   "set_directive_pipeline -II 1 gemm/col",
+   "set_directive_unroll -factor 4 gemm/col",
+   "set_directive_array_partition -type complete -dim 2 gemm A",
+   "set_directive_array_partition -type complete -dim 1 gemm B",
+   "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm B",
+   "set_directive_array_partition -type cyclic -factor 4 -dim 2 gemm C"
+  ],
+  "util": 0.55,
+  "latency": 72,
+  "cells": 126786,
+  "verified_before_submit": true,
+  "true": {
+   "hot": 4,
+   "overflow": 0,
+   "max": 0.693,
+   "patches": [
+    [
+     0.081,
+     0.182,
+     0.433,
+     0.495,
+     0.604,
+     0.479,
+     0.373,
+     0.011
+    ],
+    [
+     0.314,
+     0.413,
+     0.364,
+     0.443,
+     0.477,
+     0.42,
+     0.332,
+     0.003
+    ],
+    [
+     0.31,
+     0.463,
+     0.413,
+     0.419,
+     0.457,
+     0.399,
+     0.322,
+     0.204
+    ],
+    [
+     0.587,
+     0.536,
+     0.528,
+     0.502,
+     0.383,
+     0.442,
+     0.464,
+     0.545
+    ],
+    [
+     0.677,
+     0.676,
+     0.554,
+     0.554,
+     0.52,
+     0.558,
+     0.593,
+     0.693
+    ],
+    [
+     0.45,
+     0.518,
+     0.436,
+     0.57,
+     0.589,
+     0.513,
+     0.548,
+     0.494
+    ],
+    [
+     0.376,
+     0.439,
+     0.418,
+     0.504,
+     0.495,
+     0.363,
+     0.417,
+     0.419
+    ],
+    [
+     0.111,
+     0.14,
+     0.433,
+     0.539,
+     0.54,
+     0.142,
+     0.262,
+     0.205
+    ]
+   ],
+   "routable": true
+  },
+  "feasible": true,
+  "vs_best_of_36": -0.7273,
+  "beats_best_of_36": true,
+  "evaluations": 12,
+  "routes": 6,
+  "iter_routes": 5,
+  "auto_finished": false,
+  "vtime_min": 46.0,
+  "new_designs": 12,
+  "scoring_route_seconds": 0
+ },
+ "reference": {
+  "best_of_36": {
+   "id": "pcol_full@65",
+   "latency": 264,
+   "cells": 32377
+  },
+  "base@65": {
+   "latency": 21025,
+   "cells": 2378
+  }
+ },
+ "group": "B",
+ "assist": [],
+ "budget_min": 120,
+ "soft_min": 100,
+ "t0": 1797001310.1226597,
+ "tool_wall": 2527.9613859653473,
+ "charged": 2613.0,
+ "transcript": "1211_230149_be56.transcript.jsonl",
+ "wall_seconds": 2682
+}

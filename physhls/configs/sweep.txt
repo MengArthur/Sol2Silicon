@@ -1,0 +1,25 @@
+# name kernel directives util max_layer params(util,max_layer,0,0,0,0)
+sw_g1_base_u65_m6 gemm g1_base.tcl 0.65 metal6 0.65,6,0,0,0,0
+sw_g1_base_u65_m5 gemm g1_base.tcl 0.65 metal5 0.65,5,0,0,0,0
+sw_g1_base_u75_m6 gemm g1_base.tcl 0.75 metal6 0.75,6,0,0,0,0
+sw_g1_base_u75_m5 gemm g1_base.tcl 0.75 metal5 0.75,5,0,0,0,0
+sw_g1_base_u85_m6 gemm g1_base.tcl 0.85 metal6 0.85,6,0,0,0,0
+sw_g1_base_u85_m5 gemm g1_base.tcl 0.85 metal5 0.85,5,0,0,0,0
+sw_g5_full_u65_m6 gemm g5_full.tcl 0.65 metal6 0.65,6,0,0,0,0
+sw_g5_full_u65_m5 gemm g5_full.tcl 0.65 metal5 0.65,5,0,0,0,0
+sw_g5_full_u75_m6 gemm g5_full.tcl 0.75 metal6 0.75,6,0,0,0,0
+sw_g5_full_u75_m5 gemm g5_full.tcl 0.75 metal5 0.75,5,0,0,0,0
+sw_g5_full_u85_m6 gemm g5_full.tcl 0.85 metal6 0.85,6,0,0,0,0
+sw_g5_full_u85_m5 gemm g5_full.tcl 0.85 metal5 0.85,5,0,0,0,0
+sw_h1_base_u65_m6 hist h1_base.tcl 0.65 metal6 0.65,6,0,0,0,0
+sw_h1_base_u65_m5 hist h1_base.tcl 0.65 metal5 0.65,5,0,0,0,0
+sw_h1_base_u75_m6 hist h1_base.tcl 0.75 metal6 0.75,6,0,0,0,0
+sw_h1_base_u75_m5 hist h1_base.tcl 0.75 metal5 0.75,5,0,0,0,0
+sw_h1_base_u85_m6 hist h1_base.tcl 0.85 metal6 0.85,6,0,0,0,0
+sw_h1_base_u85_m5 hist h1_base.tcl 0.85 metal5 0.85,5,0,0,0,0
+sw_h2_part_u65_m6 hist h2_part.tcl 0.65 metal6 0.65,6,0,0,0,0
+sw_h2_part_u65_m5 hist h2_part.tcl 0.65 metal5 0.65,5,0,0,0,0
+sw_h2_part_u75_m6 hist h2_part.tcl 0.75 metal6 0.75,6,0,0,0,0
+sw_h2_part_u75_m5 hist h2_part.tcl 0.75 metal5 0.75,5,0,0,0,0
+sw_h2_part_u85_m6 hist h2_part.tcl 0.85 metal6 0.85,6,0,0,0,0
+sw_h2_part_u85_m5 hist h2_part.tcl 0.85 metal5 0.85,5,0,0,0,0
