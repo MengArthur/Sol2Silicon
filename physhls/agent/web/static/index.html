@@ -45,6 +45,7 @@ h3 { font-size:17px; margin:0 0 10px; }
 .go { background:var(--teal); color:#fff; border:0; border-radius:var(--r-sm); padding:13px 26px; font-weight:700; font-size:17px; cursor:pointer; transition:background .15s; }
 .go:hover { background:var(--teal-deep); }
 .go.alt { background:#fff; color:var(--teal); border:1.5px solid var(--teal); } .go.alt:hover { background:var(--teal-soft); }
+a.go { display:inline-block; text-decoration:none; } .row.dl { margin-top:18px; }
 .go:disabled { opacity:.42; cursor:not-allowed; } .go:disabled:hover { background:var(--teal); } .go.alt:disabled:hover { background:#fff; }
 select { padding:11px 14px; border:1px solid var(--line-strong); border-radius:var(--r-sm); background:#fff; font-size:16px; }
 .row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
@@ -303,7 +304,9 @@ function render(s, upto, replaying) {
       <div class="kpi"><span class="small">交出的設計延遲</span><b>${fmt(f.latency)} <span class="small">cycles</span></b><span class="small">不加 pragma ${fmt(s.base)}${s.base && f.latency ? `，快 ${(s.base / f.latency).toFixed(1)} 倍` : ''}</span></div>
       <div class="kpi"><span class="small">最後用真實繞線確認</span><b class="${f.feasible ? 'ok' : 'no'}">${f.feasible ? '✓ 可繞' : '✗ 不可繞'}</b><span class="small">真實熱點 ${f.true ? f.true.hot : '—'} / 上限 4</span></div>
       <div class="kpi"><span class="small">面積</span><b>${fmt(f.cells)} <span class="small">cells</span></b><span class="small">util ${f.util ?? '—'}</span></div>
-      <div class="kpi"><span class="small">真實繞線</span><b>${routes} <span class="small">次</span></b><span class="small">${f.verified_before_submit ? '交出的設計已繞線確認' : '交卷後由系統繞線確認'}</span></div></div>` : '';
+      <div class="kpi"><span class="small">真實繞線</span><b>${routes} <span class="small">次</span></b><span class="small">${f.verified_before_submit ? '交出的設計已繞線確認' : '交卷後由系統繞線確認'}</span></div></div>
+      <div class="row dl"><a class="go" href="/api/p/design/${encodeURIComponent(s.session)}.zip" download>⬇ 下載設計包（.zip）</a>
+        <span class="small muted">C 程式、Agent 選的 directive、重建 RTL／版圖的腳本、HLS 與繞線報告、壅塞圖、每一步的決策紀錄</span></div>` : '';
   const live = s.running || !f;
   $('run').innerHTML = `<div class="card"><div class="row" style="justify-content:space-between">
       <div><h2>${esc(s.title)}</h2><div class="small muted">${esc(s.workflow || '')}${s.started ? ' · ' + esc(s.started) : ''}${live ? ' · <span class="spin"></span> 執行中（每 4 秒更新）' : ''}</div></div>

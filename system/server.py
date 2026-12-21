@@ -17,6 +17,8 @@ Endpoints:
   POST /accel/run          {"kernel": "edgecls", "mode": "cached"|"live"}  -> hardware accelerator from the RouteVision
                            HLS Agent, through the MCP tool accelerate_kernel (hw/mcp_server.py -> RV_AGENT_URL)
   GET  /accel/status/<id>  progress / result of that run (MCP tool accelerator_status)
+  GET  /accel/package/<id> design package (zip) of that run: C source, directives, scripts to rebuild RTL / layout,
+                           reports, congestion maps, agent decisions (from the RouteVision HLS Agent service)
   GET  /rv/meta, POST /rv/run, GET /rv/sessions, GET /rv/live   (old) proxy to the RouteVision HLS agent service
 """
 import argparse
@@ -28,7 +30,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from flask import Flask, jsonify, request, send_file, send_from_directory
+from flask import Flask, Response, jsonify, request, send_file, send_from_directory
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -237,6 +239,28 @@ def accel_run():
 def accel_status(sid):
     r = mcp_client.call_tool("accelerator_status", {"session": Path(sid).name})
     return jsonify(r), (502 if isinstance(r, dict) and r.get("error") else 200)
+
+
+@app.get("/accel/package/<sid>")
+def accel_package(sid):
+    """Download the accelerator design package of a finished run (built by the RouteVision HLS Agent service)."""
+    import urllib.error
+    import urllib.request
+    sid = Path(sid).name
+    try:
+        with urllib.request.urlopen(f"{RV_URL}/api/p/design/{sid}.zip", timeout=120) as r:
+            data, cd = r.read(), r.headers.get("Content-Disposition")
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode("utf-8", errors="ignore")
+        try:
+            msg = json.loads(msg).get("error", msg)
+        except ValueError:
+            pass
+        return jsonify(error=f"RouteVision Agent 服務：{msg}"), e.code
+    except Exception as e:
+        return jsonify(error=f"RouteVision Agent 服務沒有回應（{RV_URL}）：{e}"), 502
+    return Response(data, mimetype="application/zip",
+                    headers={"Content-Disposition": cd or f'attachment; filename="edgecls_{sid}_design.zip"'})
 
 
 @app.get("/accel/space")

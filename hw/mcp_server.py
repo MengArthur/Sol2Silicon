@@ -105,6 +105,20 @@ def accelerator_status(session: str) -> dict:
 
 
 @mcp.tool()
+def accelerator_package(session: str) -> dict:
+    """Where to download the design package (zip) of a finished accelerate_kernel session: C source, the chosen HLS
+    directives, scripts to rebuild the RTL and the layout, HLS / synthesis / routing reports, congestion maps and the
+    agent's decisions."""
+    s = _rv(f"/api/p/session/{session}")
+    if s.get("error") or s.get("starting"):
+        return s
+    if not s.get("finished"):
+        return {"error": "這個 session 還沒交出設計", "session": session}
+    return {"session": session, "kernel": s["kernel"], "url": f"{PUBLIC_URL}/api/p/design/{session}.zip",
+            "result": s.get("summary")}
+
+
+@mcp.tool()
 def describe_design_space() -> dict:
     """The accelerator kernel, its tunable HLS knobs with allowed values, and the model it implements."""
     return {**space.DESCRIPTION, "base_config": space.BASE, "model": _model(), "clock_ns": opt.CLOCK_NS,

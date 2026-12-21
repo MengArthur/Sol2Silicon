@@ -105,6 +105,8 @@ EOF
   export TOP=$KERNEL UTIL PLAT MAX_LAYER
   capped openroad_place.log timeout 3600 $ENVS/physhls-openroad/bin/openroad -threads 4 -no_init -exit $ROOT/server/place.tcl
   grep -q PLACE_DONE openroad_place.log || fail placement_failed
+  mkdir -p rtl && cp hls/sol/syn/verilog/*.v rtl/ 2>/dev/null    # keep the RTL and the netlist for the design package
+  gzip -c netlist.v > netlist.v.gz 2>/dev/null
   rm -rf hls .Xil vitis_hls.log netlist.v
   stage placed
   echo $(( $(date +%s) - START )) > seconds_place.txt

@@ -4,6 +4,7 @@
            - quick demo: replay a real closed-loop run that already went through the flow (cached), or
            - real run: start the final workflow on this machine (only where Vitis HLS / OpenROAD are installed,
              i.e. the EDA server; the page says so elsewhere)
+  /api/p/design/<session>.zip   download the design package of a finished session (source, directives, scripts, reports)
   /lab   the old experiment page (choose-from-36 runs, comparisons, every real closed-loop session); not linked
 
     python physhls/agent/web/server.py            # http://127.0.0.1:5050
@@ -22,10 +23,11 @@ import uuid
 from pathlib import Path
 
 import numpy as np
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, Response, jsonify, request, send_from_directory
 
 AGENT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AGENT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DB, LEVELS, OBJECTIVES, RESULTS, SESSIONS, load_json, objective_text, oracle, routable, score  # noqa: E402
 
 app = Flask(__name__, static_folder=str(Path(__file__).parent / "static"), static_url_path="/static")
@@ -504,6 +506,24 @@ def p_session(sid):
     for k in ("reference",):
         d.pop(k, None)
     return jsonify(d)
+
+
+@app.get("/api/p/design/<sid>.zip")
+def p_design(sid):
+    """Design package (zip) of a finished session: the submitted design, or ?design=dN for another evaluated one.
+    C source, directives, scripts to rebuild RTL / layout, reports, congestion maps, the agent's decisions."""
+    import design_pack
+    f = LIVE / f"{Path(sid).name}.json"
+    if not f.exists():
+        return jsonify(error="no such session"), 404
+    s = load_json(f)
+    if not s.get("finished") and not request.args.get("design"):
+        return jsonify(error="這個 session 還沒交出設計"), 409
+    try:
+        name, data = design_pack.build(s, request.args.get("design"))
+    except KeyError as e:
+        return jsonify(error=e.args[0] if e.args else "no such design"), 404
+    return Response(data, mimetype="application/zip", headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
 
 def main():

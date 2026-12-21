@@ -28,7 +28,8 @@
   select, input[type=number], input[type=file] { font:inherit; font-size:16px; font-weight:400; color:var(--ink); background:#fff; border:1px solid var(--line-strong); border-radius:var(--r-sm); padding:9px 12px; margin-left:6px; }
   input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); vertical-align:-3px; }
   button.go { background:var(--accent); color:#fff; border:1.5px solid var(--accent); border-radius:var(--r-sm); padding:11px 24px; font:inherit; font-size:17px; font-weight:700; cursor:pointer; transition:background .15s; }
-  button.go:hover { background:var(--accent-deep); }
+  button.go:hover, a.go:hover { background:var(--accent-deep); }
+  a.go { display:inline-block; background:var(--accent); color:#fff; border:1.5px solid var(--accent); border-radius:var(--r-sm); padding:11px 24px; font-size:17px; font-weight:700; text-decoration:none; }
   button.go.alt { background:#fff; color:var(--accent); } button.go.alt:hover { background:var(--accent-soft); }
   button.go:disabled { opacity:.45; cursor:wait; }
   .views { display:grid; grid-template-columns:1fr 1fr; gap:20px; } @media (max-width:1000px){ .views{grid-template-columns:1fr;} main, header { padding-left:18px; padding-right:18px; } nav { margin-left:0; } }
@@ -70,6 +71,7 @@
     <label class="liveonly">EO <input type="file" id="eo" accept="image/*"></label>
     <label class="liveonly">IR <input type="file" id="ir" accept="image/*"></label>
     <button class="go liveonly" id="runUpload">檢測上傳影像</button>
+    <button class="go alt" id="dlResult" disabled title="這一組影像的檢測結果（每片模組的多邊形、類別、中文根因）">⬇ 下載檢測結果（JSON）</button>
     <span id="status" class="muted"></span>
   </div>
   <div class="views">
@@ -179,18 +181,27 @@ async function inspect(fetcher, srcs){
   $('status').textContent = '檢測中…'; $('status').className = 'muted';
   for (const b of document.querySelectorAll('#paneA .go')) b.disabled = true;
   result = null; BUSY = true; selected = null;           // never leave the previous frame's numbers on screen
+  $('dlResult').disabled = true;
   $('sEO').innerHTML = $('sIR').innerHTML = '';
   $('rows').innerHTML = '<tr><td colspan="7" class="muted">檢測中…</td></tr>';
   try {
     [imgs.EO, imgs.IR] = await Promise.all([loadImage(srcs.EO), loadImage(srcs.IR)]); draw();
     const resp = await fetcher(); const r = await resp.json();
     if (!resp.ok || r.error) throw new Error(r.error || resp.statusText);
-    BUSY = false; show(r); $('status').textContent = '完成';
+    BUSY = false; show(r); $('status').textContent = '完成'; $('dlResult').disabled = false;
   } catch (err) { BUSY = false; draw(); $('rows').innerHTML = ''; $('status').textContent = '失敗：' + err.message; $('status').className = 'err'; }
   for (const b of document.querySelectorAll('#paneA .go')) b.disabled = false;
 }
 
 $('runExample').onclick = () => runSelected();
+$('dlResult').onclick = () => {                              // the result JSON of the frame on screen (format of POST /inspect)
+  if (!result) return;
+  const name = String(result.frame || 'result').replace(/[^\w.-]+/g, '_');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(result, null, 1)], {type: 'application/json'}));
+  a.download = `${name}_inspection.json`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
 
 // ---- two modes: the final competition submission vs. live inference on uploaded photos
 let ALL = [], COMP = null, INFO = {mock: true};
@@ -270,7 +281,9 @@ async function accPoll(){
       ? `<table><thead><tr><th>延遲（cycles）</th><th>不加 pragma</th><th>加速</th><th>cell 數</th><th>真實繞線確認</th><th>真實繞線</th></tr></thead>
          <tbody><tr><td><b>${fmt(f.latency)}</b></td><td>${fmt(f.base)}</td><td>${f.speedup ? f.speedup + ' 倍' : '–'}</td><td>${fmt(f.cells)}</td>
          <td>${f.routable ? '✓ 可繞（熱點 ' + f.true_hot + ' / 上限 4）' : '✗ 不可繞'}</td><td>${f.routes} 次</td></tr></tbody></table>
-         <div class="muted" style="margin-top:4px">${s.workflow || ''}</div>`
+         <div class="muted" style="margin-top:4px">${s.workflow || ''}</div>
+         <div class="row" style="margin-top:14px"><a class="go" href="/accel/package/${encodeURIComponent(sid)}" download style="text-decoration:none">⬇ 下載加速器設計包（.zip）</a>
+           <span class="muted">C 程式、Agent 選的 HLS directive、重建 RTL／版圖的腳本、合成與繞線報告、壅塞圖、決策紀錄</span></div>`
       : `<span class="muted">執行中：已完成 ${s.steps || 0} 步${s.last_step ? '，最新：' + s.last_step.tool : ''}（每 10 秒更新）</span>`;
     if (!f && !s.error) setTimeout(accPoll, 10000);
   } catch (err) { setTimeout(accPoll, 10000); }

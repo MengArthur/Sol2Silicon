@@ -57,6 +57,14 @@ python system/server.py --mock --demo demo/images                    # http://12
 
 Upload the two files from `demo/images/`, then open the hardware tab.
 
+Downloads:
+
+- **Download inspection result (JSON)** on the inspection tab: every module's polygon, class and cause text for the
+  frame on screen (the format of `POST /inspect`).
+- **Download accelerator design package (.zip)** on the hardware tab: C source, the HLS directives the agent chose,
+  scripts that rebuild the RTL and the layout, reports, congestion maps and the agent's decisions
+  (`GET /accel/package/<session>`; MCP tool `accelerator_package`).
+
 For real inspection, set `SOLAR_ROOT`, add your own EO/IR data in the layout described in `code/common.py`, train with the scripts in `code/`, and start the server without `--mock`.
 
 ## Layout
