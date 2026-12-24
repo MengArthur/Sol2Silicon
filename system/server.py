@@ -9,6 +9,7 @@ Endpoints:
   GET  /image/<mod>/<name> image of an example frame
   GET  /report             HTML inspection report of everything inspected in this session
   GET  /results            raw JSON of the session
+  GET  /align/frame/<name> same panel in EO and IR (fitted live) + one image vs both images on that frame
   GET  /accel/space        accelerator design space              (through the MCP server)
   POST /accel/optimize     {"target_latency_us", "max_iterations", "strategy", "dry_run"}   (through MCP)
   GET  /accel/sessions     earlier optimisation sessions                                    (through MCP)
@@ -36,6 +37,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "code"))
 from common import TEST_ROOT                    # noqa: E402
+import align                                    # noqa: E402
 import competition                              # noqa: E402
 import mcp_client                               # noqa: E402
 from pipeline import Inspector                  # noqa: E402
@@ -162,6 +164,27 @@ def competition_frame():
         return jsonify(error=f"{name} is not in the final submission"), 404
     STATE["results"][f"{name} (competition)"] = res
     return jsonify(res)
+
+
+@app.get("/align/examples")
+def align_examples():
+    """Frames of the "one image vs both images" comparison (labelled frames; model scores if available)."""
+    return jsonify(names=align.names())
+
+
+@app.get("/align/frame/<name>")
+def align_frame(name):
+    if name not in align.names():
+        return jsonify(error=f"no comparison example named {name}"), 404
+    return jsonify(align.example(name))
+
+
+@app.get("/align/image/<mod>/<name>")
+def align_image(mod, name):
+    p = align.image_path(mod, name) if mod in ("EO", "IR") else None
+    if p is None or not p.exists():
+        return jsonify(error="not found"), 404
+    return send_file(str(p), mimetype="image/jpeg")
 
 
 # ---- RouteVision HLS agent runs as its own web service; the inspection system

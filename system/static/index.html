@@ -48,6 +48,9 @@
   a { color:var(--accent); font-weight:600; }
   .num { display:inline-block; min-width:26px; height:26px; line-height:26px; border-radius:13px; text-align:center; font-weight:700; font-size:14px; color:#0d1412; }
   #accSum table td:first-child { font-weight:700; }
+  .seg { display:flex; border:1.5px solid var(--accent); border-radius:var(--r-sm); overflow:hidden; }
+  .seg button { border:0; background:#fff; color:var(--accent); font:inherit; font-weight:700; padding:10px 20px; cursor:pointer; } .seg button.on { background:var(--accent); color:#fff; }
+  #paneC canvas { height:390px; object-fit:contain; } #paneC td, #paneC th { padding:8px 12px; }
   .hide { display:none; } pre { white-space:pre-wrap; font-size:14px; color:var(--muted); margin:8px 0 0; }
 </style>
 </head>
@@ -58,7 +61,7 @@
     <path d="M10.7 21h18.6M20 12v15M15.4 12l-1.8 15M24.6 12l1.8 15" stroke="#fff" stroke-width="1.6" opacity=".7"/>
     <rect x="21.2" y="13.4" width="4" height="6.2" fill="#ffb347"/><path d="M14 31h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
   <h1>太陽能板瑕疵檢測與根因分析系統<small>可見光＋紅外線影像找出異常模組，說明成因；分類器可產生硬體加速器</small></h1>
-  <nav><button id="tabA" class="on">巡檢</button><button id="tabB">硬體加速器</button><a href="/report" target="_blank">巡檢報告 ↗</a></nav>
+  <nav><button id="tabA" class="on">巡檢</button><button id="tabC">跨模態比較</button><button id="tabB">硬體加速器</button><a href="/report" target="_blank">巡檢報告 ↗</a></nav>
 </header>
 <main>
 <section id="paneA">
@@ -84,7 +87,24 @@
       <span class="chip"><span class="dot" style="background:var(--crack)"></span>裂紋</span>
       <span class="chip"><span class="dot" style="background:var(--hot)"></span>熱斑</span>
       </div>
-    <table><thead><tr><th>#</th><th>模組</th><th>類別</th><th>異常機率</th><th>成因</th><th>根因說明</th><th>對應模組</th></tr></thead><tbody id="rows"></tbody></table>
+    <table><thead><tr><th>#</th><th>模組</th><th>類別</th><th>異常機率</th><th>成因</th><th>根因說明</th><th>同一片（另一影像）</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</section>
+
+<section id="paneC" class="hide">
+  <div class="card row">
+    <label>影像組 <select id="alEx"></select></label>
+    <div class="seg" id="alSeg"><button data-v="eo">只看可見光</button><button data-v="ir">只看紅外線</button><button data-v="both" class="on">兩種合用</button></div>
+    <label>紅外線疊圖 <input type="range" id="alMix" min="0" max="100" value="55" style="vertical-align:middle;accent-color:var(--accent)"></label>
+    <span id="alMsg" class="muted"></span>
+  </div>
+  <div class="views">
+    <div class="card view"><h3>可見光（EO）<span class="muted" id="alT1" style="font-weight:400;font-size:15px"></span></h3><canvas id="aEO" width="960" height="540"></canvas></div>
+    <div class="card view"><h3>紅外線（IR）</h3><canvas id="aIR" width="640" height="512"></canvas></div>
+  </div>
+  <div class="views">
+    <div class="card"><b>這一片的判定</b><table><thead><tr><th></th><th>瑕疵</th><th>可能成因</th></tr></thead><tbody id="alRows"></tbody></table></div>
+    <div class="card" id="alStatCard"><b>整個訓練集的比較</b><table id="alStat"></table><div class="muted" id="alNote" style="font-size:14px;margin-top:10px"></div></div>
   </div>
 </section>
 
@@ -108,9 +128,9 @@ const COLOR = {solar_panel:'#2e9e6b', crack:'#ff2e88', hotspot:'#00c8f0'};
 const ZH = {solar_panel:'正常', crack:'裂紋', hotspot:'熱斑'};
 let result = null, imgs = {EO:null, IR:null}, selected = null;
 
-$('tabA').onclick = () => tab('A'); $('tabB').onclick = () => tab('B');
-function tab(t){ $('paneA').classList.toggle('hide', t!=='A'); $('paneB').classList.toggle('hide', t!=='B');
-  $('tabA').classList.toggle('on', t==='A'); $('tabB').classList.toggle('on', t==='B'); }
+for (const x of 'ABC') $('tab'+x).onclick = () => tab(x);
+function tab(t){ for (const x of 'ABC') { $('pane'+x).classList.toggle('hide', t!==x); $('tab'+x).classList.toggle('on', t===x); }
+  if (t === 'C' && !AL) alInit(); }
 
 function loadImage(src){ return new Promise(res => { if(!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
 
@@ -163,6 +183,7 @@ function show(r){
     const k = mod === 'EO' ? 'crack' : 'hotspot';
     el.innerHTML = `<span class="chip">${s.panels} 片模組</span><span class="chip"><span class="dot" style="background:${COLOR[k]}"></span>${ZH[k]} ${s[k]}</span>`;
   }
+  if (r.alignment) $('sIR').innerHTML += `<span class="chip">EO↔IR 對位：${r.alignment.linked} 片對到同一片</span>`;
   const an = r.modules.filter(m => m.label !== 'solar_panel'), tb = $('rows'); tb.innerHTML = '';
   NUM = {}; an.forEach((m, i) => NUM[m.id] = i + 1);
   if (!an.length) tb.innerHTML = '<tr><td colspan="7" class="muted">沒有偵測到異常</td></tr>';
@@ -170,7 +191,7 @@ function show(r){
     const tr = document.createElement('tr'); tr.dataset.id = m.id;
     tr.innerHTML = `<td><span class="num" style="background:${COLOR[m.label]}">${NUM[m.id]}</span></td><td>${m.id}</td><td><span class="tag" style="background:${COLOR[m.label]}">${ZH[m.label]}</span></td>
       <td>${m.p_anomaly ?? '—'}${m.edge_p_anomaly !== undefined ? ` <span class="muted">(加速器 ${m.edge_p_anomaly})</span>` : ''}</td>
-      <td>${m.cause_text || ''}</td><td>${m.reason || ''}</td><td>${m.linked_module || ''}</td>`;
+      <td>${m.cause_text || ''}</td><td>${m.reason || ''}</td><td>${m.linked_module ? m.linked_module + "　" + ZH[(r.modules.find(x => x.id === m.linked_module) || {}).label] : '—'}</td>`;
     tr.onclick = () => { selected = m.id; [...tb.children].forEach(x => x.classList.remove('sel')); tr.classList.add('sel'); draw(); };
     tb.appendChild(tr);
   }
@@ -253,6 +274,59 @@ Promise.all([fetch('/examples').then(r => r.json()), fetch('/competition/overvie
       if (tr) { tr.click(); tr.scrollIntoView({block:'center'}); }
     }
   });
+
+// ---- same panel in the two images; one image vs both images (labelled frames; model scores only if the server has them)
+let AL = null, alImg = {}, alView = 'both';
+const CAUSE = {H_panel_crack:'模組板破裂導致發熱', H_microcrack:'內部隱裂或電性異常', H_bypass:'旁路二極體或電池串異常'};
+async function alInit(){
+  const names = (await (await fetch('/align/examples')).json()).names;
+  if (!names.length) { $('alMsg').textContent = '還沒有範例：先執行 python demo/make_synthetic_pair.py'; return; }
+  $('alEx').innerHTML = names.map(n => `<option>${n}</option>`).join(''); await alLoad(names[0]);
+}
+async function alLoad(n){
+  const [d, e, i] = await Promise.all([fetch('/align/frame/' + n).then(r => r.json()), loadImage('/align/image/EO/' + n), loadImage('/align/image/IR/' + n)]);
+  AL = d; alImg = {EO:e, IR:i};
+  const a = d.alignment; $('alMsg').textContent = a ? `自動對位：${Object.keys(a.links).length} 片對到同一片，誤差 ${a.residual_px} px（面板邊長的 ${a.residual_pct}%）` : '這一組無法可靠對位';
+  $('alStatCard').classList.toggle('hide', !d.stats);
+  if (!d.stats) return alRender();
+  const s = d.stats, c = s.cause, p = v => (100 * v).toFixed(1) + '%';
+  $('alStat').innerHTML = `<thead><tr><th></th><th>只看一種影像</th><th>兩種合用</th></tr></thead><tbody>
+    <tr><td>裂紋：找到（共 ${s.cracks} 片）</td><td>${s.eo.tp}</td><td>${s.both.tp}</td></tr>
+    <tr><td>裂紋：誤報</td><td>${s.eo.fp}</td><td><b>${s.both.fp}</b></td></tr>
+    <tr><td>裂紋：AP</td><td>${s.eo.ap}</td><td><b>${s.both.ap}</b></td></tr>
+    <tr><td>熱斑成因判對（共 ${c.hotspots} 片）</td><td>${p(c.ir_only / c.hotspots)}</td><td><b>${p(c.both / c.hotspots)}</b></td></tr></tbody>`;
+  $('alNote').textContent = `裂紋：場景外預測（模型沒看過該場景），${s.panels.toLocaleString()} 片面板，兩邊各用自己的最佳門檻。成因：只看紅外線時猜最常見的成因；合用時看可見光有沒有裂紋。`;
+  alRender();
+}
+function alRender(){
+  if (!AL) return;
+  const a = AL.alignment, eo = alImg.EO, ir = alImg.IR, v = alView, d = AL.decision, ce = $('aEO'), ci = $('aIR'), g = ce.getContext('2d'), h = ci.getContext('2d');
+  const found = v === 'eo' ? 'eo' : 'both', hot = AL.IR.filter(o => o.label === 'hotspot'), crack = AL.EO.filter(o => o.label === 'crack');
+  const line = (c, q, col, w) => { outline(c, {polygon:q}); c.lineJoin = 'round'; c.lineWidth = w; c.strokeStyle = col; c.stroke(); };
+  ce.width = eo.naturalWidth; ce.height = eo.naturalHeight; ci.width = ir.naturalWidth; ci.height = ir.naturalHeight;
+  h.drawImage(ir, 0, 0); g.drawImage(eo, 0, 0);
+  if (v === 'both' && a) { g.globalAlpha = $('alMix').value / 100; g.globalCompositeOperation = 'lighten'; g.drawImage(ir, a.shift[0], a.shift[1], ir.naturalWidth * a.scale, ir.naturalHeight * a.scale); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+  for (const o of AL.EO) line(g, o.polygon, 'rgba(120,230,180,.8)', 3);
+  for (const o of AL.IR) line(h, o.polygon, 'rgba(120,230,180,.8)', 1.5);
+  if (v !== 'eo') for (const o of hot) line(h, o.polygon, COLOR.hotspot, 6);
+  if (v === 'both' && a) for (const o of hot) line(g, o.polygon.map(p => [p[0] * a.scale + a.shift[0], p[1] * a.scale + a.shift[1]]), COLOR.hotspot, 9);
+  if (v !== 'ir') crack.forEach((o, i) => { if (!d || (d.cracks[i] && d.cracks[i][found].found)) line(g, o.polygon, COLOR.crack, 9); });
+  ce.style.filter = v === 'ir' ? 'brightness(.22)' : ''; ci.style.filter = v === 'eo' ? 'brightness(.22)' : '';
+  $('alT1').textContent = v === 'both' && a ? '　已疊上對位後的紅外線' : '';
+  const tag = (l, x) => `<span class="tag" style="background:${COLOR[l]};color:${l === 'hotspot' ? '#0d1412' : '#fff'}">${x || ZH[l]}</span>`, miss = crack.length > 0;
+  const k = d && d.cracks[0], sc = m => k ? `<div class="muted">裂紋分數 ${k[m].score}，門檻 ${AL.stats[m].threshold}</div>` : '';
+  const cause = hot[0] && hot[0].both_cause, R = {
+    eo: [miss ? (!k || k.eo.found ? tag('crack') : '判為正常：<b class="err">漏掉裂紋</b>') + sc('eo') : tag('solar_panel'), '看不到發熱'],
+    ir: [hot.length ? tag('hotspot') : tag('solar_panel'), '發熱原因有三種可能，分不出來'],
+    both: [(miss && (!k || k.both.found) ? tag('crack') + ' ' : '') + (hot.length ? tag('hotspot') : '') + (miss ? sc('both') : ''),
+           cause ? `<b>${CAUSE[cause]}</b><div class="muted">${cause === 'H_panel_crack' ? '同一片在可見光有裂紋' : '同一片在可見光沒有裂紋'}${hot[0].cause === cause ? '；和官方標註一致' : ''}</div>` : '—']};
+  $('alRows').innerHTML = [['eo','只看可見光'],['ir','只看紅外線'],['both','兩種合用']].map(([m, n]) => `<tr class="${m === v ? 'sel' : ''}" data-v="${m}"><td><b style="font-size:16px">${n}</b></td><td>${R[m][0]}</td><td>${R[m][1]}</td></tr>`).join('');
+  for (const tr of $('alRows').children) tr.onclick = () => alSet(tr.dataset.v);
+  for (const b of $('alSeg').children) b.classList.toggle('on', b.dataset.v === v);
+}
+function alSet(v){ alView = v; alRender(); }
+for (const b of $('alSeg').children) b.onclick = () => alSet(b.dataset.v);
+$('alMix').oninput = alRender; $('alEx').onchange = () => alLoad($('alEx').value);
 
 // ---- hardware accelerator: the RouteVision HLS Agent behind the MCP tools accelerate_kernel / accelerator_status
 let ACC = null;

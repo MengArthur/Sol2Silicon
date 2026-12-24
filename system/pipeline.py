@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
 sys.path.insert(0, str(ROOT / "hw" / "edge"))
 from assemble import EVIDENCE, choose_reason                      # noqa: E402
+from align import link_modules                  # noqa: E402
 from common import ANOMALY, CAUSES, RUNS, WORK, load_json         # noqa: E402
 from common import ROOT as SOLAR                                  # noqa: E402
 from crops import Frame                                           # noqa: E402
@@ -176,7 +177,8 @@ class Inspector:
                 res["edge_model"] = {"modules": int(len(edge_p)), "agree": int((big == small).sum()),
                                      "flagged_by_edge": int(small.sum()), "flagged_by_ensemble": int(big.sum()),
                                      "parameters": self.edge[0].get("params")}
-        self._link(res)
+        if not link_modules(res):                  # panel-level fit; fall back to the relative-position hint
+            self._link(res)
         return res
 
     @staticmethod

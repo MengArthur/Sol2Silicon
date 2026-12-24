@@ -13,6 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "code"))
 from common import CAUSES, LABEL_MOD, category   # noqa: E402
+from align import link_modules                   # noqa: E402
 
 FINAL = Path(os.environ.get("SOLAR_FINAL_JSON", HERE.parent / "final" / "sub_v27rf_sr_col_crack1b_grey1b_c163_no173.json"))
 SCORE = {"file": FINAL.name, "md5": "9325957c22a1dcde2714ea8b153752a2", "public_score": 0.8611104,
@@ -53,6 +54,7 @@ def frame(name):
             res["modules"].append(item)
         anomaly = "crack" if mod == "EO" else "hotspot"
         res["summary"][mod] = {"panels": len(objs), anomaly: n[anomaly]}
+    link_modules(res)                              # which EO panel and IR panel are the same physical panel
     return res
 
 
