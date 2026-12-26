@@ -4,7 +4,10 @@
 
 從太陽能板影像到硬體加速器：可見光＋紅外線找出裂紋與熱斑、說明成因，再由 AI agent 把其中的分類器做成可繞線的電路。
 
-**Author:** 林孟霆, Parallel Computing Systems Lab (PCS Lab), Institute of Electronics, NYCU &nbsp;|&nbsp; [Slides (PDF)](slides/Sol2Silicon_slides.pdf) · [Slides with the demo video (PPTX)](slides/Sol2Silicon_slides.pptx) · [Demo video, 74 s](docs/demo.mp4)
+**Author:** 林孟霆 &nbsp;|&nbsp; B.S. in Computer Science, NTHU · M.S. student, College of AI, NYCU · Parallel Computing Systems Lab (PCS Lab), Institute of Electronics, NYCU<br>
+清大資工學士 · 交大 AI 學院碩士生 · 交大電子所平行運算系統實驗室
+
+[Slides (PDF)](slides/Sol2Silicon_slides.pdf) · [Slides with the demo video (PPTX)](slides/Sol2Silicon_slides.pptx) · [Demo video, 74 s](docs/demo.mp4)
 
 ![From inspection to accelerator](docs/demo.gif)
 
