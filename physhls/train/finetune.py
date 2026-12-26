@@ -1,11 +1,11 @@
 """
 Adapt RouteVision's U-Net (multimodal) to the PhysHLS dataset (HLS kernels, Yosys + OpenROAD, Nangate45).
 
-Leave-one-kernel-out, like the midterm's leave-one-design-out: each kernel is the test set once, the other
+Leave-one-kernel-out, like the leave-one-design-out test on CircuitNet: each kernel is the test set once, the other
 three are split 85 / 15 into train / validation. On the held-out kernel it compares
     RUDY (linear calibrated)   EDA-style estimate, fitted on the training layouts
-    Midterm (zero-shot)        the CircuitNet-trained U-Net, no weight update (normaliser refitted, params neutral)
-    Fine-tuned                 starts from the midterm weights
+    CircuitNet (zero-shot)        the CircuitNet-trained U-Net, no weight update (normaliser refitted, params neutral)
+    Fine-tuned                 starts from the CircuitNet weights
     From scratch               same U-Net, ImageNet encoder only
 Pixel level: Pearson, SSIM, NRMSE. Patch level (32x32 mean >= 0.6 is a hotspot): ROC-AUC, PR-AUC, F1 with the
 threshold chosen on validation. Afterwards one fine-tuned model is trained on all kernels for the agent loop.
@@ -117,7 +117,7 @@ def new_model(init=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', default='physhls/dataset/physhls_nangate45.npz')
-    ap.add_argument('--init', default='checkpoints/UNet.pt', help='midterm U-Net (multimodal) weights')
+    ap.add_argument('--init', default='checkpoints/UNet.pt', help='CircuitNet U-Net (multimodal) weights')
     ap.add_argument('--out', default='physhls/train/out')
     ap.add_argument('--epochs-ft', type=int, default=40)
     ap.add_argument('--epochs-scratch', type=int, default=60)
@@ -126,7 +126,7 @@ def main():
     ap.add_argument('--bs', type=int, default=8)
     ap.add_argument('--skip-final', action='store_true')
     ap.add_argument('--folds', nargs='*', default=KERNELS, help='held-out kernels to run (default: all; none = final only)')
-    ap.add_argument('--final-scratch', action='store_true', help='train the final model from ImageNet init, not the midterm weights')
+    ap.add_argument('--final-scratch', action='store_true', help='train the final model from ImageNet init, not the CircuitNet weights')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     z = np.load(a.data)
@@ -153,8 +153,8 @@ def main():
                              D.patch_means(te.rudy).reshape(-1), D.patch_means(va.rudy).reshape(-1)))
 
         m = new_model(a.init)
-        maps['Midterm (zero-shot)'] = predict(m, te, neutral_params=True)
-        fold.append(evaluate('Midterm (zero-shot)', maps['Midterm (zero-shot)'], predict(m, va, neutral_params=True), te, va))
+        maps['CircuitNet (zero-shot)'] = predict(m, te, neutral_params=True)
+        fold.append(evaluate('CircuitNet (zero-shot)', maps['CircuitNet (zero-shot)'], predict(m, va, neutral_params=True), te, va))
 
         m, h = train(new_model(a.init), tr, va, a.epochs_ft, a.lr_ft, a.bs, f'{test} fine-tune')
         maps['Fine-tuned'] = predict(m, te)

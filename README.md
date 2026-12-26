@@ -4,8 +4,19 @@
 
 從太陽能板影像到硬體加速器：可見光＋紅外線找出裂紋與熱斑、說明成因，再由 AI agent 把其中的分類器做成可繞線的電路。
 
-![Inspection page](docs/inspection_page.jpg)
-<sub>Interface demo on a synthetic image pair with simple image rules. It is not a model result.</sub>
+**Author:** 林孟霆, Parallel Computing Systems Lab (PCS Lab), Institute of Electronics, NYCU &nbsp;|&nbsp; [Slides (PDF)](slides/Sol2Silicon_slides.pdf) · [Slides with the demo video (PPTX)](slides/Sol2Silicon_slides.pptx) · [Demo video, 74 s](docs/demo.mp4)
+
+![From inspection to accelerator](docs/demo.gif)
+
+<sub>The inspection part of the demo uses a synthetic image pair and simple image rules, because the real images cannot be redistributed. The accelerator part replays a real recorded run.</sub>
+
+## Highlights
+
+- **47% fewer false crack alarms** when visible and infrared images are used together (131 -> 69 on 31,402 panels from scenes the models never saw).
+- **Root cause of a hotspot correct in 87% of cases** instead of 47% with infrared alone (444 hotspots).
+- **534x faster accelerator,** designed by an AI agent: 256,091 -> 480 cycles, checked with real global routing.
+- **First real routing passed in 5 of 5 sessions** on this classifier when the agent sees the congestion prediction, 1 of 5 when it does not.
+- **AI CUP 2026 (team entry): 0.8426 on the private leaderboard, 65th place;** the official baseline is 0.6523.
 
 ## Two halves, one pipeline
 
@@ -27,6 +38,9 @@ visible (EO) + infrared (IR) pair
 ```
 
 The web page talks to the agent through MCP, so the "hardware accelerator" tab shows how each design was found.
+
+![Inspection page](docs/inspection_page.jpg)
+<sub>Inspection page with the synthetic pair.</sub>
 
 ## Accelerator results (`edgecls`)
 
@@ -84,6 +98,11 @@ For real inspection, set `SOLAR_ROOT`, add your own EO/IR data in the layout des
 | `hw/` | Quantised classifier -> HLS C++, MCP server |
 | `physhls/`, `routevision/` | The HLS agent, EDA flow and congestion predictor |
 | `demo/` | Synthetic image pair generator |
+| `slides/`, `docs/` | Slides (Chinese) and the demo video |
+
+## Who did what
+
+I built the hardware half (quantisation, HLS generator, agent, congestion predictor), both web pages and the integration, and the detection code in `code/`. The AI CUP score is a **team** result: teammates wrote other detection and review pipelines that were merged into the final entry. The contribution table is in the appendix of the [slides](slides/Sol2Silicon_slides.pdf) (slide 13).
 
 ## What is not here
 

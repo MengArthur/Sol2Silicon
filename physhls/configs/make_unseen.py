@@ -1,8 +1,8 @@
-"""Pragma sets of the two kernels RouteVision never saw in training (final project: generalisation test).
+"""Pragma sets of the two kernels RouteVision never saw in training (generalisation test).
 
   fir      32-tap FIR filter (shift register + MAC tree)
   edgecls  8-bit CNN classifier accelerator (conv3x3 + ReLU + maxpool, twice, then a fully connected layer);
-           the same accelerator as the module-course solar-panel inspection system
+           the same accelerator as the solar-panel inspection system Sol2Silicon
 Same parameter encoding as make_dataset.py. Writes directives/ds_<kernel>_<tag>.tcl and unseen.txt.
     python make_unseen.py --utils 0.65 0.75 0.85
 """

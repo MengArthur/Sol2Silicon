@@ -103,11 +103,12 @@ class Inspector:
     def _classify(self, mod, crops, scals):
         if not crops:
             return np.zeros((0, 4))
-        if self.mock:                                            # crude stand-in: bright area inside the module
+        if self.mock:                                            # crude stand-in: bright pixels inside the module
             out = []
             for c in crops:
-                hot = float((c[..., 2] > 215).mean()) if mod == "IR" else 0.0
-                out.append([min(1.0, hot * 8), 0.2, 0.6, 0.2])
+                h, w = c.shape[:2]
+                bright = (c[h // 6:h - h // 6, w // 6:w - w // 6].min(2) > 215).mean()
+                out.append([min(1.0, float(bright) * (8 if mod == "IR" else 60)), 0.2, 0.6, 0.2])
             return np.array(out)
         from cls_model import norm_scal, to_tensor, tta_predict
         torch = self.torch
@@ -179,6 +180,15 @@ class Inspector:
                                      "parameters": self.edge[0].get("params")}
         if not link_modules(res):                  # panel-level fit; fall back to the relative-position hint
             self._link(res)
+        if self.mock:                              # cause of a hotspot from the same panel in the visible image
+            cracked = {m["id"] for m in res["modules"] if m["label"] == "crack"}
+            for m in res["modules"]:
+                if m["label"] == "hotspot":
+                    m["cause"] = "H_panel_crack" if m.get("linked_module") in cracked else "H_microcrack"
+                    m["cause_text"] = CAUSE_TEXT[m["cause"]]
+                    m["reason"] = ("同一片模組在可見光影像有裂紋，導電路徑受損而發熱。" if m["cause"] == "H_panel_crack"
+                                   else DEFAULT_REASON["hotspot"])
+                m.pop("cause_p", None)
         return res
 
     @staticmethod

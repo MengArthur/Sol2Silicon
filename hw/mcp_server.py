@@ -5,7 +5,7 @@ Any MCP client (the inspection system's web app, Claude Code, Claude Desktop) ca
     mode "cached" = a real closed-loop run that already went through the flow (instant),
     mode "live"   = start a real run (only where the agent service runs on the EDA server; 30-120 min)
     The agent service is physhls/agent/web/server.py, reached at RV_AGENT_URL (default http://127.0.0.1:5050).
-The midterm tools below (analytic model of the old edgecls flow) are kept for reference:
+The earlier tools below (analytic model of the old edgecls flow) are kept for reference:
   - read the design space of the accelerator
   - evaluate one HLS configuration through HLS -> Yosys -> OpenROAD -> RouteVision
   - run the whole closed-loop optimisation

@@ -31,14 +31,14 @@ def render(results):
     cause_rows = "".join(f"<tr><td>{html.escape(k)}</td><td>{v}</td></tr>" for k, v in causes.most_common())
     return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>太陽能板巡檢報告</title>
 <style>
-body{{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:24px;color:#1d2733;background:#fff}}
-h1{{font-size:22px}} h2{{font-size:16px;margin-top:28px;color:#0f6e8c}}
-.cards{{display:flex;gap:12px;flex-wrap:wrap}} .card{{border:1px solid #d9dee5;border-radius:8px;padding:10px 16px;min-width:120px}}
-.card b{{display:block;font-size:24px}} table{{border-collapse:collapse;width:100%;font-size:13px}}
-th,td{{border:1px solid #d9dee5;padding:5px 8px;text-align:left;vertical-align:top}} th{{background:#f3f5f8}}
-.tag{{padding:1px 8px;border-radius:4px;color:#fff}} .crack{{background:#c0392b}} .hotspot{{background:#d9822b}}
+body{{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;color:#14211d;background:#eef1ef}}
+header{{background:#14211d;color:#eef5f2;padding:16px 32px}} h1{{font-size:21px;margin:0}} main{{padding:8px 32px 40px;max-width:1300px;margin:auto}}
+h2{{font-size:16px;margin:28px 0 10px;color:#0b7a68}} .cards{{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}}
+.card{{background:#fff;border-radius:12px;padding:14px 20px;min-width:140px;color:#46574f}} .card b{{display:block;font-size:28px;color:#0b7a68}}
+table{{border-collapse:collapse;width:100%;font-size:14px;background:#fff}} th,td{{border-bottom:1px solid #dde3df;padding:9px 12px;text-align:left;vertical-align:top}}
+th{{background:#e2f1ed}} .tag{{padding:2px 10px;border-radius:6px;color:#fff}} .crack{{background:#d6336c}} .hotspot{{background:#1098c7}}
 </style></head><body>
-<h1>太陽能板巡檢報告</h1>
+<header><h1>太陽能板巡檢報告</h1></header><main>
 <div class="cards">
 <div class="card"><b>{len(results)}</b>已檢查影格</div>
 <div class="card"><b>{panels['EO']}</b>可見光模組數</div>
@@ -48,7 +48,7 @@ th,td{{border:1px solid #d9dee5;padding:5px 8px;text-align:left;vertical-align:t
 </div>
 <h2>成因統計</h2><table><tr><th>成因</th><th>數量</th></tr>{cause_rows or '<tr><td colspan=2>沒有異常</td></tr>'}</table>
 <h2>異常清單</h2><table><tr><th>影格</th><th>模組</th><th>類別</th><th>異常機率</th><th>成因</th><th>根因說明</th><th>對應模組</th></tr>
-{rows or '<tr><td colspan=7>沒有異常</td></tr>'}</table>
+{rows or '<tr><td colspan=7>沒有異常</td></tr>'}</table></main>
 </body></html>"""
 
 

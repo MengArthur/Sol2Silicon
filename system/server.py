@@ -5,7 +5,7 @@
 Endpoints:
   POST /inspect            multipart form: eo=<image>, ir=<image>, frame=<name>   -> result JSON
   GET  /examples           frames available in the demo folder (test set)
-  POST /inspect_example    {"name": "test_012"}                                    -> result JSON
+  POST /inspect_example    {"name": "synthetic_001"}                                    -> result JSON
   GET  /image/<mod>/<name> image of an example frame
   GET  /report             HTML inspection report of everything inspected in this session
   GET  /results            raw JSON of the session
@@ -14,7 +14,7 @@ Endpoints:
   POST /accel/optimize     {"target_latency_us", "max_iterations", "strategy", "dry_run"}   (through MCP)
   GET  /accel/sessions     earlier optimisation sessions                                    (through MCP)
   GET  /competition/overview   final AI CUP submission: score card, object / cause counts
-  POST /competition/frame      {"name": "test_012"} -> that frame from the final submission (Inspector format)
+  POST /competition/frame      {"name": "synthetic_001"} -> that frame from the final submission (Inspector format)
   POST /accel/run          {"kernel": "edgecls", "mode": "cached"|"live"}  -> hardware accelerator from the RouteVision
                            HLS Agent, through the MCP tool accelerate_kernel (hw/mcp_server.py -> RV_AGENT_URL)
   GET  /accel/status/<id>  progress / result of that run (MCP tool accelerator_status)
@@ -41,7 +41,7 @@ import align                                    # noqa: E402
 import competition                              # noqa: E402
 import mcp_client                               # noqa: E402
 from pipeline import Inspector                  # noqa: E402
-from report import render_final                 # noqa: E402
+from report import render, render_final                 # noqa: E402
 
 app = Flask(__name__, static_folder=str(HERE / "static"), static_url_path="/static")
 
@@ -150,7 +150,7 @@ def inspect_example():
 @app.get("/competition/overview")
 def competition_overview():
     if not competition.available():
-        return jsonify(error=f"final submission not found: {competition.FINAL}"), 404
+        return jsonify(error="no competition submission in this copy"), 404
     return jsonify(competition.overview())
 
 
@@ -158,7 +158,7 @@ def competition_overview():
 def competition_frame():
     name = Path((request.get_json(silent=True) or {}).get("name", "")).stem
     if not competition.available():
-        return jsonify(error=f"final submission not found: {competition.FINAL}"), 404
+        return jsonify(error="no competition submission in this copy"), 404
     res = competition.frame(name)
     if not res["modules"]:
         return jsonify(error=f"{name} is not in the final submission"), 404
@@ -247,7 +247,7 @@ def results():
 @app.get("/report")
 def report():
     if not competition.available():
-        return jsonify(error=f"final submission not found: {competition.FINAL}"), 404
+        return render(list(STATE["results"].values()))          # everything inspected since the server started
     return render_final(competition.anomalies(), competition.overview())
 
 
